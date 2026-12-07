@@ -4,16 +4,10 @@ import BannerSlider from "./BannerSlider";
 import CategorySlider from "./CategorySlider";
 import BestsellerSection from "./BestsellerSection";
 import PromoBanner from "./PromoBanner";
-import HomeNewArrivals from "../HomeNewArrivals";
-
-import MobileCategorySection from "../category/MobileCategorySection";
 import ComboSection from "./ComboSection";
-import BeautyHighlightSection from "./BeautyHighlightSection";
-import FloatingNewArrival from "./FloatingNewArrival";
-import WhyChooseUs from "./WhyChooseUs";
-// import BeautyBanner from "./BeautyDiscountBanner";
+import ServiceStrip from "./ServiceStrip";
+import HomeNewArrivals from "../HomeNewArrivals";
 import usePageMeta from "../../hooks/usePageMeta";
-
 
 function Home() {
   const location = useLocation();
@@ -34,28 +28,18 @@ function Home() {
       return;
     }
     if (!target) return;
-    window.requestAnimationFrame(() => {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    window.requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, [location.hash]);
 
   return (
-    <div className="bg-brand-bg min-h-screen">
-      <FloatingNewArrival />
-      <MobileCategorySection />
-      <div className="max-w-[1920px] mx-auto shadow-sm">
-        <BannerSlider />
-      </div>
-      <div className="px-0 sm:px-4 md:px-8 space-y-4 md:space-y-8 pb-12">
-        <CategorySlider />
-        <ComboSection />
-        <BestsellerSection />
-        <HomeNewArrivals />
-        <PromoBanner />
-        {/* <BeautyBanner /> */}
-        <WhyChooseUs />
-        <BeautyHighlightSection />
-      </div>
+    <div className="min-h-screen">
+      <BannerSlider />
+      <CategorySlider />
+      <BestsellerSection />
+      <PromoBanner />
+      <ComboSection />
+      <HomeNewArrivals />
+      <div className="border-t border-brand-text/10"><ServiceStrip /></div>
     </div>
   );
 }

@@ -45,26 +45,16 @@ const NewProducts = () => {
   const products = productsData?.products || [];
 
   return (
-    <section className="bg-[#fbf3f1] py-10 sm:py-14 min-h-screen">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
+    <section className="section min-h-[70vh]">
+      <div className="shell">
         
-        {/* Header Section */}
-        <div className="mb-12 text-center">
-          <h2 className="font-serif text-3xl font-bold text-[#c4446a] sm:text-4xl">
-            New Arrivals
-          </h2>
-          <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <div className="h-px w-12 bg-[#c4446a]/40"></div>
-            <div className="h-2 w-2 rotate-45 bg-[#c4446a]"></div>
-            <div className="h-px w-12 bg-[#c4446a]/40"></div>
-          </div>
-          <p className="mt-4 text-sm font-medium text-[#5d3c51] max-w-2xl mx-auto">
-            Browse makeup, lips, skincare, haircare and fragrance, and find what suits you.
-          </p>
+        <div className="mb-8 md:mb-10">
+          <h1 className="text-4xl md:text-5xl">New in</h1>
+          <p className="lede mt-2">The latest additions to the store.</p>
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:gap-6">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
           {products.map((product) => (
             <NewArrivalPC
               key={product._id}

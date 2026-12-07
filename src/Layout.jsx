@@ -15,7 +15,7 @@ const Layout = () => {
   const { divRef, progressWidth } = useWindowContext();
 
   return (
-    <div className="flex flex-col min-h-screen bg-brand-bg">
+    <div className="flex min-h-screen flex-col bg-brand-bg pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0 max-md:[&:has(.pdp-bar)]:pb-[calc(6.75rem+env(safe-area-inset-bottom))]">
       <GrowthSlot name="layout.top" />
       {/* Header Component */}
       <Header />

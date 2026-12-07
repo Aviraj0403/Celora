@@ -5,7 +5,6 @@ import {
   Heart,
   Search,
   ShoppingBag,
-  Sparkles,
   UserRound,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -18,9 +17,9 @@ import { getPublicSettings } from "../../services/settingsApi";
 import BrandMark from "../BrandMark";
 
 const shopLinks = [
-  { label: "All Products", to: "/new-products" },
-  { label: "New Arrivals", to: "/new-products" },
-  { label: "Popular Products", to: "/new-products" },
+  { label: "New in", to: "/new-products" },
+  { label: "Best sellers", to: "/#best-sellers" },
+  { label: "All categories", to: "/#categories" },
 ];
 
 export default function DesktopHeader() {
@@ -79,24 +78,21 @@ export default function DesktopHeader() {
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1280px] items-center justify-center gap-14">
-          <p className="flex items-center gap-2 whitespace-nowrap">
-            <Sparkles size={13} className="text-secondary-300" />
-            Welcome to Celora — Glow, in your own shade.
-          </p>
+          <p className="whitespace-nowrap tracking-wide">Delivering across India</p>
         </div>
       </div>
 
       <nav
-        className="fixed left-0 z-[998] h-[88px] w-full border-b border-secondary-200/70 bg-brand-bg/95 shadow-[0_5px_22px_rgba(125,44,95,0.08)] backdrop-blur-lg transition-all duration-300"
+        className="fixed left-0 z-[998] h-[88px] w-full border-b border-brand-text/10 bg-brand-bg transition-all duration-300"
         style={{ top: showTopBar ? "34px" : "0px" }}
       >
-        <div className="mx-auto grid h-full max-w-[1280px] grid-cols-[235px_1fr_auto] items-center gap-6 px-7 xl:px-4">
+        <div className="mx-auto grid h-full max-w-[1280px] grid-cols-[auto_1fr_auto] items-center gap-6 px-7 xl:px-4">
           <BrandMark />
 
-          <ul className="flex items-center justify-center gap-7 whitespace-nowrap text-[15px] font-semibold text-brand-text xl:gap-8">
+          <ul className="flex items-center justify-center gap-7 whitespace-nowrap text-sm font-normal text-brand-text xl:gap-8">
             <li>
-              <Link to="/" className="text-primary-600 transition hover:text-primary-600">
-                Home
+              <Link to="/new-products" className="transition hover:text-primary-600">
+                New in
               </Link>
             </li>
 
@@ -166,7 +162,7 @@ export default function DesktopHeader() {
             </li>
 
             {combosOn && <li><Link to="/combos" className="transition hover:text-primary-600">Combos</Link></li>}
-            <li><Link to="/#best-sellers" className="transition hover:text-primary-600">Best Sellers</Link></li>
+            <li><Link to="/#best-sellers" className="transition hover:text-primary-600">Best sellers</Link></li>
             <li><Link to="/about-us" className="transition hover:text-primary-600">About</Link></li>
             <li><Link to="/contact-us" className="transition hover:text-primary-600">Contact</Link></li>
           </ul>
@@ -201,7 +197,7 @@ export default function DesktopHeader() {
               <UserRound size={22} strokeWidth={1.8} />
             </button>
 
-            <Link to="/cart" className="relative transition hover:text-primary-600" aria-label="Cart">
+            <Link to="/cart" className="relative transition hover:text-primary-600" aria-label="Bag">
               <ShoppingBag size={23} strokeWidth={1.8} />
               {totalQuantity > 0 && (
                 <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-primary-600 px-1 text-[10px] font-bold text-white ring-2 ring-white">

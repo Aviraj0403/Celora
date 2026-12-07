@@ -23,18 +23,16 @@ export default function RelatedProduct({ categorySlug }) {
   }
 
   return (
-    <section className="py-10 bg-brand-bg w-full overflow-hidden">
+    <section className="w-full overflow-hidden py-8">
       <div className="w-full max-w-[100vw]">
-        <h2 className="text-2xl md:text-3xl font-bold text-primary-500 mb-6 text-center">
-          Related Products
-        </h2>
+        <h2 className="title mb-6">You may also like</h2>
 
         <div
           ref={scrollRef}
           className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth cursor-grab active:cursor-grabbing select-none snap-x snap-mandatory pb-4"
         >
           {data?.products?.map((product) => (
-            <div key={product._id} className="snap-start flex-shrink-0 w-[47.5%] md:w-[18%]">
+            <div key={product._id} className="snap-start flex-shrink-0 w-[47%] md:w-[23.5%]">
               <ProductCard product={product} />
             </div>
           ))}

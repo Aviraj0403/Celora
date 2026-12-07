@@ -4,7 +4,7 @@ const ProgressBar = ({ progressWidth }) => {
   return (
 
     <div
-      className=" border rounded-r-md h-2 bg-primary-600 transition-all ease-in-out duration-300"
+      className="h-0.5 bg-primary-600 transition-all duration-300 ease-in-out"
       style={{ width: `${progressWidth}%` }}
     ></div>
 

@@ -20,6 +20,8 @@ import useCombosEnabled, { formatINR } from "../../hooks/useCombosEnabled";
 import usePageMeta from "../../hooks/usePageMeta";
 import { track } from "../../marketing/api";
 import { isOutOfStock, getStockQty } from "../../utils/stock";
+import { useAuth } from "../../context/AuthContext";
+import { toggleWishlistHelper, isProductInWishlist } from "../../utils/wishlistHelper";
 
 /* ── color util ── */
 const COLOR_MAP = {
@@ -32,7 +34,7 @@ const COLOR_MAP = {
   olive:"#65A30D",burgundy:"#800020",crimson:"#DC143C",transparent:"transparent",
   // Common cosmetics shade names
   rosewood:"#9E4F55",terracotta:"#B65A3C",berry:"#8A2252","classic red":"#B11226",
-  mauve:"#A9718A",plum:"#5B1F45",wine:"#6D1F33",rose:"#C94F72",ivory:"#F4E3CF",
+  mauve:"#A9718A",cherry:"#9B111E",plum:"#5B1F45",wine:"#6D1F33",rose:"#C94F72",ivory:"#F4E3CF",
   sand:"#D9B38C",honey:"#C68E5B",caramel:"#A96B3F",mocha:"#6F4632",
 };
 const toHex = (n) => COLOR_MAP[n?.toLowerCase().trim()] || null;
@@ -81,6 +83,7 @@ export default function ProductDetails() {
   const [toastMsg,    setToastMsg]    = useState("");
 
   const { addToCart } = useCartActions();
+  const { user } = useAuth();
   const combosOn = useCombosEnabled();
 
   const { data, isLoading, error } = useQuery({
@@ -89,6 +92,10 @@ export default function ProductDetails() {
     enabled:  !!slug,
   });
   const product = data?.product;
+
+  useEffect(() => {
+    if (product?._id) setWished(isProductInWishlist(product._id));
+  }, [product?._id]);
 
   /* auto-hide toast */
   useEffect(() => {
@@ -185,7 +192,7 @@ export default function ProductDetails() {
     </div>
   );
 
-  const { name, category, description, variants, pimages, rating, reviewCount, productCode, tags, additionalInfo, reviews } = product;
+  const { name, category, description, variants, pimages, rating, reviewCount, productCode, additionalInfo, reviews } = product;
 
   const price = variant?.price    ?? 0;
   const mrp   = variant?.realPrice ?? 0;
@@ -208,8 +215,8 @@ export default function ProductDetails() {
       { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color } },
       variant.size, color, qty
     );
-    if (r.success) setToastMsg("Added to cart!");
-    else alert("Could not add to cart.");
+    if (r.success) setToastMsg("Added to your bag");
+    else alert("Could not add this to your bag.");
   };
 
   const doBuy = async () => {
@@ -253,7 +260,7 @@ export default function ProductDetails() {
                   <button
                     key={i}
                     onClick={() => setMainImg(img)}
-                    className={`shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 overflow-hidden p-1 transition-all duration-300 ${
+                    className={`shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-sm border-2 overflow-hidden p-1 transition-all duration-300 ${
                       mainImg === img
                         ? "border-primary-600 shadow-md shadow-primary-100 scale-105"
                         : "border-secondary-200 hover:border-primary-200 bg-secondary-50/60"
@@ -265,14 +272,16 @@ export default function ProductDetails() {
               </div>
 
               {/* Main image */}
-              <div className="relative flex-1 rounded-2xl border border-secondary-200 bg-brand-bg shadow-sm overflow-hidden flex items-center justify-center group order-1 sm:order-2" style={{ minHeight: 450 }}>
+              <div className="relative flex-1 rounded-sm border border-secondary-200 bg-brand-bg shadow-sm overflow-hidden flex items-center justify-center group order-1 sm:order-2" style={{ minHeight: 450 }}>
                 {disc > 0 && (
-                  <div className="absolute top-4 left-4 bg-primary-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10 shadow-lg shadow-primary-200 uppercase tracking-widest">
+                  <div className="absolute top-4 left-4 bg-primary-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10 uppercase tracking-widest">
                     {disc}% OFF
                   </div>
                 )}
                 <button
-                  onClick={() => setWished(w => !w)}
+                  onClick={async () => setWished(await toggleWishlistHelper(product, !!user))}
+                  aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
+                  aria-pressed={wished}
                   className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-brand-bg/80 backdrop-blur-md shadow-md flex items-center justify-center border border-secondary-200 hover:border-primary-300 transition-all hover:scale-110"
                 >
                   {wished
@@ -284,42 +293,11 @@ export default function ProductDetails() {
                   alt={name}
                   width="420"
                   height="420"
-                  className="max-h-[420px] max-w-full object-contain p-6 transition-all duration-500 group-hover:scale-105"
+                  className="max-h-[480px] w-full object-contain transition-all duration-500"
                 loading="lazy" decoding="async" />
               </div>
             </div>
 
-            <div className="hidden lg:flex flex-col gap-10 bg-secondary-50/60 rounded-3xl p-8 border border-secondary-100">
-              <div className="grid grid-cols-3 gap-6">
-                {[
-                  { Icon: FaTruck,    label: "Delivery",        sub: "Across India"      },
-                  { Icon: FaUndo,     label: "Returns",         sub: "See our policy"    },
-                  { Icon: FaShieldAlt,label: "Secure Payment",  sub: "At checkout"       },
-                ].map(({ Icon, label, sub }) => (
-                  <div key={label} className="flex flex-col items-center gap-3 group">
-                    <div className="w-14 h-14 rounded-2xl bg-brand-bg shadow-sm border border-primary-100 flex items-center justify-center group-hover:bg-primary-600 group-hover:border-primary-600 transition-all duration-300">
-                      <Icon size={24} className="text-primary-600 group-hover:text-white transition-colors" />
-                    </div>
-                    <div className="text-center">
-                      <p className="text-[13px] font-bold text-brand-text tracking-tight">{label}</p>
-                      <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">{sub}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="space-y-6">
-                <div className="h-px bg-gradient-to-r from-transparent via-secondary-200 to-transparent" />
-                
-                <div className="flex flex-wrap gap-2.5">
-                  {tags?.map(t => (
-                    <span key={t} className="text-[11px] bg-brand-bg text-primary-700 px-4 py-2 rounded-xl font-extrabold border border-primary-100 shadow-sm hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-all cursor-default lowercase tracking-tight">
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* ══ RIGHT — details panel ══ */}
@@ -369,7 +347,7 @@ export default function ProductDetails() {
 
             {/* Combo contents */}
             {showCombo && (
-              <section aria-labelledby="combo-contents" className="rounded-2xl border border-primary-100 bg-secondary-50/50 p-4 sm:p-5">
+              <section aria-labelledby="combo-contents" className="rounded-sm border border-primary-100 bg-secondary-50/50 p-4 sm:p-5">
                 <h2 id="combo-contents" className="font-serif text-lg font-bold text-brand-text">What&apos;s in this combo</h2>
                 <ul className="mt-3 divide-y divide-primary-100">
                   {comboItems.map((ci, i) => {
@@ -378,7 +356,7 @@ export default function ProductDetails() {
                     const img = Array.isArray(p.image) ? p.image[0] : p.image;
                     return (
                       <li key={p._id || i} className="flex items-center gap-3 py-2.5">
-                        <Link to={productPath(p)} className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-secondary-200 bg-brand-bg">
+                        <Link to={productPath(p)} className="h-14 w-14 shrink-0 overflow-hidden rounded-sm border border-secondary-200 bg-brand-bg">
                           {img && <img src={img} alt={p.name} className="h-full w-full object-contain p-1" loading="lazy" decoding="async" />}
                         </Link>
                         <div className="min-w-0 flex-1">
@@ -429,7 +407,7 @@ export default function ProductDetails() {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-semibold text-brand-text">
-                    Size / Volume
+                    Size
                     {variant?.size && <span className="font-normal text-primary-600 ml-1">— {variant.size}</span>}
                   </span>
                 </div>
@@ -455,7 +433,7 @@ export default function ProductDetails() {
             {variant?.color?.length > 0 && (
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="text-sm font-semibold text-brand-text">Shade / Color</span>
+                  <span className="text-sm font-semibold text-brand-text">Shade</span>
                   <span className="text-sm text-primary-600 font-medium italic">{color}</span>
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -468,7 +446,7 @@ export default function ProductDetails() {
                         title={c}
                         onClick={() => handleColorChange(c, variant)}
                         className={`relative w-10 h-10 rounded-full border-2 transition-all ${
-                          sel ? "border-primary-500 scale-110 shadow-lg shadow-primary-200" : "border-transparent hover:border-primary-300"
+                          sel ? "border-primary-500 scale-110" : "border-transparent hover:border-primary-300"
                         }`}
                       >
                         <span className="block w-full h-full rounded-full border border-black/10" style={{ background: hex || "#d1d5db" }} />
@@ -492,56 +470,33 @@ export default function ProductDetails() {
               <button
                 onClick={doAdd}
                 disabled={soldOut}
-                className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg border-2 border-primary-500 text-primary-600 font-bold py-4 rounded-xl hover:bg-primary-50 active:scale-[0.98] transition-all shadow-sm text-sm sm:text-base"
+                className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg border-2 border-primary-500 text-primary-600 font-bold py-4 rounded-sm hover:bg-primary-50 active:scale-[0.98] transition-all shadow-sm text-sm sm:text-base"
               >
-                <FaShoppingCart size={16} /> {soldOut ? "Out of stock" : "Add to Cart"}
+                <FaShoppingCart size={16} /> {soldOut ? "Out of stock" : "Add to bag"}
               </button>
               <button
                 onClick={doBuy}
                 disabled={soldOut}
-                className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary-200 text-sm sm:text-base"
+                className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-accent hover:bg-accent-700 active:scale-[0.98] text-white font-bold py-4 rounded-sm transition-all text-sm sm:text-base"
               >
-                <FaBolt size={14} /> Buy Now
+                <FaBolt size={14} /> Buy now
               </button>
             </div>
             <GrowthSlot name="productPage.afterActions" product={product} variant={variant} soldOut={soldOut} />
             <GrowthSlot name="productPage.seo" product={product} variant={variant} />
 
-            {/* Mobile CTAs Only (Trust badges & Tags moved above) */}
-            <div className="lg:hidden flex flex-col gap-6">
-               <div className="grid grid-cols-3 gap-2">
-                {[
-                  { Icon: FaTruck,    label: "Delivery",        sub: "Across India"      },
-                  { Icon: FaUndo,     label: "Returns",         sub: "See our policy"    },
-                  { Icon: FaShieldAlt,label: "Secure Payment",  sub: "At checkout"       },
-                ].map(({ Icon, label, sub }) => (
-                  <div key={label} className="flex flex-col items-center gap-1 bg-primary-50/60 border border-primary-100 rounded-xl py-3 px-1 text-center">
-                    <Icon size={16} className="text-primary-500" />
-                    <p className="text-[10px] font-bold text-brand-text leading-tight">{label}</p>
-                    <p className="text-[9px] text-gray-400">{sub}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {productCode && (
-                  <span className="text-[10px] bg-secondary-100 text-gray-500 px-3 py-1 rounded-full font-medium">
-                    SKU: {productCode}
-                  </span>
-                )}
-                {tags?.map(t => (
-                  <span key={t} className="text-[10px] bg-primary-50 text-primary-600 px-3 py-1 rounded-full font-medium lowercase">
-                    #{t}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <ul className="divide-y divide-brand-text/10 border-y border-brand-text/10 text-sm text-brand-text/70">
+              <li className="py-3">Delivery across India</li>
+              <li className="py-3"><Link to="/return-exchange-policy" className="underline underline-offset-4">Returns and exchanges</Link></li>
+              {productCode && <li className="py-3">Product code: {productCode}</li>}
+            </ul>
           </div>
         </div>
 
         {/* ═══ Info Accordions ═══ */}
-        <div className="mt-10 rounded-2xl border border-primary-100 overflow-hidden shadow-sm">
+        <div className="mt-10 rounded-sm border border-primary-100 overflow-hidden shadow-sm">
           <Collapse
-            title="Product Description"
+            title="Description"
             open={section === "desc"}
             onToggle={() => setSection(s => s === "desc" ? null : "desc")}
           >
@@ -616,39 +571,35 @@ export default function ProductDetails() {
 
         {/* ═══ Related Products ═══ */}
         <div className="mt-12 pt-8 border-t border-primary-50">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="block w-1 h-6 bg-primary-500 rounded-full" />
-            <h2 className="font-serif text-xl font-bold text-brand-text">You May Also Like</h2>
-          </div>
           <RelatedProduct categorySlug={category?.slug} />
         </div>
       </div>
 
       {/* ═══ Mobile sticky CTA ═══ */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 flex gap-0 border-t border-primary-100 bg-brand-bg shadow-[0_-4px_20px_rgba(107,46,159,0.1)]">
+      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] pdp-bar z-30 flex border-t border-brand-text/10 bg-brand-bg md:bottom-0 lg:hidden">
         <button
           onClick={doAdd}
           disabled={soldOut}
           className="disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg text-primary-600 font-bold py-4 text-sm border-r border-primary-100"
         >
-          <FaShoppingCart size={15} /> {soldOut ? "Out of stock" : "Add to Cart"}
+          <FaShoppingCart size={15} /> {soldOut ? "Out of stock" : "Add to bag"}
         </button>
         <button
           onClick={doBuy}
           disabled={soldOut}
-          className="disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-primary-600 text-white font-bold py-4 text-sm"
+          className="disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-accent text-white font-bold py-4 text-sm"
         >
-          <FaBolt size={13} /> Buy Now
+          <FaBolt size={13} /> Buy now
         </button>
       </div>
 
       {/* ═══ Toast ═══ */}
       {toastMsg && (
-        <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
+        <div className="fixed bottom-36 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
           <FaCheckCircle className="text-primary-400" size={15} />
           {toastMsg}
           <button onClick={() => navigate("/cart")} className="ml-1 font-bold text-primary-300 hover:text-white">
-            View Cart →
+            View bag
           </button>
         </div>
       )}

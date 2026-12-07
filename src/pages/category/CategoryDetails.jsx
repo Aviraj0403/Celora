@@ -52,7 +52,7 @@ export default function CategoryDetails() {
   });
 
   if (loading) {
-    return <div role="status" aria-live="polite">Loading products...</div>;
+    return <div className="shell section min-h-[70vh]" role="status" aria-live="polite">Loading products…</div>;
   }
 
   // An unknown / mistyped slug (the API returns no category) shows the 404 page instead of an empty shell.
@@ -65,18 +65,17 @@ export default function CategoryDetails() {
   };
 
   return (
-    <section className="py-12 bg-brand-bg min-h-screen">
+    <section className="section min-h-[70vh]">
       <GrowthSlot name="categoryPage.seo" categorySlug={categorySlug} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="shell">
         {/* Heading */}
-        <div className="flex justify-center mb-10">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary-500 pb-2 border-b-2 border-secondary-200 inline-block text-center">
-            {categoryName || categorySlug}
-          </h2>
+        <div className="mb-8 md:mb-10">
+          <h1 className="text-4xl capitalize md:text-5xl">{categoryName || categorySlug}</h1>
+          <p className="mt-2 text-sm text-brand-text/60">{products.length} {products.length === 1 ? "product" : "products"}</p>
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
           {products.length === 0 ? (
             <div>No products found in this category.</div>
           ) : (

@@ -25,8 +25,8 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
   const render = (s) => (typeof s === "function" ? s(store) : s);
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-primary-50 to-white px-5 py-10 sm:px-8 md:py-14">
-      <div className="mx-auto max-w-4xl">
+    <main className="section min-h-screen px-5 md:px-8">
+      <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-gray-500">
           <Link to="/" className="hover:text-primary-600">Home</Link>
           <ChevronRight size={12} aria-hidden="true" />
@@ -34,14 +34,14 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
         </nav>
 
         <header className="mb-8">
-          <h1 className="font-serif text-3xl font-bold text-primary-600 md:text-5xl">{title}</h1>
+          <h1 className="text-4xl md:text-5xl">{title}</h1>
           <p className="mt-3 max-w-2xl text-gray-600">{summary}</p>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Last updated: {lastUpdated}</p>
+          <p className="mt-3 text-sm text-brand-text/60">Last updated: {lastUpdated}</p>
         </header>
 
-        <div className="rounded-2xl border border-primary-100 bg-brand-bg p-6 shadow-sm sm:p-9">
+        <div className="border-t border-brand-text/10 pt-8">
           {sections && sections.length > 0 && (
-            <nav aria-label="On this page" className="mb-8 rounded-xl bg-primary-50/60 p-4 text-sm">
+            <nav aria-label="On this page" className="mb-10 bg-primary-50 p-5 text-sm leading-7">
               <p className="mb-2 font-semibold text-brand-text">On this page</p>
               <ol className="list-decimal space-y-1 pl-5 text-primary-700">
                 {sections.map((s) => (
@@ -56,8 +56,8 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
           <div className="space-y-8">
             {(sections || []).map((s) => (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-24">
-                <h2 id={`${s.id}-h`} className="mb-3 font-serif text-xl font-bold text-brand-text">{s.title}</h2>
-                <div className="space-y-3 leading-relaxed text-gray-700">
+                <h2 id={`${s.id}-h`} className="mb-3 text-2xl">{s.title}</h2>
+                <div className="space-y-3 text-[15px] leading-7 text-brand-text/75">
                   {(s.body || []).map((block, i) => {
                     const b = render(block);
                     if (Array.isArray(b)) {

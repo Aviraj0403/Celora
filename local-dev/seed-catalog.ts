@@ -57,7 +57,7 @@ for (const [i, [name, description, image]] of categories.entries()) {
 type Item = [string, string, string[], string, [string, number, string[]?][]];
 const items: Item[] = [
   ['Velvet Matte Lipstick', 'Lips', [P.lipstick, P.swatch], 'A matte lipstick in four everyday shades.', [['3.5 g', 549, ['Rosewood', 'Terracotta', 'Berry', 'Classic Red']]]],
-  ['Satin Shine Lipstick', 'Lips', [P.red, P.lipstick], 'A satin-finish lipstick with a comfortable glide.', [['3.5 g', 599, ['Coral', 'Cherry']]]],
+  ['Satin Shine Lipstick', 'Lips', [P.swatch, P.lipstick], 'A satin-finish lipstick with a comfortable glide.', [['3.5 g', 599, ['Coral', 'Cherry']]]],
   ['Soft Focus Loose Powder', 'Makeup', [P.powder, P.brushes], 'A loose setting powder with a soft-matte finish.', [['8 g', 649, ['Light', 'Medium', 'Deep']]]],
   ['Everyday Brush Set', 'Makeup', [P.brushes, P.kit], 'Face and eye brushes for a daily routine.', [['Set of 5', 899]]],
   ['Dew Drop Face Serum', 'Skincare', [P.dropper, P.pipette], 'A lightweight face serum for your daily routine.', [['30 ml', 749], ['50 ml', 1099]]],
@@ -74,7 +74,7 @@ for (const [i, [name, category, pimages, description, variants]] of items.entrie
     slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     category: catId[category],
     brand: 'Celora',
-    description: `${description} Sample listing: replace with real product details before launch.`,
+    description: `${description}`,
     pimages,
     variants: variants.map(([size, price, color]) => ({ size, price, color: color || [], stockQty: 50 })),
     rating: 0, reviewCount: 0, // never seed ratings that nobody gave
@@ -84,9 +84,6 @@ for (const [i, [name, category, pimages, description, variants]] of items.entrie
 }
 
 const admin = await conn.collection('users').findOne({});
-if (!(await Banner.findOne({}))) {
-  await Banner.create({ title: 'Find your shade', description: 'Explore lips, face and skin.', bannerImage: P.pink, displayOrder: 1, createdBy: admin._id });
-}
 if (!admin) throw new Error('No store admin user in the Celora database: tenant seeding failed.');
 
 console.log(`Catalogue: ${await Cat.countDocuments()} categories, ${await Prod.countDocuments()} products`);
