@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190">
+<style>.ring{transform-origin:120px 95px;animation:spin 3.2s linear infinite}.drop{animation:bob 1.8s ease-in-out infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.ring,.drop{animation:none}}</style>
+<circle cx="120" cy="95" r="62" fill="#FCE1E9"/>
+<circle class="ring" cx="120" cy="95" r="76" fill="none" stroke="#C9A66B" stroke-width="2" stroke-dasharray="120 358" stroke-linecap="round"/>
+<path class="drop" d="M120 55c20 24 30 38 30 51a30 30 0 0 1-60 0c0-13 10-27 30-51z" fill="#C94F72"/>
+<path class="drop" d="M105 106a16 16 0 0 0 12 15" fill="none" stroke="#FFF7F5" stroke-width="4" stroke-linecap="round"/>
+</svg>

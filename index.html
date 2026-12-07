@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Celora - Glow, in your own shade</title>
+    <meta name="description" content="Shop makeup, skincare, haircare and fragrance picked for every skin tone, delivered across India by Celora." />
+    <meta name="theme-color" content="#5B1F45" />
+    <meta property="og:site_name" content="Celora" />
+    <meta property="og:title" content="Celora - Glow, in your own shade" />
+    <meta property="og:description" content="Shop makeup, skincare, haircare and fragrance picked for every skin tone, delivered across India by Celora." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Celora - Glow, in your own shade" />
+    <meta name="twitter:description" content="Shop makeup, skincare, haircare and fragrance picked for every skin tone, delivered across India by Celora." />
+
+    <!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Cormorant Garamond (display) + Outfit (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Critical loader styles are available before React or the app stylesheet. -->
+    <link rel="preload" as="image" href="/celora-loader.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/loader.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="celora-loader celora-loader--screen" role="status" aria-live="polite" aria-label="Loading Celora">
+        <div class="celora-loader__content" aria-hidden="true">
+          <img src="/celora-loader.svg" width="240" height="190" class="celora-loader__art" alt="" fetchpriority="high" />
+          <span class="celora-loader__brand">Celora</span>
+          <span class="celora-loader__caption">Glow, in your own shade.</span>
+          <span class="celora-loader__status">Setting up your vanity…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- React entry point -->
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Razorpay Checkout -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+  </body>
+</html>

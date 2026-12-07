@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  /* Celora palette: Rose (action), Champagne (highlight), Plum (depth) */
+  --color-primary-50: #FFF3F6;
+  --color-primary-100: #FCE1E9;
+  --color-primary-200: #F6C0D0;
+  --color-primary-300: #EC97B1;
+  --color-primary-400: #DD6F91;
+  --color-primary-500: #C94F72;
+  --color-primary-600: #B03A5E;
+  --color-primary-700: #912C4C;
+  --color-primary-800: #70223C;
+  --color-primary-900: #4C172A;
+
+  --color-secondary-50: #FCF8F1;
+  --color-secondary-100: #F6ECDA;
+  --color-secondary-200: #EDDAB8;
+  --color-secondary-300: #E0C595;
+  --color-secondary-400: #D4B47E;
+  --color-secondary-500: #C9A66B;
+  --color-secondary-600: #AD8950;
+  --color-secondary-700: #8A6B3D;
+  --color-secondary-800: #664F2F;
+  --color-secondary-900: #43341F;
+
+  --color-accent-50: #FBF1F8;
+  --color-accent-100: #F4DDED;
+  --color-accent-200: #E5B8D8;
+  --color-accent-300: #CF8ABB;
+  --color-accent-400: #A9558F;
+  --color-accent-500: #5B1F45;
+  --color-accent-600: #4D1A3B;
+  --color-accent-700: #3F1530;
+  --color-accent-800: #301025;
+  --color-accent-900: #200B19;
+
+  --color-brand-bg: #FFF7F5;   /* Blush Cream */
+  --color-brand-text: #2A1A24; /* Plum Ink */
+
+  --color-secondary: #C9A66B;
+  --color-accent: #5B1F45;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-cinzel: 'Cormorant Garamond', serif; /* legacy alias used by older class names */
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #FFF7F5 72%, #FCE1E9 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--color-brand-text);
+  }
+}
+
+@layer utilities {
+  /* Celora gradients */
+  .divine-gradient {
+    background: linear-gradient(135deg, #2A1A24 0%, #5B1F45 34%, #C94F72 72%, #C9A66B 100%);
+  }
+  
+  .saffron-gradient {
+    background: linear-gradient(135deg, #C94F72 0%, #5B1F45 100%);
+  }
+
+  .primary-gradient {
+    background: linear-gradient(135deg, #FFF7F5 0%, #C9A66B 36%, #C94F72 70%, #5B1F45 100%);
+  }
+  
+  .glass-card-spiritual {
+    background: rgba(254, 243, 241, 0.76);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(182, 138, 85, 0.28);
+    box-shadow: 0 10px 40px rgba(125, 44, 95, 0.08);
+  }
+  
+  .text-glow-primary {
+    text-shadow: 0 0 15px rgba(196, 68, 106, 0.45), 0 0 28px rgba(182, 138, 85, 0.28);
+  }
+
+  /* Realistic 3D Depth & Embossed Golden Utilities */
+  .card-3d {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+    box-shadow: 
+      0 10px 25px -5px rgba(62, 35, 52, 0.08),
+      0 8px 10px -6px rgba(125, 44, 95, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .card-3d:hover {
+    transform: translateY(-8px) scale(1.015) rotateX(2deg);
+    box-shadow: 
+      0 25px 45px -10px rgba(125, 44, 95, 0.18),
+      0 15px 20px -8px rgba(196, 68, 106, 0.25),
+      0 0 30px 2px rgba(182, 138, 85, 0.25),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .gold-emboss-3d {
+    background: linear-gradient(180deg, #eadbc5 0%, #b68a55 50%, #785933 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 2px 3px rgba(62, 35, 52, 0.35)) drop-shadow(0px 0px 10px rgba(182, 138, 85, 0.5));
+  }
+
+  .divine-3d-glow {
+    box-shadow: 
+      0 20px 50px -10px rgba(196, 68, 106, 0.3),
+      0 10px 20px -5px rgba(182, 138, 85, 0.4),
+      inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  }
+
+  .floating-3d {
+    animation: float3D 4s ease-in-out infinite;
+  }
+
+  @keyframes float3D {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+  }
+
+  .shimmer-gold-3d {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-gold-3d::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 55%
+    );
+    transform: rotate(30deg);
+    animation: shimmer3D 6s infinite;
+  }
+
+  @keyframes shimmer3D {
+    0% { transform: translateX(-100%) rotate(30deg); }
+    20%, 100% { transform: translateX(100%) rotate(30deg); }
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Edge */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Two-line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Visible keyboard focus everywhere (low specificity so component styles can override) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #B03A5E;
+  outline-offset: 2px;
+}

@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /profile
+Disallow: /wallet
+Disallow: /order/
+Disallow: /invoice/
+Disallow: /signin
+Disallow: /signup
+Disallow: /auth
+Disallow: /search
+
+# Add the production sitemap once one is generated, e.g.:
+# Sitemap: https://<your-store-domain>/sitemap.xml
