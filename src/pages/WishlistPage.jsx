@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { productPath } from "../utils/productPath";
-import { Heart, Trash2, ShoppingBag, ArrowRight, RefreshCw } from 'lucide-react';
 import { getWishlist } from '../services/walletWishlistApi';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { addToCartThunk } from '../features/cart/cartThunk';
+import { useCartActions } from '../hooks/useCartActions';
+import toast from 'react-hot-toast';
 import { getLocalWishlist, toggleWishlistHelper } from '../utils/wishlistHelper';
 
 export default function WishlistPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const { addToCart } = useCartActions();
   const [wishlist, setWishlist] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -68,111 +67,58 @@ export default function WishlistPage() {
     }
   };
 
-  const handleAddToCart = (product) => {
+  const handleAddToCart = async (product) => {
     const variant = product.variants;
-    dispatch(addToCartThunk({
-      productId: product._id,
-      size: variant?.size || 'Standard',
-      color: Array.isArray(variant?.color) ? variant.color[0] : (variant?.color || 'Standard'),
-      quantity: 1,
-      product
-    }));
+    const shade = Array.isArray(variant?.color) ? variant.color[0] : variant?.color;
+    // useCartActions also works for guests, who keep the bag on this device
+    const result = await addToCart(product, variant?.size || "default", shade || "default", 1);
+    if (result.success) toast.success("Added to your bag");
+    else toast.error("Could not add that to your bag");
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-28 pb-12 flex justify-center items-center bg-brand-bg">
-        <div className="flex items-center gap-3 text-primary-600 font-semibold">
-          <RefreshCw className="animate-spin text-primary-500" size={24} />
-          Loading Wishlist...
-        </div>
+      <div className="shell section min-h-[60vh]" aria-busy="true">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{[1, 2, 3, 4].map((i) => <div key={i} className="aspect-[4/5] animate-pulse bg-primary-50" />)}</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-[70vh] pt-6 md:pt-28 pb-16 bg-brand-bg">
-      <div className="max-w-6xl mx-auto px-4">
-        
-        {/* Header */}
-        <div className="flex justify-between items-end gap-3 mb-5 md:mb-8 border-b pb-4 border-secondary-200/60">
-          <div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-brand-text flex items-center gap-2.5">
-              <Heart className="text-accent fill-accent" size={26} /> My Wishlist
-            </h1>
-            <p className="text-brand-text/70 text-sm mt-1">Your saved shades and favourites, ready when you are.</p>
-          </div>
-          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-brand-text/60">
-            {wishlist.length} saved
-          </span>
-        </div>
-
-        {wishlist.length === 0 ? (
-          <div className="bg-brand-bg/90 rounded-2xl px-5 py-10 sm:p-12 text-center shadow-sm border border-secondary-200/70 max-w-xl mx-auto">
-            <div className="w-16 h-16 bg-secondary-50 text-accent rounded-full flex items-center justify-center mx-auto mb-4 border border-secondary-200 shadow-inner">
-              <Heart size={32} />
-            </div>
-            <h2 className="text-2xl font-serif font-bold text-brand-text">Your Wishlist is Empty</h2>
-            <p className="text-brand-text/70 text-sm max-w-md mx-auto mt-2 mb-6">Explore makeup, skincare, haircare and fragrance, and save what you love for later.</p>
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:scale-105 transition-all"
-            >
-              Explore Celora <ArrowRight size={18} />
-            </Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+    <div className="shell min-h-[60vh] pb-14 pt-6 md:pt-12">
+      <h1 className="title">Wishlist</h1>
+      {wishlist.length === 0 ? (
+        <>
+          <p className="lede mt-2">Nothing saved yet. Tap the heart on any product to keep it here.</p>
+          <Link to="/new-products" className="btn btn-solid mt-6">See what is new</Link>
+        </>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-brand-text/55">{wishlist.length} {wishlist.length === 1 ? "item" : "items"}</p>
+          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
             {wishlist.map((item) => {
-              if (!item || typeof item !== 'object') return null;
-              const variant = item.variants;
-              const price = variant?.price || item.wholesalePrice || item.price || 0;
-              const realPrice = variant?.realPrice || item.mrp;
-              const imageUrl = item.pimage || item.image?.[0] || item.thumbnail || 'https://via.placeholder.com/200';
-
+              if (!item || typeof item !== "object") return null;
+              const price = item.variants?.price || item.price || 0;
+              const mrp = item.variants?.realPrice || item.mrp;
+              const name = item.name || item.title;
               return (
-                <div key={item._id} className="bg-brand-bg rounded-2xl border border-secondary-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-                  <div>
-                    <div className="relative aspect-square bg-secondary-50/30 p-2 sm:p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
-                      <img
-                        src={imageUrl}
-                        alt={item.name}
-                        className="max-h-full object-contain group-hover:scale-105 transition duration-300"
-                      loading="lazy" decoding="async" />
-                      <button
-                        onClick={(e) => { e.stopPropagation(); handleRemove(item); }}
-                        className="absolute top-3 right-3 p-2 bg-brand-bg/90 text-brand-text/40 hover:text-accent rounded-full shadow-sm border border-secondary-100 transition"
-                        title="Remove from wishlist"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-
-                    <div className="p-3 sm:p-4">
-                      <h3 className="font-bold text-brand-text text-sm line-clamp-2 mb-2 cursor-pointer" onClick={() => navigate(productPath(item))}>{item.name || item.title}</h3>
-                      <div className="flex items-baseline gap-2 mb-1">
-                        <span className="text-lg font-black text-brand-text">₹{price}</span>
-                        {realPrice > price && <span className="text-xs text-brand-text/40 line-through">₹{realPrice}</span>}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-3 pt-0 sm:p-4 sm:pt-0">
-                    <button
-                      onClick={() => handleAddToCart(item)}
-                      className="w-full min-h-11 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
-                    >
-                      <ShoppingBag size={14} /> Add to Cart
-                    </button>
-                  </div>
-                </div>
+                <li key={item._id} className="flex min-w-0 flex-col">
+                  <button type="button" onClick={() => navigate(productPath(item))} className="block aspect-[4/5] cursor-pointer overflow-hidden bg-primary-50" aria-label={`View ${name}`}>
+                    <img src={item.pimage || item.image?.[0] || item.thumbnail} alt={name} className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                  </button>
+                  <p className="mt-3 line-clamp-2 text-sm">{name}</p>
+                  <p className="mt-1 flex items-baseline gap-2">
+                    <span className="text-[15px] font-semibold">₹{price}</span>
+                    {mrp > price && <span className="text-xs text-brand-text/50 line-through">₹{mrp}</span>}
+                  </p>
+                  <button type="button" onClick={() => handleAddToCart(item)} className="btn btn-line mt-3 min-h-11 px-2">Add to bag</button>
+                  <button type="button" onClick={() => handleRemove(item)} className="min-h-11 cursor-pointer text-sm text-brand-text/60 underline underline-offset-4">Remove</button>
+                </li>
               );
             })}
-          </div>
-        )}
-
-      </div>
+          </ul>
+        </>
+      )}
     </div>
   );
 }
-

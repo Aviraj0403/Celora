@@ -23,50 +23,14 @@ export default function AddressModal({ isOpen, onClose, address, onSuccess }) {
   if (!isOpen) return null;
 
 return (
-  <div
-    className="
-      fixed left-0 right-0
-      top-[150px] bottom-[40px]
-      z-[9999]
-      flex items-center justify-center
-      bg-black/60
-      px-2 sm:px-4
-    "
-    onClick={onClose}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      className="
-        bg-brand-bg w-full max-w-2xl
-        rounded-lg shadow-lg
-        max-h-full
-        flex flex-col
-      "
-      role="dialog"
-      aria-modal="true"
-    >
-      {/* Modal Header */}
-      <div className="sticky top-0 z-20 bg-brand-bg border-b px-5 py-3 flex justify-between">
-        <h2 className="text-lg font-semibold text-brand-text">
-          {formMode === "edit" ? "Edit Address" : "Add New Address"}
-        </h2>
-        <button
-          onClick={onClose}
-          className="text-gray-500 hover:text-brand-text text-xl"
-        >
-          ✕
-        </button>
+  <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={onClose}>
+    <div onClick={(e) => e.stopPropagation()} className="flex max-h-[92dvh] w-full max-w-2xl flex-col bg-brand-bg" role="dialog" aria-modal="true" aria-label={formMode === "edit" ? "Edit address" : "Add address"}>
+      <div className="flex items-center justify-between border-b border-brand-text/10 pl-5 pr-2">
+        <h2 className="py-4 text-xl">{formMode === "edit" ? "Edit address" : "Add address"}</h2>
+        <button type="button" onClick={onClose} className="grid size-11 cursor-pointer place-items-center text-lg" aria-label="Close">✕</button>
       </div>
-
-      {/* Body */}
       <div className="flex-1 overflow-y-auto">
-        <AddressSidebar
-          isOpen={true}
-          onClose={onClose}
-          address={currentAddress}
-          refreshAddresses={handleSidebarSuccess}
-          embedded={true}
-        />
+        <AddressSidebar isOpen={true} onClose={onClose} address={currentAddress} refreshAddresses={handleSidebarSuccess} embedded={true} />
       </div>
     </div>
   </div>

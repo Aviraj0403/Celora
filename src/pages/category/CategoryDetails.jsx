@@ -77,7 +77,7 @@ export default function CategoryDetails() {
         {/* Product Grid */}
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
           {products.length === 0 ? (
-            <div>No products found in this category.</div>
+            <p className="lede col-span-full">Nothing here yet. New products are on the way.</p>
           ) : (
             products.map((product) => (
               <ProductCard
@@ -95,15 +95,15 @@ export default function CategoryDetails() {
             <button
               onClick={() => fetchProducts(currentPage - 1)}
               disabled={currentPage <= 1}
-              className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-md hover:from-primary-600 hover:to-primary-700 disabled:opacity-50 transition-all active:scale-95"
+              className="btn btn-line min-h-11 px-5 disabled:opacity-40"
             >
               Previous
             </button>
-            <span className="px-4 py-2 bg-secondary-50 text-brand-text rounded-lg font-semibold shadow-inner">{currentPage} / {pagination.totalPages}</span>
+            <span className="text-sm tabular-nums">{currentPage} / {pagination.totalPages}</span>
             <button
               onClick={() => fetchProducts(currentPage + 1)}
               disabled={currentPage >= pagination.totalPages}
-              className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-md hover:from-primary-600 hover:to-primary-700 disabled:opacity-50 transition-all active:scale-95"
+              className="btn btn-line min-h-11 px-5 disabled:opacity-40"
             >
               Next
             </button>

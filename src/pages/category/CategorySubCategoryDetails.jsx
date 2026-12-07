@@ -64,15 +64,14 @@ export default function CategorySubCategoryDetails() {
   };
 
   return (
-    <section className="py-10 bg-brand-bg">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-2xl md:text-3xl font-bold text-primary-500 mb-8 text-center">
-          {categoryName} : {subCategoryName }
-        </h2>
+    <section className="section min-h-[70vh]">
+      <div className="shell">
+        <p className="eyebrow">{categoryName}</p>
+        <h1 className="title mb-8 mt-1">{subCategoryName}</h1>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
           {products.length === 0 ? (
-            <div>No products found in this category and subcategory.</div>
+            <p className="lede col-span-full">Nothing here yet. New products are on the way.</p>
           ) : (
             products.map((product) => (
               <ProductCard
@@ -89,7 +88,7 @@ export default function CategorySubCategoryDetails() {
             <button
               onClick={() => fetchProducts(currentPage - 1)}
               disabled={currentPage <= 1}
-              className="px-4 py-2 bg-primary-500 text-white rounded-md disabled:opacity-50"
+              className="btn btn-line min-h-11 px-5 disabled:opacity-40"
             >
               Previous
             </button>
@@ -97,7 +96,7 @@ export default function CategorySubCategoryDetails() {
             <button
               onClick={() => fetchProducts(currentPage + 1)}
               disabled={currentPage >= pagination.totalPages}
-              className="px-4 py-2 bg-primary-500 text-white rounded-md disabled:opacity-50"
+              className="btn btn-line min-h-11 px-5 disabled:opacity-40"
             >
               Next
             </button>

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Wallet, PlusCircle, ArrowUpRight, ArrowDownLeft, RefreshCw, ShieldCheck, CreditCard, Share2, Copy, Check } from 'lucide-react';
 import { getMyWallet, addWalletFunds, claimReferralCode, claimSignupBonus } from '../services/walletWishlistApi';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -43,7 +42,7 @@ export default function WalletPage() {
       setLoading(true);
       const res = await getMyWallet();
       if (res?.success) {
-        setWalletData(res.data);
+        setWalletData({ ...res.data, config: res.config });
       }
     } catch (err) {
       console.error("Error fetching wallet:", err);
@@ -154,7 +153,7 @@ export default function WalletPage() {
       setMsg({ text: '', type: '' });
       const res = await claimReferralCode(referralInput.trim());
       if (res?.success) {
-        setWalletData(res.data);
+        setWalletData({ ...res.data, config: res.config });
         setReferralInput('');
         setMsg({ text: res.message, type: 'success' });
       }
@@ -174,203 +173,78 @@ export default function WalletPage() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen pt-28 pb-12 flex justify-center items-center bg-brand-bg">
-        <div className="flex items-center gap-3 text-primary-600 font-semibold">
-          <RefreshCw className="animate-spin" size={24} />
-          Loading Business Wallet...
-        </div>
-      </div>
-    );
+    return <div className="shell section min-h-[60vh]" aria-busy="true"><div className="h-28 animate-pulse bg-primary-50" /></div>;
   }
 
+  const reward = Number(walletData?.config?.referralRewardAmount || 0);
+  const field = "h-12 w-full border border-brand-text/25 bg-white px-4 text-base outline-none focus:border-accent";
+  const SOURCE = { RAZORPAY: "Top-up", REFERRAL: "Referral", ORDER_PAYMENT: "Order" };
+
   return (
-    <div className="min-h-[70vh] pt-6 md:pt-28 pb-16 bg-brand-bg">
-      <div className="max-w-5xl mx-auto px-4">
-        
-        {/* Banner */}
-        <div className="bg-gradient-to-r from-accent-800 via-accent-700 to-accent-600 text-white rounded-3xl p-8 shadow-xl mb-8 border border-accent-300/30 relative overflow-hidden">
-          <div className="absolute top-0 right-0 -translate-y-8 translate-x-8 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl pointer-events-none"></div>
-          
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-primary-500/20 text-secondary-200 text-xs font-semibold px-3 py-1 rounded-full mb-3 border border-primary-500/30">
-                <ShieldCheck size={14} /> CELORA WALLET
-              </div>
-              <h1 className="text-3xl font-extrabold tracking-tight">My Wallet & Referral Earnings</h1>
-              {signupBonus > 0 && !bonusGranted && (
-                <button type="button" onClick={handleClaimBonus} disabled={bonusLoading} className="mt-3 rounded-full bg-secondary-200 px-4 py-2 text-xs font-bold text-accent-800 disabled:opacity-60">
-                  {bonusLoading ? 'Claiming...' : `Claim ₹${signupBonus} signup bonus`}
-                </button>
-              )}
-              <p className="text-white/70 text-sm mt-1">Instant Razorpay Top-Up & ₹250 Fixed Reward per Friend Referral.</p>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/15 min-w-[220px]">
-              <span className="text-xs text-gray-300 font-medium uppercase tracking-wider block mb-1">Available Balance</span>
-              <div className="text-3xl font-bold text-emerald-400 flex items-center gap-1">
-                ₹{walletData?.balance?.toLocaleString() || 0}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {msg.text && (
-          <div className={`p-4 rounded-xl mb-6 text-sm font-medium ${msg.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200'}`}>
-            {msg.text}
-          </div>
+    <div className="shell min-h-[70vh] max-w-3xl pb-14 pt-6 md:pt-12">
+      <h1 className="title">Wallet</h1>
+      <div className="mt-5 border-y border-brand-text/10 py-6">
+        <p className="text-sm text-brand-text/55">Balance</p>
+        <p className="mt-1 font-serif text-5xl">₹{(walletData?.balance || 0).toLocaleString("en-IN")}</p>
+        {signupBonus > 0 && !bonusGranted && (
+          <button type="button" onClick={handleClaimBonus} disabled={bonusLoading} className="btn btn-line mt-4 disabled:opacity-60">
+            {bonusLoading ? "Claiming…" : `Claim ₹${signupBonus} signup bonus`}
+          </button>
         )}
-
-        <div className="grid md:grid-cols-3 gap-8">
-          
-          {/* Left Column: Top-up & Refer */}
-          <div className="space-y-6">
-            
-            {/* Razorpay Top-up Form */}
-            <div className="bg-brand-bg p-6 rounded-2xl shadow-sm border border-secondary-200">
-              <h2 className="text-base font-bold text-brand-text mb-3 flex items-center gap-2">
-                <PlusCircle className="text-primary-600" size={18} /> Top-Up via Razorpay
-              </h2>
-              <form onSubmit={handleTopUp} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-brand-text/70 mb-1.5">Enter Amount (₹)</label>
-                  <div className="relative">
-                    <span className="absolute left-3.5 top-2.5 text-brand-text/60 font-semibold text-sm">₹</span>
-                    <input
-                      type="number"
-                      min="1"
-                      placeholder="e.g. 2000"
-                      value={topUpAmount}
-                      onChange={(e) => setTopUpAmount(e.target.value)}
-                      className="w-full pl-8 pr-4 py-2 rounded-xl border border-secondary-200 focus:outline-none focus:ring-2 focus:ring-primary-500 font-semibold text-brand-text text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex gap-2">
-                  {[500, 2000, 5000].map((amt) => (
-                    <button
-                      key={amt}
-                      type="button"
-                      onClick={() => setTopUpAmount(amt.toString())}
-                      className="flex-1 py-1 bg-secondary-50 hover:bg-primary-50 text-brand-text hover:text-primary-700 rounded-lg text-xs font-semibold border border-secondary-200 transition"
-                    >
-                      +₹{amt}
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={topUpLoading}
-                  className="w-full py-2.5 bg-primary-500 hover:bg-primary-600 text-white font-bold text-sm rounded-xl shadow transition flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  {topUpLoading ? <RefreshCw className="animate-spin" size={16} /> : <CreditCard size={16} />}
-                  Pay via Razorpay
-                </button>
-              </form>
-            </div>
-
-            {/* Refer & Earn Widget */}
-            <div className="bg-gradient-to-br from-accent-800 to-accent-700 text-white p-6 rounded-2xl shadow-sm border border-accent-600">
-              <h2 className="text-base font-bold mb-1 flex items-center gap-2 text-secondary-300">
-                <Share2 size={18} /> Refer & Earn ₹250
-              </h2>
-              <p className="text-xs text-gray-300 mb-4">Share your code. When a friend signs up & claims it, both get ₹250 wallet credit!</p>
-
-              <div className="bg-accent-800 p-3 rounded-xl border border-accent-600 flex items-center justify-between mb-4">
-                <span className="font-mono font-bold tracking-wider text-secondary-300 text-sm">
-                  {walletData?.referralCode || '...'}
-                </span>
-                <button
-                  onClick={copyReferralCode}
-                  className="p-1.5 bg-accent-700 hover:bg-accent-600 text-white rounded-lg transition"
-                  title="Copy Referral Code"
-                >
-                  {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
-                </button>
-              </div>
-
-              {/* Redeem Friend's Code */}
-              <form onSubmit={handleClaimReferral} className="space-y-2">
-                <label className="block text-[11px] text-brand-text/50 uppercase font-semibold">Have a Referral Code?</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    placeholder="Enter Code"
-                    value={referralInput}
-                    onChange={(e) => setReferralInput(e.target.value)}
-                    className="flex-1 px-3 py-1.5 rounded-lg bg-accent-800 border border-accent-600 text-white text-xs uppercase focus:outline-none focus:border-secondary-400 font-mono"
-                  />
-                  <button
-                    type="submit"
-                    disabled={referralLoading}
-                    className="px-4 py-1.5 bg-secondary-400 hover:bg-secondary-500 text-accent-800 font-bold text-xs rounded-lg transition disabled:opacity-50"
-                  >
-                    Claim
-                  </button>
-                </div>
-              </form>
-            </div>
-
-          </div>
-
-          {/* Right Column: Detailed Transactions Ledger */}
-          <div className="md:col-span-2 bg-brand-bg p-6 rounded-2xl shadow-sm border border-secondary-200">
-            <h2 className="text-lg font-bold text-brand-text mb-4 flex items-center gap-2">
-              <Wallet className="text-accent-600" size={20} /> Detailed Payment & Deduction Ledger
-            </h2>
-
-            {walletData?.transactions?.length === 0 ? (
-              <div className="text-center py-12 text-brand-text/60">
-                No wallet transactions recorded yet.
-              </div>
-            ) : (
-              <div className="divide-y divide-secondary-100 max-h-[460px] overflow-y-auto pr-1">
-                {walletData?.transactions?.map((tx, idx) => (
-                  <div key={idx} className="py-3.5 flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3">
-                      <div className={`p-2.5 rounded-xl mt-0.5 ${tx.type === 'CREDIT' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'}`}>
-                        {tx.type === 'CREDIT' ? <ArrowDownLeft size={18} /> : <ArrowUpRight size={18} />}
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-brand-text">{tx.description}</p>
-                        
-                        <div className="flex flex-wrap items-center gap-2 mt-1">
-                          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                            tx.source === 'RAZORPAY' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
-                            tx.source === 'REFERRAL' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                            tx.source === 'ORDER_PAYMENT' ? 'bg-purple-50 text-purple-700 border border-purple-200' :
-                            'bg-gray-100 text-brand-text'
-                          }`}>
-                            {tx.source}
-                          </span>
-
-                          {tx.paymentId && (
-                            <span className="text-[11px] font-mono text-brand-text/50">
-                              Ref: {tx.paymentId}
-                            </span>
-                          )}
-                        </div>
-
-                        <p className="text-[11px] text-brand-text/50 mt-1">
-                          {new Date(tx.createdAt || Date.now()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className={`text-sm font-extrabold whitespace-nowrap ${tx.type === 'CREDIT' ? 'text-emerald-600' : 'text-red-600'}`}>
-                      {tx.type === 'CREDIT' ? '+' : '-'}₹{tx.amount?.toLocaleString()}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-        </div>
-
       </div>
+
+      {msg.text && (
+        <p role="status" className={`mt-4 border-l-2 px-4 py-3 text-sm ${msg.type === "success" ? "border-emerald-700 bg-emerald-50 text-emerald-800" : "border-rose-700 bg-rose-50 text-rose-800"}`}>{msg.text}</p>
+      )}
+
+      <form onSubmit={handleTopUp} className="mt-8">
+        <h2 className="text-2xl">Add money</h2>
+        <label htmlFor="wallet-amount" className="mt-3 block text-sm">Amount in rupees</label>
+        <input id="wallet-amount" type="number" min="1" inputMode="numeric" value={topUpAmount} onChange={(e) => setTopUpAmount(e.target.value)} className={`mt-1.5 ${field}`} />
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {[500, 2000, 5000].map((amt) => (
+            <button key={amt} type="button" onClick={() => setTopUpAmount(String(amt))} className="min-h-11 cursor-pointer border border-brand-text/20 text-sm hover:border-accent">₹{amt}</button>
+          ))}
+        </div>
+        <button type="submit" disabled={topUpLoading} className="btn btn-solid mt-3 w-full disabled:opacity-50">{topUpLoading ? "Opening payment…" : "Add money"}</button>
+      </form>
+
+      <section className="mt-10 border-t border-brand-text/10 pt-8">
+        <h2 className="text-2xl">Invite a friend</h2>
+        <p className="lede mt-2">{reward > 0 ? `You both get ₹${reward} after their first order.` : "Share your code with a friend."}</p>
+        <div className="mt-3 flex items-center justify-between gap-3 border border-dashed border-brand-text/30 pl-4">
+          <span className="font-mono text-sm tracking-wider">{walletData?.referralCode || "…"}</span>
+          <button type="button" onClick={copyReferralCode} className="min-h-12 cursor-pointer px-4 text-sm underline underline-offset-4">{copied ? "Copied" : "Copy"}</button>
+        </div>
+        <form onSubmit={handleClaimReferral} className="mt-4">
+          <label htmlFor="wallet-code" className="block text-sm">Have a friend&apos;s code?</label>
+          <div className="mt-1.5 flex gap-2">
+            <input id="wallet-code" type="text" value={referralInput} onChange={(e) => setReferralInput(e.target.value)} className={`uppercase ${field}`} />
+            <button type="submit" disabled={referralLoading} className="btn btn-line shrink-0 px-5 disabled:opacity-50">Apply</button>
+          </div>
+        </form>
+      </section>
+
+      <section className="mt-10 border-t border-brand-text/10 pt-8">
+        <h2 className="text-2xl">History</h2>
+        {!walletData?.transactions?.length ? (
+          <p className="lede mt-2">No transactions yet.</p>
+        ) : (
+          <ul className="mt-2 divide-y divide-brand-text/10">
+            {walletData.transactions.map((tx, idx) => (
+              <li key={idx} className="flex justify-between gap-4 py-4">
+                <div className="min-w-0">
+                  <p className="text-sm">{tx.description}</p>
+                  <p className="mt-1 break-all text-xs text-brand-text/55">
+                    {[SOURCE[tx.source], new Date(tx.createdAt || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }), tx.paymentId].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <span className={`shrink-0 text-sm font-medium ${tx.type === "CREDIT" ? "text-emerald-700" : ""}`}>{tx.type === "CREDIT" ? "+" : "−"}₹{tx.amount?.toLocaleString("en-IN")}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
