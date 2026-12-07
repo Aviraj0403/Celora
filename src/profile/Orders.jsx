@@ -119,7 +119,7 @@ export default function Orders() {
                 {mainItem?.selectedVariant?.size && (
                   <p className="text-xs text-gray-400 font-medium mt-0.5">
                     {mainItem.selectedVariant.size}
-                    {mainItem.selectedVariant.color ? ` · ${mainItem.selectedVariant.color}` : ""}
+                    {mainItem.selectedVariant.color && !/^(default|standard)$/i.test(mainItem.selectedVariant.color) ? ` · ${mainItem.selectedVariant.color}` : ""}
                   </p>
                 )}
                 <p className="text-xs text-gray-500 mt-0.5">

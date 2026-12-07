@@ -201,7 +201,7 @@ export default function CartPage() {
                     </h2>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {item.size && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[11px] text-[#75606c]">Size: {item.size}</span>}
-                      {item.color && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[11px] text-[#75606c]">Color: {item.color}</span>}
+                      {item.color && !/^(default|standard)$/i.test(item.color) && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[11px] text-[#75606c]">Color: {item.color}</span>}
                     </div>
                     <p className="mt-2 font-bold text-[#a03354]">
                       {formatINR(item.price)}
