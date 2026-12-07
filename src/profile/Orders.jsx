@@ -87,13 +87,13 @@ export default function Orders() {
             {/* Order header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-50">
               <div className="min-w-0">
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Order</p>
+                <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Order</p>
                 <p className="text-xs font-mono font-bold text-brand-text truncate max-w-[160px]">
                   #{order.orderID || order._id.slice(-10)}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className={`text-[10px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full border ${statusStyle}`}>
+                <span className={`text-[11px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full border ${statusStyle}`}>
                   {order.orderStatus}
                 </span>
               </div>
@@ -108,7 +108,7 @@ export default function Orders() {
                   className="w-16 h-16 object-cover rounded-xl border border-gray-100 bg-gray-50"
                 loading="lazy" decoding="async" />
                 {extra > 0 && (
-                  <div className="absolute -bottom-1 -right-1 bg-primary-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[9px] font-black shadow">
+                  <div className="absolute -bottom-1 -right-1 bg-primary-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[11px] font-black shadow">
                     +{extra}
                   </div>
                 )}
@@ -119,7 +119,7 @@ export default function Orders() {
                 {mainItem?.selectedVariant?.size && (
                   <p className="text-xs text-gray-400 font-medium mt-0.5">
                     {mainItem.selectedVariant.size}
-                    {mainItem.selectedVariant.color ? ` · ${mainItem.selectedVariant.color}` : ""}
+                    {mainItem.selectedVariant.color && !/^(default|standard)$/i.test(mainItem.selectedVariant.color) ? ` · ${mainItem.selectedVariant.color}` : ""}
                   </p>
                 )}
                 <p className="text-xs text-gray-500 mt-0.5">

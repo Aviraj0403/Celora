@@ -120,7 +120,7 @@ export default function ProfilePage() {
           </div>
           <div className="min-w-0">
             <p className="font-bold text-brand-text text-sm truncate max-w-[180px]">{user.name || user.username}</p>
-            <p className="text-[10px] text-gray-400">{activeTab?.label}</p>
+            <p className="text-[11px] text-gray-400">{activeTab?.label}</p>
           </div>
         </div>
         <button
@@ -137,7 +137,7 @@ export default function ProfilePage() {
       </main>
 
       {/* ── Mobile bottom tab bar ───────────────────────── */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-brand-bg border-t border-gray-100 flex items-stretch safe-area-inset-bottom shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+      <nav aria-label="Account sections" className="md:hidden fixed bottom-[calc(58px+max(8px,env(safe-area-inset-bottom)))] left-0 right-0 z-[70] bg-brand-bg border-t border-gray-100 flex items-stretch shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
         {allTabs.filter(t => t.key !== "delete").map((tab) => {
           const Icon = tab.icon;
           const isActive = activeKey === tab.key;
@@ -149,7 +149,7 @@ export default function ProfilePage() {
                 }`}
             >
               <Icon size={20} strokeWidth={isActive ? 2.5 : 1.8} />
-              <span className="text-[9px] font-bold leading-none">{tab.short}</span>
+              <span className="text-[11px] font-bold leading-none">{tab.short}</span>
               {isActive && (
                 <span className="absolute top-0 h-0.5 w-8 bg-primary-500 rounded-full" />
               )}

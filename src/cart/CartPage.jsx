@@ -193,7 +193,7 @@ export default function CartPage() {
                     </h2>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {item.size && <span className="text-xs text-brand-text/60">Size: {item.size}</span>}
-                      {item.color && <span className="text-xs text-brand-text/60">Shade: {item.color}</span>}
+                      {item.color && !/^(default|standard)$/i.test(item.color) && <span className="text-xs text-brand-text/60">Shade: {item.color}</span>}
                     </div>
                     <p className="mt-2 font-bold text-[#a03354]">
                       {formatINR(item.price)}
@@ -251,7 +251,7 @@ export default function CartPage() {
               <div className="mb-4 rounded-sm border border-[#bcdcc7] bg-[#f1faf4] p-3.5">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[#568267]">Coupon applied</p>
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[#568267]">Coupon applied</p>
                     <p className="text-sm font-bold text-[#245e3b]">{coupon.code}</p>
                     {coupon.name && coupon.name !== coupon.code && (
                       <p className="text-sm text-gray-600 mt-1">{coupon.name}</p>

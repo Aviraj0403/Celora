@@ -971,7 +971,7 @@ export default function CheckoutPage() {
                 <div>
                   <p className="font-semibold text-brand-text">
                     {upiFirst ? "UPI / Pay Online" : "Pay Online"}
-                    {upiFirst && <span className="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-bold uppercase text-green-800">Fastest</span>}
+                    {upiFirst && <span className="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold uppercase text-green-800">Fastest</span>}
                   </p>
                   <p className="text-xs text-gray-500">{upiFirst ? "GPay, PhonePe, Paytm, other UPI apps, cards & NetBanking" : "Fast & Secure (Cards, UPI, NetBanking)"}</p>
                 </div>

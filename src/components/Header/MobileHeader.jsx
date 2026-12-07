@@ -90,7 +90,7 @@ export default function MobileHeader() {
           <Link to="/cart" className="relative grid size-11 place-items-center" aria-label="Open bag">
             <ShoppingBag size={22} strokeWidth={1.5} />
             {totalQuantity > 0 && (
-              <span className="absolute right-0.5 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-medium text-white">
+              <span className="absolute right-0.5 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[11px] font-medium text-white">
                 {totalQuantity > 99 ? "99+" : totalQuantity}
               </span>
             )}

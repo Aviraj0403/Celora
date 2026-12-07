@@ -33,9 +33,9 @@ export default function WhyChooseUs() {
       <div className="relative mx-auto overflow-hidden rounded-[24px] border border-[#e2d3dc] bg-[#f5eae7] px-5 py-7 sm:rounded-[32px] sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
         <div className="mb-7 flex items-center gap-4 sm:mb-10">
           <span className="size-1.5 shrink-0 rounded-full bg-[#a73557]" aria-hidden="true" />
-          <p className="text-[9px] font-medium tracking-[.2em] text-[#744e64] sm:text-[10px]">THE CELORA WAY</p>
+          <p className="text-[11px] font-medium tracking-[.2em] text-[#744e64] sm:text-[11px]">THE CELORA WAY</p>
           <span className="h-px flex-1 bg-[#d5bfcc]" aria-hidden="true" />
-          <span className="hidden text-[10px] tracking-[.12em] text-[#946681] sm:block">GLOW, IN YOUR OWN SHADE</span>
+          <span className="hidden text-[11px] tracking-[.12em] text-[#946681] sm:block">GLOW, IN YOUR OWN SHADE</span>
         </div>
 
         <div className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[.85fr_1.15fr] md:gap-9 lg:gap-14 xl:gap-20">
@@ -52,7 +52,7 @@ export default function WhyChooseUs() {
           </figure>
 
           <div className="min-w-0">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#a63557]">Why choose Celora</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.2em] text-[#a63557]">Why choose Celora</p>
             <h2 id="why-celora-heading" className="max-w-[600px] font-serif text-[34px] font-normal leading-[1.12] tracking-[-.035em] text-[#3f2736] sm:text-[42px] xl:text-[52px]">More you.<br /><em className="font-normal text-[#a63557]">In every shade.</em></h2>
             <p className="mt-4 max-w-[490px] text-[13px] leading-7 text-[#7b5c6e] sm:text-sm">A swipe of colour. A favourite scent. A few minutes that are yours. We believe beauty should fit you, not the other way round.</p>
 
@@ -75,7 +75,7 @@ export default function WhyChooseUs() {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#d5c0cc] pt-5 text-[9px] tracking-[.16em] text-[#8b5c77] sm:mt-12 sm:gap-x-9 sm:text-[10px]">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#d5c0cc] pt-5 text-[11px] tracking-[.16em] text-[#8b5c77] sm:mt-12 sm:gap-x-9 sm:text-[11px]">
           <span>FOR YOUR FACE</span><span aria-hidden="true" className="text-[#c5466c]">✦</span>
           <span>FOR YOUR ROUTINE</span><span aria-hidden="true" className="text-[#c5466c]">✦</span>
           <span>FOR YOUR LOVED ONES</span>

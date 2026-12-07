@@ -1,6 +1,8 @@
 import React from 'react'
 
 const ProgressBar = ({ progressWidth }) => {
+  if (!progressWidth) return null;
+
   return (
 
     <div

@@ -91,24 +91,24 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-16 bg-brand-bg">
+    <div className="min-h-[70vh] pt-6 md:pt-28 pb-16 bg-brand-bg">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Header */}
-        <div className="flex justify-between items-center mb-8 border-b pb-4 border-secondary-200/60">
+        <div className="flex justify-between items-end gap-3 mb-5 md:mb-8 border-b pb-4 border-secondary-200/60">
           <div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-brand-text gold-emboss-3d flex items-center gap-2.5">
+            <h1 className="text-2xl md:text-3xl font-serif font-bold text-brand-text flex items-center gap-2.5">
               <Heart className="text-accent fill-accent" size={26} /> My Wishlist
             </h1>
             <p className="text-brand-text/70 text-sm mt-1">Your saved shades and favourites, ready when you are.</p>
           </div>
-          <span className="bg-secondary-100 text-brand-text px-4 py-1.5 rounded-full text-xs font-bold border border-secondary-300 shadow-sm">
-            {wishlist.length} Saved Items
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-brand-text/60">
+            {wishlist.length} saved
           </span>
         </div>
 
         {wishlist.length === 0 ? (
-          <div className="bg-brand-bg/90 rounded-3xl p-12 text-center shadow-lg border border-secondary-200/70 max-w-xl mx-auto">
+          <div className="bg-brand-bg/90 rounded-2xl px-5 py-10 sm:p-12 text-center shadow-sm border border-secondary-200/70 max-w-xl mx-auto">
             <div className="w-16 h-16 bg-secondary-50 text-accent rounded-full flex items-center justify-center mx-auto mb-4 border border-secondary-200 shadow-inner">
               <Heart size={32} />
             </div>
@@ -122,7 +122,7 @@ export default function WishlistPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {wishlist.map((item) => {
               if (!item || typeof item !== 'object') return null;
               const variant = item.variants;
@@ -131,9 +131,9 @@ export default function WishlistPage() {
               const imageUrl = item.pimage || item.image?.[0] || item.thumbnail || 'https://via.placeholder.com/200';
 
               return (
-                <div key={item._id} className="bg-brand-bg rounded-3xl border border-secondary-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group card-3d">
+                <div key={item._id} className="bg-brand-bg rounded-2xl border border-secondary-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
                   <div>
-                    <div className="relative h-48 bg-secondary-50/30 p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
+                    <div className="relative aspect-square bg-secondary-50/30 p-2 sm:p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
                       <img
                         src={imageUrl}
                         alt={item.name}
@@ -148,7 +148,7 @@ export default function WishlistPage() {
                       </button>
                     </div>
 
-                    <div className="p-4">
+                    <div className="p-3 sm:p-4">
                       <h3 className="font-bold text-brand-text text-sm line-clamp-2 mb-2 cursor-pointer" onClick={() => navigate(productPath(item))}>{item.name || item.title}</h3>
                       <div className="flex items-baseline gap-2 mb-1">
                         <span className="text-lg font-black text-brand-text">₹{price}</span>
@@ -157,10 +157,10 @@ export default function WishlistPage() {
                     </div>
                   </div>
 
-                  <div className="p-4 pt-0">
+                  <div className="p-3 pt-0 sm:p-4 sm:pt-0">
                     <button
                       onClick={() => handleAddToCart(item)}
-                      className="w-full py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
+                      className="w-full min-h-11 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
                     >
                       <ShoppingBag size={14} /> Add to Cart
                     </button>

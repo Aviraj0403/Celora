@@ -8,8 +8,8 @@ import { Link } from "react-router-dom";
 export default function BrandMark({ variant = "dark", size = "md", to = "/", className = "" }) {
   const sizes = {
     sm: { mark: "h-8 w-8", title: "text-xl", cap: "hidden" },
-    md: { mark: "h-11 w-11", title: "text-2xl", cap: "text-[10px]" },
-    lg: { mark: "h-14 w-14", title: "text-3xl", cap: "text-[10px]" },
+    md: { mark: "h-11 w-11", title: "text-2xl", cap: "text-[11px]" },
+    lg: { mark: "h-14 w-14", title: "text-3xl", cap: "text-[11px]" },
   }[size];
   const light = variant === "light";
 

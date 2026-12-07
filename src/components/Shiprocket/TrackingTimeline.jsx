@@ -154,7 +154,7 @@ const TrackingTimeline = ({ order }) => {
           <h2 className="text-sm font-black text-brand-text uppercase tracking-wide">Shipment Timeline</h2>
           <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-50 rounded-full border border-emerald-100">
             <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-            <span className="text-[9px] font-black text-emerald-600 uppercase tracking-wider">Live</span>
+            <span className="text-[11px] font-black text-emerald-600 uppercase tracking-wider">Live</span>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -173,7 +173,7 @@ const TrackingTimeline = ({ order }) => {
         <div className="p-4 space-y-4">
           {/* Progress bar */}
           <div>
-            <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">
+            <div className="flex items-center justify-between text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">
               <span>{trackingData?.tracking_data?.origin || "Celora"}</span>
               <span>{order.shippingAddress?.city || "Destination"}</span>
             </div>
@@ -183,7 +183,7 @@ const TrackingTimeline = ({ order }) => {
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <p className="text-right text-[10px] font-bold text-gray-400 mt-1">{pct}% complete</p>
+            <p className="text-right text-[11px] font-bold text-gray-400 mt-1">{pct}% complete</p>
           </div>
 
           {/* Error */}
@@ -223,7 +223,7 @@ const TrackingTimeline = ({ order }) => {
                         {step.location && (
                           <div className="flex items-center gap-1.5 mt-2 px-2 py-1 bg-gray-50 rounded-lg border border-gray-100 self-start">
                             <MapPin size={10} className="text-primary-500" />
-                            <span className="text-[10px] font-bold text-gray-600 uppercase tracking-tight">
+                            <span className="text-[11px] font-bold text-gray-600 uppercase tracking-tight">
                               Location: {step.location}
                             </span>
                           </div>
@@ -233,7 +233,7 @@ const TrackingTimeline = ({ order }) => {
                         <p className="text-[11px] font-bold text-brand-text">
                           {new Date(step.ts).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                         </p>
-                        <p className="text-[10px] text-gray-400">
+                        <p className="text-[11px] text-gray-400">
                           {new Date(step.ts).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
                         </p>
                       </div>

@@ -2,15 +2,8 @@ import React, { useState, useEffect } from "react";
 import { productPath } from "../../utils/productPath";
 import GrowthSlot from "../../growth/GrowthSlot";
 import useStoreModule from "../../hooks/useStoreModule";
+import { Heart, Minus, Plus, Star } from "lucide-react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import {
-  FaStar, FaRegStar, FaStarHalfAlt,
-  FaHeart, FaRegHeart,
-  FaTruck, FaShieldAlt, FaUndo,
-  FaCheckCircle, FaShoppingCart, FaBolt,
-  FaChevronRight, FaChevronDown, FaChevronUp,
-  FaTag
-} from "react-icons/fa";
 import { useQuery } from "@tanstack/react-query";
 import { getProductBySlug } from "../../services/productApi";
 import RelatedProduct from "../../pages/home/RelatedProduct";
@@ -39,31 +32,15 @@ const COLOR_MAP = {
 };
 const toHex = (n) => COLOR_MAP[n?.toLowerCase().trim()] || null;
 
-/* ── Stars ── */
-function Stars({ v = 0, size = 13 }) {
-  return (
-    <span className="flex items-center gap-0.5">
-      {[1,2,3,4,5].map(i => (
-        i <= Math.floor(v)   ? <FaStar      key={i} size={size} className="text-amber-400" /> :
-        i - 0.5 <= v        ? <FaStarHalfAlt key={i} size={size} className="text-amber-400" /> :
-                              <FaRegStar    key={i} size={size} className="text-gray-300" />
-      ))}
-    </span>
-  );
-}
-
 /* ── Collapsible section ── */
 function Collapse({ title, open, onToggle, children }) {
   return (
-    <div className="border-b border-primary-100 last:border-0">
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between px-5 py-4 text-left group"
-      >
-        <span className="text-sm font-semibold text-brand-text group-hover:text-primary-600 transition-colors">{title}</span>
-        {open ? <FaChevronUp size={13} className="text-primary-400" /> : <FaChevronDown size={13} className="text-primary-400" />}
+    <div className="border-b border-brand-text/10">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 text-left">
+        <span className="text-sm font-medium uppercase tracking-[0.08em]">{title}</span>
+        {open ? <Minus size={16} strokeWidth={1.5} /> : <Plus size={16} strokeWidth={1.5} />}
       </button>
-      {open && <div className="px-5 pb-5">{children}</div>}
+      {open && <div className="pb-5">{children}</div>}
     </div>
   );
 }
@@ -176,19 +153,15 @@ export default function ProductDetails() {
 
   /* ── loading / error ── */
   if (isLoading) return (
-    <div className="min-h-screen flex items-center justify-center bg-primary-50/30">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-12 h-12 rounded-full border-4 border-primary-500 border-t-transparent animate-spin" />
-        <p className="text-sm text-primary-400 font-medium tracking-wide">Loading product…</p>
-      </div>
+    <div className="shell grid gap-6 py-6 lg:grid-cols-2" aria-busy="true">
+      <div className="aspect-[4/5] animate-pulse bg-primary-50" />
+      <div className="space-y-4"><div className="h-9 w-2/3 animate-pulse bg-primary-50" /><div className="h-6 w-1/3 animate-pulse bg-primary-50" /></div>
     </div>
   );
   if (error || !product) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        <p className="text-gray-600 font-medium text-lg mb-4">Product not found</p>
-        <button onClick={() => navigate("/")} className="text-primary-600 text-sm hover:underline">← Back to Home</button>
-      </div>
+    <div className="shell grid min-h-[60vh] place-content-center justify-items-center text-center">
+      <h1 className="title">We could not find that product</h1>
+      <Link to="/new-products" className="text-link">See what is new</Link>
     </div>
   );
 
@@ -210,10 +183,12 @@ export default function ProductDetails() {
 
   const doAdd = async () => {
     if (soldOut) return;
-    if (!variant || !color) return alert("Please select a size and shade.");
+    // Shade is only required when the variant has shades (perfume, skincare and similar have none)
+    if (!variant || (variant.color?.length > 0 && !color)) return alert("Please select a shade.");
+    const shade = color || "default";
     const r = await addToCart(
-      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color } },
-      variant.size, color, qty
+      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color: shade } },
+      variant.size, shade, qty
     );
     if (r.success) setToastMsg("Added to your bag");
     else alert("Could not add this to your bag.");
@@ -221,386 +196,197 @@ export default function ProductDetails() {
 
   const doBuy = async () => {
     if (soldOut) return;
-    if (!variant || !color) return alert("Please select a size and shade.");
+    // Shade is only required when the variant has shades (perfume, skincare and similar have none)
+    if (!variant || (variant.color?.length > 0 && !color)) return alert("Please select a shade.");
+    const shade = color || "default";
     const r = await addToCart(
-      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color } },
-      variant.size, color, qty
+      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color: shade } },
+      variant.size, shade, qty
     );
     if (r.success) navigate("/cart");
   };
 
   /* ═══════════════ RENDER ═══════════════ */
+  const images = pimages || [];
+  const specs = [];
+  Object.entries(product.specifications || {}).forEach(([k, v]) => v && specs.push([k, String(v)]));
+  Object.entries(additionalInfo || {}).forEach(([k, v]) => {
+    if (!v || typeof v === "object") return;
+    const label = k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+    specs.push([label, k === "shelfLife" ? `${v} months` : String(v)]);
+  });
+  if (productCode) specs.push(["Product code", productCode]);
+  if (product.weight) specs.push(["Weight", `${product.weight} kg`]);
+  const toggle = (key) => () => setSection((current) => (current === key ? null : key));
+  const optionClass = (selected) =>
+    `min-h-11 min-w-16 cursor-pointer border px-4 text-sm transition-colors ${selected ? "border-accent bg-accent text-white" : "border-brand-text/20 hover:border-accent"}`;
+
   return (
-    <div className="min-h-screen bg-brand-bg">
+    <div className="bg-brand-bg pb-20 lg:pb-0">
+      <nav aria-label="Breadcrumb" className="shell flex items-center gap-2 py-3 text-xs text-brand-text/55">
+        <Link to="/" className="py-1">Home</Link>
+        {category?.slug && (<><span aria-hidden="true">/</span><Link to={`/${category.slug}`} className="py-1">{category.name}</Link></>)}
+        <span aria-hidden="true">/</span>
+        <span className="truncate text-brand-text">{name}</span>
+      </nav>
 
-      {/* ═══ Breadcrumb ═══ */}
-      <div className="bg-brand-bg border-b border-secondary-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-          <nav className="flex items-center gap-2 text-[11px] font-semibold text-gray-500">
-            <span className="hover:text-primary-600 cursor-pointer" onClick={() => navigate("/")}>Home</span>
-            <span className="text-gray-300">/</span>
-            <span className="hover:text-primary-600 cursor-pointer">{category?.name}</span>
-            <span className="text-gray-300">/</span>
-            <span className="text-brand-text truncate max-w-[150px] sm:max-w-none">{name}</span>
-          </nav>
+      <div className="shell grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <div className="-mx-5 md:mx-0 lg:sticky lg:top-24 lg:self-start">
+          <div className="relative aspect-[4/5] overflow-hidden bg-primary-50">
+            <img src={mainImg || images[0]} alt={name} width="800" height="1000" className="h-full w-full object-cover" />
+            <button
+              type="button"
+              onClick={async () => setWished(await toggleWishlistHelper(product, !!user))}
+              className="absolute right-3 top-3 grid size-11 cursor-pointer place-items-center rounded-full bg-white/90"
+              aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
+              aria-pressed={wished}
+            >
+              <Heart size={19} strokeWidth={1.5} className={wished ? "fill-primary-600 text-primary-600" : ""} />
+            </button>
+          </div>
+          {images.length > 1 && (
+            <div className="scrollbar-hide mt-2 flex gap-2 overflow-x-auto px-5 md:px-0">
+              {images.map((img, i) => (
+                <button key={img} type="button" onClick={() => setMainImg(img)} aria-label={`Show photo ${i + 1}`} aria-pressed={mainImg === img}
+                  className={`h-20 w-16 shrink-0 cursor-pointer overflow-hidden border ${mainImg === img ? "border-accent" : "border-transparent"}`}>
+                  <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
 
-      {/* ═══ Main Grid ═══ */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16">
+        <div className="min-w-0">
+          {category?.name && <p className="eyebrow">{category.name}{combosOn && product.isCombo ? " · Combo" : ""}</p>}
+          <h1 className="mt-2 text-[2rem] leading-tight lg:text-[2.75rem]">{name}</h1>
+          {reviewCount > 0 && (
+            <button type="button" onClick={() => setSection("reviews")} className="mt-1 flex min-h-9 cursor-pointer items-center gap-1.5 text-sm text-brand-text/65">
+              <Star size={15} className="fill-secondary-600 text-secondary-600" aria-hidden="true" />
+              {parseFloat(rating || 0).toFixed(1)} · {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
+            </button>
+          )}
 
-          {/* ══ LEFT — image panel & Trust Info ══ */}
-          <div className="flex flex-col gap-8 lg:sticky lg:top-8 h-max">
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              {/* Thumbnails column */}
-              <div className="flex sm:flex-col gap-2 overflow-x-auto sm:overflow-y-auto scrollbar-hide sm:w-20 sm:max-h-[500px] order-2 sm:order-1">
-                {pimages.map((img, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setMainImg(img)}
-                    className={`shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-sm border-2 overflow-hidden p-1 transition-all duration-300 ${
-                      mainImg === img
-                        ? "border-primary-600 shadow-md shadow-primary-100 scale-105"
-                        : "border-secondary-200 hover:border-primary-200 bg-secondary-50/60"
-                    }`}
-                  >
-                    <img src={img} alt={`${name} - view ${i + 1}`} width="80" height="80" loading="lazy" decoding="async" className="w-full h-full object-contain" />
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-3">
+            <span className="text-2xl font-medium">{formatINR(price)}</span>
+            {mrp > price && (
+              <>
+                <span className="text-sm text-brand-text/45 line-through">{formatINR(mrp)}</span>
+                <span className="text-sm text-primary-700">{disc}% off</span>
+              </>
+            )}
+          </p>
+          <p className="mt-1 text-xs text-brand-text/50">Inclusive of all taxes</p>
+
+          {variant?.color?.length > 0 && (
+            <fieldset className="mt-6 border-t border-brand-text/10 pt-5">
+              <legend className="sr-only">Shade</legend>
+              <p className="text-sm">Shade: <span className="text-brand-text/65">{color}</span></p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {variant.color.map((c) => (
+                  <button key={c} type="button" title={c} aria-label={c} aria-pressed={color === c} onClick={() => handleColorChange(c, variant)}
+                    className={`grid size-11 cursor-pointer place-items-center rounded-full border ${color === c ? "border-accent" : "border-transparent"}`}>
+                    <span className="size-8 rounded-full border border-black/15" style={{ background: toHex(c) || "#d9d2d4" }} />
                   </button>
                 ))}
               </div>
+            </fieldset>
+          )}
 
-              {/* Main image */}
-              <div className="relative flex-1 rounded-sm border border-secondary-200 bg-brand-bg shadow-sm overflow-hidden flex items-center justify-center group order-1 sm:order-2" style={{ minHeight: 450 }}>
-                {disc > 0 && (
-                  <div className="absolute top-4 left-4 bg-primary-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10 uppercase tracking-widest">
-                    {disc}% OFF
-                  </div>
-                )}
-                <button
-                  onClick={async () => setWished(await toggleWishlistHelper(product, !!user))}
-                  aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
-                  aria-pressed={wished}
-                  className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-brand-bg/80 backdrop-blur-md shadow-md flex items-center justify-center border border-secondary-200 hover:border-primary-300 transition-all hover:scale-110"
-                >
-                  {wished
-                    ? <FaHeart    size={18} className="text-accent" />
-                    : <FaRegHeart size={18} className="text-gray-400" />}
-                </button>
-                <img
-                  src={mainImg}
-                  alt={name}
-                  width="420"
-                  height="420"
-                  className="max-h-[480px] w-full object-contain transition-all duration-500"
-                loading="lazy" decoding="async" />
+          {variants?.length > 0 && (
+            <fieldset className="mt-6 border-t border-brand-text/10 pt-5">
+              <legend className="sr-only">Size</legend>
+              <p className="text-sm">Size</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {variants.map((v) => (
+                  <button key={v.size} type="button" aria-pressed={variant?.size === v.size} onClick={() => handleVariantChange(v)} className={optionClass(variant?.size === v.size)}>
+                    {v.size}
+                  </button>
+                ))}
               </div>
-            </div>
+            </fieldset>
+          )}
 
+          {showCombo && (
+            <section aria-labelledby="combo-contents" className="mt-6 border-t border-brand-text/10 pt-5">
+              <h2 id="combo-contents" className="text-xl">What&apos;s in this combo</h2>
+              <ul className="mt-2 divide-y divide-brand-text/10">
+                {comboItems.map((ci, i) => {
+                  const p = ci.product;
+                  const img = Array.isArray(p.image) ? p.image[0] : p.image;
+                  return (
+                    <li key={p._id || i} className="flex items-center gap-3 py-3">
+                      <Link to={productPath(p)} className="size-14 shrink-0 overflow-hidden bg-primary-50">
+                        {img && <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />}
+                      </Link>
+                      <div className="min-w-0 flex-1 text-sm">
+                        <Link to={productPath(p)} className="line-clamp-2">{p.name}</Link>
+                        <p className="text-xs text-brand-text/55">
+                          {(ci.variantSize || p.size) ? `${ci.variantSize || p.size} · ` : ""}× {Number(ci.quantity) || 1}
+                          {p.inStock === false && <span className="ml-2 text-rose-700">Out of stock</span>}
+                        </p>
+                      </div>
+                      <span className="text-sm">{formatINR(p.price)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              {comboSave > 0 && <p className="mt-2 text-sm text-primary-700">Bought separately {formatINR(comboRegular)}. You save {formatINR(comboSave)} ({comboSavePct}%).</p>}
+              {outOfStockItems.length > 0 && <p role="status" className="mt-2 text-sm text-rose-700">Unavailable right now: {outOfStockItems.map((ci) => ci.product.name).join(", ")}.</p>}
+            </section>
+          )}
+
+          {!soldOut && stockLeft !== null && stockLeft > 0 && stockLeft <= 5 && <p className="mt-5 text-sm text-amber-800">Only {stockLeft} left</p>}
+
+          <div className="mt-6 hidden gap-3 lg:flex">
+            <button type="button" onClick={doAdd} disabled={soldOut} className="btn btn-solid flex-1 disabled:opacity-50">{soldOut ? "Sold out" : "Add to bag"}</button>
+            <button type="button" onClick={doBuy} disabled={soldOut} className="btn btn-line flex-1 disabled:opacity-50">Buy now</button>
           </div>
+          <GrowthSlot name="productPage.afterActions" product={product} variant={variant} soldOut={soldOut} />
+          <GrowthSlot name="productPage.seo" product={product} variant={variant} />
 
-          {/* ══ RIGHT — details panel ══ */}
-          <div className="flex flex-col gap-6">
-
-            {/* Title + rating + SKU */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-primary-600/80">{category?.name}</p>
-                {productCode && (
-                  <span className="text-[10px] text-gray-400 font-bold uppercase">
-                    SKU: {productCode}
-                  </span>
-                )}
-              </div>
-              {combosOn && product.isCombo && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-700 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white ring-1 ring-secondary/60">
-                  <FaTag size={9} aria-hidden="true" /> Combo
-                </span>
-              )}
-              <h1 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-brand-text leading-tight">{name}</h1>
-
-              {reviewCount > 0 && (
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-2 bg-primary-50 border border-primary-100 px-3 py-1.5 rounded-full">
-                    <Stars v={parseFloat(rating) || 0} size={12} />
-                    <span className="text-sm font-bold text-primary-700">{parseFloat(rating || 0).toFixed(1)}</span>
-                  </div>
-                  <span className="text-sm text-gray-500">
-                    {reviewCount} {reviewCount === 1 ? "rating" : "ratings"}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Price */}
-            <div className="flex flex-wrap items-baseline gap-3 pb-5 border-b border-primary-50">
-              <span className="text-3xl font-extrabold text-brand-text">₹{price.toLocaleString("en-IN")}</span>
-              {mrp > price && (
-                <>
-                  <span className="text-base text-gray-400 line-through">₹{mrp.toLocaleString("en-IN")}</span>
-                  <span className="text-base font-bold text-emerald-600">{disc}% off</span>
-                </>
-              )}
-              <span className="text-xs text-gray-400 w-full -mt-1">Inclusive of all taxes</span>
-            </div>
-
-            {/* Combo contents */}
-            {showCombo && (
-              <section aria-labelledby="combo-contents" className="rounded-sm border border-primary-100 bg-secondary-50/50 p-4 sm:p-5">
-                <h2 id="combo-contents" className="font-serif text-lg font-bold text-brand-text">What&apos;s in this combo</h2>
-                <ul className="mt-3 divide-y divide-primary-100">
-                  {comboItems.map((ci, i) => {
-                    const p = ci.product;
-                    const qtyN = Number(ci.quantity) || 1;
-                    const img = Array.isArray(p.image) ? p.image[0] : p.image;
-                    return (
-                      <li key={p._id || i} className="flex items-center gap-3 py-2.5">
-                        <Link to={productPath(p)} className="h-14 w-14 shrink-0 overflow-hidden rounded-sm border border-secondary-200 bg-brand-bg">
-                          {img && <img src={img} alt={p.name} className="h-full w-full object-contain p-1" loading="lazy" decoding="async" />}
-                        </Link>
-                        <div className="min-w-0 flex-1">
-                          <Link to={productPath(p)} className="line-clamp-2 text-sm font-semibold text-brand-text hover:text-primary-600">
-                            {p.name}
-                          </Link>
-                          <p className="mt-0.5 text-xs text-gray-500">
-                            {(ci.variantSize || p.size) && <span>{ci.variantSize || p.size} · </span>}
-                            <span className="font-bold text-brand-text">× {qtyN}</span>
-                            {p.inStock === false && <span className="ml-2 font-bold text-rose-600">Out of stock</span>}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-sm font-bold text-brand-text">{formatINR(p.price)}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                <dl className="mt-3 space-y-1.5 border-t border-primary-100 pt-3 text-sm">
-                  {comboRegular > 0 && (
-                    <div className="flex justify-between text-gray-600">
-                      <dt>Regular price</dt>
-                      <dd className="line-through">{formatINR(comboRegular)}</dd>
-                    </div>
-                  )}
-                  <div className="flex justify-between font-bold text-brand-text">
-                    <dt>Combo price</dt>
-                    <dd className="text-base">{formatINR(price)}</dd>
-                  </div>
-                </dl>
-
-                {comboSave > 0 && (
-                  <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-extrabold text-white shadow-sm">
-                    <FaTag size={11} aria-hidden="true" /> You save {formatINR(comboSave)} ({comboSavePct}%)
-                  </p>
-                )}
-
-                {outOfStockItems.length > 0 && (
-                  <p role="status" className="mt-3 text-xs font-semibold text-rose-600">
-                    Currently unavailable: {outOfStockItems.map((ci) => ci.product.name).join(", ")} is out of stock.
-                  </p>
-                )}
-              </section>
-            )}
-
-            {/* Size selector */}
-            {variants?.length > 0 && (
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-semibold text-brand-text">
-                    Size
-                    {variant?.size && <span className="font-normal text-primary-600 ml-1">— {variant.size}</span>}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {variants.map((v, i) => (
-                    <button
-                      key={i}
-                      onClick={() => handleVariantChange(v)}
-                      className={`px-4 py-2 rounded-full text-sm font-semibold border-2 transition-all ${
-                        variant?.size === v.size
-                          ? "border-primary-500 bg-primary-50 text-primary-700 shadow-sm"
-                          : "border-secondary-200 text-gray-600 hover:border-primary-300 hover:text-primary-600"
-                      }`}
-                    >
-                      {v.size}
-                    </button>
+          <div className="mt-6 border-t border-brand-text/10">
+            <Collapse title="Description" open={section === "desc"} onToggle={toggle("desc")}>
+              <p className="whitespace-pre-line text-sm leading-7 text-brand-text/70">{description}</p>
+            </Collapse>
+            {specs.length > 0 && (
+              <Collapse title="Details" open={section === "specs"} onToggle={toggle("specs")}>
+                <dl className="divide-y divide-brand-text/10 text-sm">
+                  {specs.map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[40%_1fr] gap-3 py-2.5"><dt className="text-brand-text/55">{k}</dt><dd className="break-words">{v}</dd></div>
                   ))}
-                </div>
-              </div>
+                </dl>
+              </Collapse>
             )}
-
-            {/* Shade / Color selector */}
-            {variant?.color?.length > 0 && (
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-sm font-semibold text-brand-text">Shade</span>
-                  <span className="text-sm text-primary-600 font-medium italic">{color}</span>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  {variant.color.map((c, i) => {
-                    const hex = toHex(c);
-                    const sel = color === c;
-                    return (
-                      <button
-                        key={i}
-                        title={c}
-                        onClick={() => handleColorChange(c, variant)}
-                        className={`relative w-10 h-10 rounded-full border-2 transition-all ${
-                          sel ? "border-primary-500 scale-110" : "border-transparent hover:border-primary-300"
-                        }`}
-                      >
-                        <span className="block w-full h-full rounded-full border border-black/10" style={{ background: hex || "#d1d5db" }} />
-                        {sel && <FaCheckCircle size={12} className="absolute -bottom-0.5 -right-0.5 text-primary-600 bg-brand-bg rounded-full" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+            <Collapse title="Delivery and returns" open={section === "ship"} onToggle={toggle("ship")}>
+              <p className="text-sm leading-7 text-brand-text/70">
+                We deliver across India. Charges are shown at checkout. Read our{" "}
+                <Link to="/return-exchange-policy" className="underline underline-offset-4">returns and exchanges policy</Link>.
+              </p>
+            </Collapse>
+            <GrowthSlot name="productPage.beforeReviews" product={product} />
+            {reviewsEnabled && (
+              <Collapse title={reviewCount ? `Reviews (${reviewCount})` : "Reviews"} open={section === "reviews"} onToggle={toggle("reviews")}>
+                <ReviewTab productId={product._id} reviews={reviews} setReviews={(r) => { product.reviews = r; }} />
+              </Collapse>
             )}
-
-            {soldOut && (
-              <p role="status" className="mb-3 text-sm font-bold text-rose-600">Out of stock</p>
-            )}
-            {!soldOut && stockLeft !== null && stockLeft > 0 && stockLeft <= 5 && (
-              <p className="mb-3 text-sm font-semibold text-amber-700">Only {stockLeft} left in stock</p>
-            )}
-
-            {/* CTAs */}
-            <div className="flex gap-4">
-              <button
-                onClick={doAdd}
-                disabled={soldOut}
-                className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg border-2 border-primary-500 text-primary-600 font-bold py-4 rounded-sm hover:bg-primary-50 active:scale-[0.98] transition-all shadow-sm text-sm sm:text-base"
-              >
-                <FaShoppingCart size={16} /> {soldOut ? "Out of stock" : "Add to bag"}
-              </button>
-              <button
-                onClick={doBuy}
-                disabled={soldOut}
-                className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-accent hover:bg-accent-700 active:scale-[0.98] text-white font-bold py-4 rounded-sm transition-all text-sm sm:text-base"
-              >
-                <FaBolt size={14} /> Buy now
-              </button>
-            </div>
-            <GrowthSlot name="productPage.afterActions" product={product} variant={variant} soldOut={soldOut} />
-            <GrowthSlot name="productPage.seo" product={product} variant={variant} />
-
-            <ul className="divide-y divide-brand-text/10 border-y border-brand-text/10 text-sm text-brand-text/70">
-              <li className="py-3">Delivery across India</li>
-              <li className="py-3"><Link to="/return-exchange-policy" className="underline underline-offset-4">Returns and exchanges</Link></li>
-              {productCode && <li className="py-3">Product code: {productCode}</li>}
-            </ul>
           </div>
         </div>
-
-        {/* ═══ Info Accordions ═══ */}
-        <div className="mt-10 rounded-sm border border-primary-100 overflow-hidden shadow-sm">
-          <Collapse
-            title="Description"
-            open={section === "desc"}
-            onToggle={() => setSection(s => s === "desc" ? null : "desc")}
-          >
-            <p className="text-sm text-gray-600 leading-7">{description}</p>
-          </Collapse>
-
-          <Collapse
-            title="Specifications"
-            open={section === "specs"}
-            onToggle={() => setSection(s => s === "specs" ? null : "specs")}
-          >
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <tbody>
-                  {(() => {
-                    const specEntries = [];
-                    
-                    // 1. First preference: Dynamic Specifications Map from backend
-                    if (product.specifications && Object.keys(product.specifications).length > 0) {
-                      Object.entries(product.specifications).forEach(([k, v]) => {
-                        if (v) specEntries.push([k, v]);
-                      });
-                    }
-
-                    // 2. Second preference: Dynamic additionalInfo fields
-                    if (additionalInfo && Object.keys(additionalInfo).length > 0) {
-                      if (additionalInfo.skinType) specEntries.push(["Skin Type", additionalInfo.skinType]);
-                      if (additionalInfo.shelfLife) specEntries.push(["Shelf Life", `${additionalInfo.shelfLife} Months`]);
-                      if (additionalInfo.usageInstructions) specEntries.push(["Usage", additionalInfo.usageInstructions]);
-                      
-                      // Render any custom keys present in additionalInfo
-                      Object.entries(additionalInfo).forEach(([k, v]) => {
-                        if (!["skinType", "shelfLife", "usageInstructions"].includes(k) && typeof v !== 'object' && v) {
-                          const formattedKey = k.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-                          specEntries.push([formattedKey, String(v)]);
-                        }
-                      });
-                    }
-
-                    // Fallback defaults if empty
-                    if (specEntries.length === 0) {
-                      specEntries.push(["Product Code", productCode || "N/A"]);
-                      specEntries.push(["Category", category?.name || "General"]);
-                      if (product.weight) specEntries.push(["Weight", `${product.weight} kg`]);
-                    }
-
-                    return specEntries.map(([k, v]) => (
-                      <tr key={k} className="border-b border-primary-50 last:border-0">
-                        <td className="py-3 pr-6 text-gray-500 w-2/5 font-medium align-top">{k}</td>
-                        <td className="py-3 text-brand-text font-semibold">{v}</td>
-                      </tr>
-                    ));
-                  })()}
-                </tbody>
-              </table>
-            </div>
-          </Collapse>
-
-          <GrowthSlot name="productPage.beforeReviews" product={product} />
-          {reviewsEnabled && <Collapse
-            title={`Customer Reviews ${reviewCount ? `(${reviewCount})` : ""}`}
-            open={section === "reviews"}
-            onToggle={() => setSection(s => s === "reviews" ? null : "reviews")}
-          >
-            <ReviewTab
-              productId={product._id}
-              reviews={reviews}
-              setReviews={r => { product.reviews = r; }}
-            />
-          </Collapse>}
-        </div>
-
-        {/* ═══ Related Products ═══ */}
-        <div className="mt-12 pt-8 border-t border-primary-50">
-          <RelatedProduct categorySlug={category?.slug} />
-        </div>
       </div>
 
-      {/* ═══ Mobile sticky CTA ═══ */}
-      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] pdp-bar z-30 flex border-t border-brand-text/10 bg-brand-bg md:bottom-0 lg:hidden">
-        <button
-          onClick={doAdd}
-          disabled={soldOut}
-          className="disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg text-primary-600 font-bold py-4 text-sm border-r border-primary-100"
-        >
-          <FaShoppingCart size={15} /> {soldOut ? "Out of stock" : "Add to bag"}
-        </button>
-        <button
-          onClick={doBuy}
-          disabled={soldOut}
-          className="disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-accent text-white font-bold py-4 text-sm"
-        >
-          <FaBolt size={13} /> Buy now
-        </button>
+      <div className="shell">
+        <RelatedProduct categorySlug={category?.slug} excludeId={product._id} />
       </div>
 
-      {/* ═══ Toast ═══ */}
+      {/* Phone buy bar, above the bottom navigation */}
+      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 grid grid-cols-2 gap-2 border-t border-brand-text/10 bg-brand-bg p-2 md:bottom-0 lg:hidden">
+        <button type="button" onClick={doBuy} disabled={soldOut} className="btn btn-line min-h-11 disabled:opacity-50">Buy now</button>
+        <button type="button" onClick={doAdd} disabled={soldOut} className="btn btn-solid min-h-11 disabled:opacity-50">{soldOut ? "Sold out" : "Add to bag"}</button>
+      </div>
+
       {toastMsg && (
-        <div className="fixed bottom-36 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
-          <FaCheckCircle className="text-primary-400" size={15} />
+        <div role="status" className="animate-fadeIn fixed bottom-36 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap bg-brand-text px-5 py-3 text-sm text-white lg:bottom-6">
           {toastMsg}
-          <button onClick={() => navigate("/cart")} className="ml-1 font-bold text-primary-300 hover:text-white">
-            View bag
-          </button>
+          <button type="button" onClick={() => navigate("/cart")} className="cursor-pointer underline underline-offset-4">View bag</button>
         </div>
       )}
     </div>

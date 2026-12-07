@@ -181,7 +181,7 @@ export default function DesktopHeader() {
               <Link to="/wishlist" className="relative transition hover:text-primary-600" aria-label="Wishlist">
                 <Heart size={22} strokeWidth={1.8} />
                 {wishlistCount > 0 && (
-                  <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[#2b1c26] px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                  <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[#2b1c26] px-1 text-[11px] font-bold text-white ring-2 ring-white">
                     {wishlistCount}
                   </span>
                 )}
@@ -200,7 +200,7 @@ export default function DesktopHeader() {
             <Link to="/cart" className="relative transition hover:text-primary-600" aria-label="Bag">
               <ShoppingBag size={23} strokeWidth={1.8} />
               {totalQuantity > 0 && (
-                <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-primary-600 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-primary-600 px-1 text-[11px] font-bold text-white ring-2 ring-white">
                   {totalQuantity > 99 ? "99+" : totalQuantity}
                 </span>
               )}

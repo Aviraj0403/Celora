@@ -228,7 +228,7 @@ export default function Invoice() {
                   <tr key={index} className="border-b border-primary-100">
                     <td className="py-2 px-3">
                       <div className="font-semibold">{itemName}</div>
-                      <div className="text-[10px] text-gray-500 uppercase tracking-tighter">
+                      <div className="text-[11px] text-gray-500 uppercase tracking-tighter">
                         Size: {itemSize} | Color: {itemColor}
                       </div>
                     </td>
@@ -258,7 +258,7 @@ export default function Invoice() {
           </div>
 
           <div className="flex items-center gap-4 pt-2 border-t border-primary-100 w-full justify-end">
-            <span className="text-gray-500 uppercase tracking-widest text-[10px] font-black">Grand Total</span>
+            <span className="text-gray-500 uppercase tracking-widest text-[11px] font-black">Grand Total</span>
             <span className="text-2xl text-primary-600 font-black">
               ₹{displayFinal.toFixed(2)}
             </span>
