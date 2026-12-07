@@ -798,7 +798,7 @@ export default function CheckoutPage() {
     : "Place Order (COD)";
 
   const methodCls = (active) =>
-    `flex-1 border-2 rounded-sm p-4 cursor-pointer transition flex items-center gap-3 focus-within:ring-2 focus-within:ring-primary-400 ${
+    `flex-1 border-2 rounded-xl p-4 cursor-pointer transition flex items-center gap-3 focus-within:ring-2 focus-within:ring-primary-400 ${
       active ? "border-primary-500 bg-primary-50 shadow-sm" : "border-secondary-200 hover:bg-secondary-50"
     }`;
 
@@ -820,8 +820,8 @@ export default function CheckoutPage() {
     if (!fast?.otpLoginAtCheckout) return <Navigate to="/signin" state={{ from: location }} replace />;
     return (
       <div className="min-h-[60vh] bg-brand-bg flex justify-center items-start p-4 sm:p-8">
-        <div className="w-full max-w-md bg-white border border-brand-text/10 p-5 sm:p-8">
-          <h1 className="text-3xl mb-1">Sign in to checkout</h1>
+        <div className="w-full max-w-md bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
+          <h1 className="font-serif text-xl font-bold text-brand-text mb-1 text-center">Sign in to checkout</h1>
           <p className="text-sm text-gray-600 mb-5 text-center">Verify your mobile number to continue. Your cart is saved.</p>
           <InlineOtpLogin />
         </div>
@@ -854,9 +854,9 @@ export default function CheckoutPage() {
   if (cartItems.length === 0) {
     return (
       <div className="min-h-[60vh] bg-brand-bg flex flex-col items-center justify-center p-8 text-center">
-        <h1 className="font-serif text-2xl font-bold text-brand-text">Your bag is empty</h1>
+        <h1 className="font-serif text-2xl font-bold text-brand-text">Your cart is empty</h1>
         <p className="mt-2 text-sm text-gray-600">Add something meaningful to your cart to check out.</p>
-        <Link to="/new-products" className="btn btn-solid mt-5">
+        <Link to="/new-products" className="mt-5 rounded-xl bg-primary-500 px-6 py-3 text-sm font-bold text-white hover:bg-primary-600">
           Explore products
         </Link>
       </div>
@@ -864,7 +864,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-bg flex justify-center items-start px-5 py-6 sm:p-8">
+    <div className="min-h-screen bg-brand-bg flex justify-center items-start p-4 sm:p-8">
       <AddressSidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
@@ -874,8 +874,8 @@ export default function CheckoutPage() {
       />
 
       <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="border-t border-brand-text/10 pt-6 lg:border lg:bg-white lg:p-8">
-          <h1 className="text-2xl mb-5">Delivery address</h1>
+        <div className="bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
+          <h1 className="font-serif text-xl font-bold text-brand-text mb-6 text-center">Shipping Information</h1>
 
           {fast ? (
             <>
@@ -907,7 +907,7 @@ export default function CheckoutPage() {
                 addresses.map((addr) => (
                   <label
                     key={addr._id}
-                    className={`block border-2 rounded-sm p-4 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-400 ${
+                    className={`block border-2 rounded-xl p-4 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-400 ${
                       selectedAddress?._id === addr._id
                         ? "border-primary-500 bg-primary-50"
                         : "border-secondary-200 hover:bg-secondary-50"
@@ -942,7 +942,7 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setIsSidebarOpen(true)}
-                className="btn btn-line w-full sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                className="bg-primary-500 text-white font-semibold px-4 py-2 md:px-6 md:py-3 rounded-lg hover:bg-primary-600 shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 + Add New Address
               </button>
@@ -950,9 +950,9 @@ export default function CheckoutPage() {
             </>
           )}
 
-          <h2 className="text-2xl mt-8 mb-4">Payment</h2>
+          <h2 className="text-center font-serif font-bold text-lg mb-4 text-brand-text">Select Payment Method</h2>
 
-          <div className="border-l-2 border-secondary-500 bg-secondary-50 px-4 py-3 mb-4 text-sm text-brand-text">
+          <div className="bg-secondary-50 border border-secondary-200 rounded-xl p-3 mb-4 text-sm text-brand-text">
             <p className="font-medium mb-1">Important</p>
             <p>Complete payment within 10 minutes to avoid timeout.</p>
           </div>
@@ -1010,7 +1010,7 @@ export default function CheckoutPage() {
                 type="button"
                 onClick={placeOrder}
                 disabled={payDisabled}
-                className="btn btn-solid w-full disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                className="w-full sm:w-auto bg-primary-500 text-white font-extrabold px-10 py-3.5 rounded-xl hover:bg-primary-600 disabled:opacity-60 disabled:cursor-not-allowed transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 {payLabel}
               </button>
@@ -1018,8 +1018,8 @@ export default function CheckoutPage() {
           </fieldset>
         </div>
 
-        <div className="border-t border-brand-text/10 pt-6 lg:border lg:bg-white lg:p-8">
-          <h2 className="text-2xl mb-5">Order summary</h2>
+        <div className="bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
+          <h2 className="font-serif text-xl font-bold text-brand-text mb-6 text-center">Order Summary</h2>
 
           {/* Live region: price changes and stock problems are announced to assistive tech */}
           <div aria-live="polite" role="status" className="space-y-3 mb-4">

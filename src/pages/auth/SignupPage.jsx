@@ -70,16 +70,21 @@ const SignupPage = () => {
   return (
     <div className="min-h-screen relative flex items-center justify-center px-4 py-6 bg-brand-bg font-sans">
       {/* Soft Theme Background */}
-            <div className="relative z-10 w-full max-w-2xl">
+      <div className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none">
+        <div className="absolute top-[-5%] left-[-5%] w-[30%] h-[30%] bg-primary-100/50 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-secondary-100/50 rounded-full blur-[100px]" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-2xl">
         {/* Branding */}
         <div className="hidden md:block text-center mb-8">
           <BrandMark size="lg" className="inline-flex" />
         </div>
 
         {/* Elegant Card */}
-        <div className="bg-brand-bg border-0 md:border md:border-brand-text/10 md:bg-white py-2 md:p-12 relative overflow-hidden">
+        <div className="bg-brand-bg rounded-2xl md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(125,44,95,0.10)] border border-primary-100 px-4 py-6 md:p-12 relative overflow-hidden">
           <div className="text-center mb-8">
-            <h1 className="title">Create account</h1>
+            <h1 className="text-3xl font-serif font-bold text-brand-text tracking-tight">Create Account</h1>
             <p className="mt-1 text-brand-text/60 text-sm">Join Celora and find your own shade</p>
           </div>
 
@@ -88,7 +93,7 @@ const SignupPage = () => {
             <button
               onClick={handleGoogle}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-4 bg-brand-bg border border-gray-200 h-12 rounded-sm hover:bg-gray-50 transition-all disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-4 bg-brand-bg border border-gray-200 py-3.5 rounded-2xl hover:bg-gray-50 transition-all disabled:opacity-50"
             >
               <FcGoogle size={20} />
               <span className="text-sm font-semibold text-brand-text">Sign up with Google</span>
@@ -113,7 +118,7 @@ const SignupPage = () => {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-brand-text/25 rounded-sm text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
@@ -126,7 +131,7 @@ const SignupPage = () => {
                     value={form.firstName}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-brand-text/25 rounded-sm text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
@@ -139,7 +144,7 @@ const SignupPage = () => {
                     value={form.lastName}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-brand-text/25 rounded-sm text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
@@ -153,7 +158,7 @@ const SignupPage = () => {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-brand-text/25 rounded-sm text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
@@ -167,7 +172,7 @@ const SignupPage = () => {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-brand-text/25 rounded-sm text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
@@ -176,11 +181,11 @@ const SignupPage = () => {
                   <input
                     name="phoneNumber"
                     type="tel"
-                    placeholder="Phone number"
+                    placeholder="Phone No"
                     value={form.phoneNumber}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-brand-text/25 rounded-sm text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
               </div>
@@ -195,7 +200,7 @@ const SignupPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-accent text-white h-12 rounded-sm font-semibold uppercase tracking-wide hover:bg-accent-600 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+                className="w-full bg-accent text-white h-12 rounded-xl font-semibold shadow-lg shadow-primary-100 hover:bg-accent-600 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
               >
                 <span className="text-sm">{isSubmitting ? "Creating account..." : "Create account"}</span>
                 {!isSubmitting && <ChevronRight size={18} />}

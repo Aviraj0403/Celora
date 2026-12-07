@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getProductsByCategorySlug } from "../../services/productApi"; // Adjust path if necessary
 import ProductCard from "../../components/Product/ProductCard"; // Assuming ProductCard is a reusable component
 
-export default function RelatedProduct({ categorySlug, excludeId }) {
+export default function RelatedProduct({ categorySlug }) {
   const scrollRef = useRef(null);
 
   // Fetch related products by category using React Query
@@ -13,19 +13,32 @@ export default function RelatedProduct({ categorySlug, excludeId }) {
     enabled: !!categorySlug, // Ensure query is triggered if categorySlug is available
   });
 
-  const products = (data?.products || []).filter((product) => product._id !== excludeId);
-  // Nothing to recommend (or still loading): show no heading rather than an empty block
-  if (isLoading || error || products.length === 0) return null;
+  // Handle loading and error states
+  if (isLoading) {
+    return <div>Loading related products...</div>;
+  }
+
+  if (error) {
+    return <div>Error loading related products</div>;
+  }
 
   return (
-    <section className="w-full overflow-hidden py-10">
-      <h2 className="title mb-6">You may also like</h2>
-      <div ref={scrollRef} className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4">
-        {products.map((product) => (
-          <div key={product._id} className="w-[46%] shrink-0 snap-start md:w-[23.5%]">
-            <ProductCard product={product} />
-          </div>
-        ))}
+    <section className="py-10 bg-brand-bg w-full overflow-hidden">
+      <div className="w-full max-w-[100vw]">
+        <h2 className="text-2xl md:text-3xl font-bold text-primary-500 mb-6 text-center">
+          Related Products
+        </h2>
+
+        <div
+          ref={scrollRef}
+          className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth cursor-grab active:cursor-grabbing select-none snap-x snap-mandatory pb-4"
+        >
+          {data?.products?.map((product) => (
+            <div key={product._id} className="snap-start flex-shrink-0 w-[47.5%] md:w-[18%]">
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

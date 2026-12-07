@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { MapPin, Plus, Edit2, Trash2, CheckCircle } from "lucide-react";
 import { toast } from '../utils/toast';
 import axios from "../utils/Axios"; // Your axios instance
 
@@ -69,42 +70,122 @@ export default function Addresses() {
 
   // Loading skeleton
   if (loading) {
-    return <div className="space-y-3" aria-busy="true">{[1, 2].map((i) => <div key={i} className="h-28 animate-pulse bg-primary-50" />)}</div>;
+    return (
+      <div className="animate-pulse">
+        <h1 className="text-3xl font-bold text-primary-600 mb-6">My Addresses</h1>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {[1, 2].map((i) => (
+            <div key={i} className="p-6 border rounded-xl bg-gray-50">
+              <div className="h-6 bg-gray-200 rounded w-24 mb-2"></div>
+              <div className="h-4 bg-gray-200 rounded w-full"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   }
 
-  const action = "min-h-11 cursor-pointer text-sm underline underline-offset-4";
-
   return (
-    <section>
-      <h2 className="text-2xl">Addresses</h2>
+    <div className="max-w-6xl mx-auto p-4">
+      {/* Header */}
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold text-primary-600">My Addresses</h1>
+        <button
+          onClick={handleAdd}
+          className="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white px-5 py-3 rounded-lg font-medium transition shadow-md"
+        >
+          <Plus size={20} />
+          Add New Address
+        </button>
+      </div>
 
+      {/* Addresses Grid */}
       {addresses.length === 0 ? (
-        <p className="lede mt-2">You have not saved an address yet.</p>
+        <div className="text-center py-16 bg-gray-50 rounded-xl">
+          <MapPin size={64} className="mx-auto text-gray-300 mb-4" />
+          <p className="text-gray-500 text-lg">No addresses saved yet.</p>
+          <button
+            onClick={handleAdd}
+            className="mt-4 text-primary-600 font-semibold hover:underline"
+          >
+            + Add your first address
+          </button>
+        </div>
       ) : (
-        <ul className="mt-3 divide-y divide-brand-text/10 border-y border-brand-text/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {addresses.map((addr) => (
-            <li key={addr._id || addr.id} className="py-4">
-              <p className="flex items-center gap-2 text-sm font-medium">
-                {addr.addressType || addr.name || "Address"}
-                {addr.isDefault && <span className="border border-accent/40 px-2 py-0.5 text-[11px] font-normal uppercase tracking-wider text-accent">Default</span>}
-              </p>
-              <p className="mt-1.5 text-sm leading-6 text-brand-text/70">
-                {[addr.flat, addr.street, addr.landmark].filter(Boolean).join(", ")}
-                <br />
-                {[addr.city, addr.state].filter(Boolean).join(", ")} {addr.pincode || addr.postalCode}
-                {(addr.phone || addr.phoneNumber) && (<><br />{addr.phone || addr.phoneNumber}</>)}
-              </p>
-              <div className="mt-1 flex flex-wrap gap-x-6">
-                <button type="button" onClick={() => handleEdit(addr)} className={action}>Edit</button>
-                {!addr.isDefault && <button type="button" onClick={() => handleSetDefault(addr._id || addr.id)} className={action}>Make default</button>}
-                <button type="button" onClick={() => handleDelete(addr._id || addr.id)} className={`${action} text-rose-700`}>Remove</button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+            <div
+              key={addr._id || addr.id}
+              className={`relative p-6 border-2 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ${
+                addr.isDefault
+                  ? "border-primary-500 bg-primary-50"
+                  : "border-primary-100 bg-brand-bg"
+              }`}
+            >
+              {/* Default Badge */}
+              {addr.isDefault && (
+                <div className="absolute -top-3 left-4 bg-primary-600 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                  <CheckCircle size={14} />
+                  Default
+                </div>
+              )}
 
-      <button type="button" onClick={handleAdd} className="btn btn-line mt-5 w-full sm:w-auto">Add address</button>
+              <div className="flex items-start justify-between">
+                <div className="flex items-start gap-4">
+                  <MapPin className="text-primary-500 mt-1" size={28} />
+                  <div>
+                    <h2 className="font-bold text-xl text-brand-text flex items-center gap-2">
+                      {addr.addressType || addr.name}
+                      {addr.isDefault && (
+                        <span className="text-xs bg-primary-200 text-primary-800 px-2 py-0.5 rounded">Default</span>
+                      )}
+                    </h2>
+                    <p className="text-gray-600 mt-1 leading-relaxed">
+                      {addr.flat && `${addr.flat}, `}
+                      {addr.street || addr.flat},<br />
+                      {addr.landmark && `${addr.landmark}, `}
+                      {addr.city}, {addr.state} - {addr.pincode || addr.postalCode}
+                      <br />
+                      {addr.country}
+                    </p>
+                    {(addr.phone || addr.phoneNumber) && (
+                      <p className="text-gray-500 text-sm mt-2">📞 {addr.phone || addr.phoneNumber}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 mt-5">
+                <button
+                  onClick={() => handleEdit(addr)}
+                  className="flex items-center gap-1 text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-lg border border-primary-200 transition"
+                >
+                  <Edit2 size={16} />
+                  Edit
+                </button>
+
+                {!addr.isDefault && (
+                  <button
+                    onClick={() => handleSetDefault(addr._id || addr.id)}
+                    className="text-green-600 hover:bg-green-50 px-4 py-2 rounded-lg border border-green-200 transition text-sm"
+                  >
+                    Set Default
+                  </button>
+                )}
+
+                <button
+                  onClick={() => handleDelete(addr._id || addr.id)}
+                  className="flex items-center gap-1 text-red-600 hover:bg-red-50 px-4 py-2 rounded-lg border border-red-200 transition"
+                >
+                  <Trash2 size={16} />
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Modal for Add/Edit */}
       <AddressModal
@@ -113,6 +194,6 @@ export default function Addresses() {
         address={editingAddress}
         onSuccess={handleSaveSuccess}
       />
-    </section>
+    </div>
   );
 }

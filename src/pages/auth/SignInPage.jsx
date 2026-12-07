@@ -9,6 +9,8 @@ import { Phone, Lock, User, Mail, ChevronRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getPublicSettings } from "../../services/settingsApi";
 
+import BrandMark from "../../components/BrandMark";
+import loginBg from "../../image/celora/hero-2.jpg";
 
 const OTP_LENGTH = 6;
 
@@ -135,31 +137,37 @@ const SignInPage = () => {
     }
   };
 
-  const inputCls = "h-12 w-full border border-brand-text/25 bg-white pl-12 pr-4 text-base outline-none focus:border-accent";
-  const primaryBtn = "btn btn-solid w-full disabled:opacity-50";
+  const inputCls = "w-full pl-12 pr-4 py-3 border border-white/10 rounded-xl focus:ring-1 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all bg-black/20 focus:bg-black/40 text-white placeholder-gray-500";
+  const primaryBtn = "w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white py-3.5 rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 font-semibold shadow-lg shadow-primary-500/20";
 
   return (
     <div
-      className="section flex min-h-[80vh] items-start justify-center px-5"
+      className="flex items-center justify-center md:justify-end min-h-screen bg-cover bg-center p-6 md:pr-24 relative overflow-hidden font-sans bg-brand-text"
+      style={{ backgroundImage: `linear-gradient(rgba(43,28,38,0.45), rgba(43,28,38,0.7)), url(${loginBg})` }}
     >
-      <div className="w-full max-w-sm">
+      <div className="w-full max-w-md bg-black/40 backdrop-blur-xl rounded-2xl p-8 shadow-[0_0_50px_rgba(179,133,77,0.15)] border border-white/10 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl">Sign in</h1>
-          <p className="text-sm text-brand-text mt-1">Your orders, wishlist and addresses.</p>
+          <BrandMark variant="light" size="lg" className="inline-flex" />
+          <h2 className="text-lg font-semibold text-white mt-5">Welcome Back</h2>
+          <p className="text-sm text-gray-300 mt-1">Sign in to pick up where you left off</p>
         </div>
 
         {/* Login Type Toggle */}
-        <div className="mb-6 flex border-b border-brand-text/10">
+        <div className="flex p-1 bg-black/30 rounded-xl mb-8 border border-white/5">
           <button
             onClick={() => setLoginType("mobile")}
-            className={`-mb-px flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 border-b-2 text-sm font-medium ${loginType === "mobile" ? "border-accent text-accent" : "border-transparent text-brand-text/60"}`}
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+              loginType === "mobile" ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" : "text-gray-400 hover:text-white"
+            }`}
           >
             <Phone size={16} /> Phone
           </button>
           <button
             onClick={() => setLoginType("email")}
-            className={`-mb-px flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 border-b-2 text-sm font-medium ${loginType === "email" ? "border-accent text-accent" : "border-transparent text-brand-text/60"}`}
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+              loginType === "email" ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" : "text-gray-400 hover:text-white"
+            }`}
           >
             <Mail size={16} /> Email
           </button>
@@ -170,7 +178,7 @@ const SignInPage = () => {
           {loginType === "email" ? (
             <div className="space-y-5">
               <div>
-                <label htmlFor="signin-identifier" className="block text-sm font-medium text-brand-text mb-1.5">Email or Username</label>
+                <label htmlFor="signin-identifier" className="block text-sm font-medium text-gray-300 mb-1.5">Email or Username</label>
                 <div className="relative">
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                   <input
@@ -186,8 +194,8 @@ const SignInPage = () => {
               </div>
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="signin-password" className="block text-sm font-medium text-brand-text">Password</label>
-                  <Link to="/forgot-password" className="text-sm font-medium text-primary-700 hover:text-primary-800 transition-colors">
+                  <label htmlFor="signin-password" className="block text-sm font-medium text-gray-300">Password</label>
+                  <Link to="/forgot-password" className="text-sm font-medium text-primary-400 hover:text-primary-300 transition-colors">
                     Forgot password?
                   </Link>
                 </div>
@@ -213,9 +221,9 @@ const SignInPage = () => {
           ) : (
             <div className="space-y-5">
               <div>
-                <label htmlFor="signin-mobile" className="block text-sm font-medium text-brand-text mb-1.5">Mobile Number</label>
-                <div className="flex border border-brand-text/25 bg-white focus-within:border-accent">
-                  <span className="flex items-center justify-center border-r border-brand-text/15 px-4 font-medium">+91</span>
+                <label htmlFor="signin-mobile" className="block text-sm font-medium text-gray-300 mb-1.5">Mobile Number</label>
+                <div className="flex rounded-xl overflow-hidden border border-white/10 focus-within:ring-1 focus-within:ring-primary-500 focus-within:border-primary-500 transition-all bg-black/20 focus-within:bg-black/40">
+                  <span className="flex items-center justify-center px-4 border-r border-white/10 text-primary-400 font-medium bg-black/20">+91</span>
                   <input
                     id="signin-mobile"
                     autoComplete="tel-national"
@@ -223,7 +231,7 @@ const SignInPage = () => {
                     disabled={!!otpSessionId}
                     type="tel"
                     maxLength="10"
-                    className="flex-1 w-full px-4 py-3 outline-none bg-transparent text-base"
+                    className="flex-1 w-full px-4 py-3 outline-none bg-transparent text-white placeholder-gray-500"
                     placeholder="Enter 10 digit number"
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
@@ -243,7 +251,7 @@ const SignInPage = () => {
                 </button>
               ) : (
                 <div className="space-y-4">
-                  <label className="block text-sm font-medium text-brand-text text-center">
+                  <label className="block text-sm font-medium text-gray-300 text-center">
                     Enter the {OTP_LENGTH}-digit OTP sent to +91 {mobile}
                   </label>
                   <OtpInput length={OTP_LENGTH} value={otp} onChange={setOtp} />
@@ -251,9 +259,9 @@ const SignInPage = () => {
                     {isSubmitting ? "Verifying..." : "Verify & Sign In"}
                     {!isSubmitting && <ChevronRight size={18} />}
                   </button>
-                  <div className="flex justify-between text-sm text-brand-text/60">
-                    <button type="button" onClick={handleSendOtp} disabled={isSubmitting} className="hover:text-accent underline">Resend OTP</button>
-                    <button type="button" onClick={() => { setOtpSessionId(null); setOtp(""); }} className="hover:text-accent underline">Change number</button>
+                  <div className="flex justify-between text-xs text-gray-400">
+                    <button type="button" onClick={handleSendOtp} disabled={isSubmitting} className="hover:text-white underline">Resend OTP</button>
+                    <button type="button" onClick={() => { setOtpSessionId(null); setOtp(""); }} className="hover:text-white underline">Change number</button>
                   </div>
                 </div>
               )}
@@ -263,16 +271,16 @@ const SignInPage = () => {
 
         <div className="mt-8">
           <div className="relative">
-            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-brand-text/15"></div></div>
+            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-white/10"></div></div>
             <div className="relative flex justify-center text-sm">
-              <span className="bg-brand-bg px-4 text-brand-text/60">Or continue with</span>
+              <span className="px-4 bg-[#150d12] text-gray-500 rounded-full border border-white/5">Or continue with</span>
             </div>
           </div>
           <div className="mt-6">
             <button
               onClick={handleGoogleLogin}
               disabled={isSubmitting}
-              className="flex h-12 w-full cursor-pointer items-center justify-center gap-3 border border-brand-text/25 bg-white text-sm font-medium disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-3 bg-brand-bg/5 border border-white/10 text-white py-3.5 rounded-xl hover:bg-brand-bg/10 hover:border-white/20 transition-all active:scale-[0.98] font-medium shadow-sm disabled:opacity-50"
             >
               <FcGoogle size={22} />
               Continue with Google
@@ -280,15 +288,15 @@ const SignInPage = () => {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-brand-text/60">
+        <p className="text-center text-xs text-gray-500 mt-6">
           By continuing you agree to our{" "}
-          <Link to="/terms-and-conditions" className="underline hover:text-accent">Terms</Link> and{" "}
-          <Link to="/privacy-policy" className="underline hover:text-accent">Privacy Policy</Link>.
+          <Link to="/terms-and-conditions" className="underline hover:text-white">Terms</Link> and{" "}
+          <Link to="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link>.
         </p>
 
-        <p className="mt-4 text-center text-sm text-brand-text/70">
+        <p className="text-center text-sm text-gray-400 mt-4">
           Don't have an account?{" "}
-          <Link to="/signup" className="text-primary-700 font-semibold hover:text-primary-800 transition-colors">
+          <Link to="/signup" className="text-primary-400 font-semibold hover:text-primary-300 transition-colors">
             Create an account
           </Link>
         </p>

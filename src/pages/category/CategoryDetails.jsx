@@ -52,7 +52,7 @@ export default function CategoryDetails() {
   });
 
   if (loading) {
-    return <div className="shell section min-h-[70vh]" role="status" aria-live="polite">Loading products…</div>;
+    return <div role="status" aria-live="polite">Loading products...</div>;
   }
 
   // An unknown / mistyped slug (the API returns no category) shows the 404 page instead of an empty shell.
@@ -65,19 +65,20 @@ export default function CategoryDetails() {
   };
 
   return (
-    <section className="section min-h-[70vh]">
+    <section className="py-6 md:py-12 bg-brand-bg min-h-[60vh]">
       <GrowthSlot name="categoryPage.seo" categorySlug={categorySlug} />
-      <div className="shell">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="mb-8 md:mb-10">
-          <h1 className="text-4xl capitalize md:text-5xl">{categoryName || categorySlug}</h1>
-          <p className="mt-2 text-sm text-brand-text/60">{products.length} {products.length === 1 ? "product" : "products"}</p>
+        <div className="flex justify-center mb-5 md:mb-10">
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary-500 pb-2 border-b-2 border-secondary-200 inline-block text-center">
+            {categoryName || categorySlug}
+          </h2>
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6 md:gap-y-10">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {products.length === 0 ? (
-            <p className="lede col-span-full">Nothing here yet. New products are on the way.</p>
+            <div>No products found in this category.</div>
           ) : (
             products.map((product) => (
               <ProductCard
@@ -95,15 +96,15 @@ export default function CategoryDetails() {
             <button
               onClick={() => fetchProducts(currentPage - 1)}
               disabled={currentPage <= 1}
-              className="btn btn-line min-h-11 px-5 disabled:opacity-40"
+              className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-md hover:from-primary-600 hover:to-primary-700 disabled:opacity-50 transition-all active:scale-95"
             >
               Previous
             </button>
-            <span className="text-sm tabular-nums">{currentPage} / {pagination.totalPages}</span>
+            <span className="px-4 py-2 bg-secondary-50 text-brand-text rounded-lg font-semibold shadow-inner">{currentPage} / {pagination.totalPages}</span>
             <button
               onClick={() => fetchProducts(currentPage + 1)}
               disabled={currentPage >= pagination.totalPages}
-              className="btn btn-line min-h-11 px-5 disabled:opacity-40"
+              className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-md hover:from-primary-600 hover:to-primary-700 disabled:opacity-50 transition-all active:scale-95"
             >
               Next
             </button>

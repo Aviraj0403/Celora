@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ChevronRight,
   Clock3,
+  Flame,
   Search,
   ShoppingBag,
   X,
@@ -48,7 +49,7 @@ const getProductPrice = (product) => {
 
 export default function MobileSearchPage() {
   usePageMeta({ title: "Search | Celora", description: "Search Celora beauty products.", noindex: true });
-  // "Try searching for" is driven by the store's best-selling products (no hard-coded terms).
+  // "Popular right now" is driven by the store's best-selling products (no hard-coded terms).
   const { data: popularData } = useQuery({
     queryKey: ["popularSearches"],
     queryFn: () => getMiniProducts(1, 6, "", "", "", "true"),
@@ -269,7 +270,7 @@ export default function MobileSearchPage() {
                           <img
                             src={getProductImage(item)}
                             alt={item.name}
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                            className="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-105"
                             loading="lazy"
                             onError={(event) => {
                               event.currentTarget.src = "/logo.svg";
@@ -385,14 +386,29 @@ export default function MobileSearchPage() {
             {POPULAR_SEARCHES.length > 0 && (
             <section>
               <div className="mb-3 flex items-center gap-2">
+                <Flame size={17} className="text-[#846239]" />
                 <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#5b4351]">
-                  Try searching for
+                  Popular right now
                 </h2>
               </div>
-              <div className="divide-y divide-brand-text/10 border-y border-brand-text/10">
-                {POPULAR_SEARCHES.map((item) => (
-                  <button type="button" key={item} onClick={() => handleSuggestedSearch(item)} className="flex min-h-12 w-full cursor-pointer items-center text-left text-[15px] hover:underline hover:underline-offset-4">
-                    {item}
+              <div className="overflow-hidden rounded-2xl border border-[#ebdcc8] bg-brand-bg shadow-[0_8px_25px_rgba(70,23,53,0.05)]">
+                {POPULAR_SEARCHES.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item}
+                    onClick={() => handleSuggestedSearch(item)}
+                    className="group flex w-full items-center gap-3 border-b border-[#f0ded9] px-4 py-3.5 text-left last:border-b-0 hover:bg-[#fef4f2] sm:px-5"
+                  >
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f7e0da] font-serif text-xs font-bold text-[#826038]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex-1 text-sm font-semibold text-[#472e3e] group-hover:text-[#a03354]">
+                      {item}
+                    </span>
+                    <ChevronRight
+                      size={17}
+                      className="text-[#b38ca3] transition-transform group-hover:translate-x-1 group-hover:text-[#826038]"
+                    />
                   </button>
                 ))}
               </div>
@@ -402,9 +418,10 @@ export default function MobileSearchPage() {
             <section>
               <div className="mb-4">
                 <h2 className="text-lg font-bold text-[#34222e] sm:text-xl">
-                  Shop by category
+                  Shop by Category
                 </h2>
-                </div>
+                <p className="mt-1 text-xs text-[#765d6c]">Browse every beauty category</p>
+              </div>
 
               {isCategoriesLoading && (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -430,20 +447,23 @@ export default function MobileSearchPage() {
                       type="button"
                       key={category._id || category.slug}
                       onClick={() => navigate(`/${category.slug}`)}
-                      className="group cursor-pointer text-left"
+                      className="group overflow-hidden rounded-2xl border border-[#ecdeca] bg-brand-bg p-2.5 text-center shadow-[0_5px_18px_rgba(70,23,53,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#d5b78c] hover:shadow-[0_12px_26px_rgba(70,23,53,0.11)]"
                     >
-                      <div className="aspect-[4/5] overflow-hidden bg-primary-50">
+                      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-[#f8edea]">
                         <img
                           src={category.image?.[0]}
                           alt={category.name}
-                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                          className="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
                       </div>
-                      <span className="mt-3 block text-sm font-medium">
+                      <span className="mt-3 block line-clamp-1 text-xs font-semibold text-[#492f40] transition group-hover:text-[#a03354] sm:text-sm">
                         {category.name}
                       </span>
-                      </button>
+                      <span className="mb-1 mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#987141]">
+                        Explore <ArrowRight size={11} />
+                      </span>
+                    </button>
                   ))}
                 </div>
               )}
