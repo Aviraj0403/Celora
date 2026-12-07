@@ -34,9 +34,9 @@ export default function ContactUs() {
       <div className="relative isolate overflow-hidden border-b border-[#e9d6d1] bg-[#f1dcd7]">
         <Flower2 className="pointer-events-none absolute -right-12 top-8 -z-10 size-[340px] -rotate-12 text-[#ab8099]/10 sm:right-8" strokeWidth={0.6} aria-hidden="true" />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 pt-6 sm:px-8 sm:pb-14 lg:px-10">
-          <nav aria-label="Breadcrumb" className="mb-9 flex items-center gap-2 text-[10px] text-[#9a6785] sm:mb-12"><Link to="/" className="transition-colors hover:text-[#7d2741]">Home</Link><ChevronRight size={12} aria-hidden="true" /><span aria-current="page" className="text-[#704b61]">Contact us</span></nav>
+          <nav aria-label="Breadcrumb" className="mb-9 flex items-center gap-2 text-[11px] text-[#9a6785] sm:mb-12"><Link to="/" className="transition-colors hover:text-[#7d2741]">Home</Link><ChevronRight size={12} aria-hidden="true" /><span aria-current="page" className="text-[#704b61]">Contact us</span></nav>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div><p className="mb-3 flex items-center gap-2.5 text-[9px] font-semibold tracking-[.22em] text-[#a93558] sm:text-[10px]"><span className="h-px w-7 bg-[#9d6b88]" aria-hidden="true" />WE'RE JUST A CONVERSATION AWAY</p><h1 id="contact-heading" className="font-serif text-[42px] font-normal leading-[1.08] tracking-[-.04em] text-[#4b273e] sm:text-[58px] lg:text-[68px]">A little help.<br /><em className="font-normal text-[#a73557]">A warm conversation.</em></h1></div>
+            <div><p className="mb-3 flex items-center gap-2.5 text-[11px] font-semibold tracking-[.22em] text-[#a93558] sm:text-[11px]"><span className="h-px w-7 bg-[#9d6b88]" aria-hidden="true" />WE'RE JUST A CONVERSATION AWAY</p><h1 id="contact-heading" className="font-serif text-[42px] font-normal leading-[1.08] tracking-[-.04em] text-[#4b273e] sm:text-[58px] lg:text-[68px]">A little help.<br /><em className="font-normal text-[#a73557]">A warm conversation.</em></h1></div>
             <p className="max-w-[325px] text-[13px] leading-7 text-[#8a5c77] lg:pb-1">A question about your order, a shade, a routine or a gift? We'd love to hear from you.</p>
           </div>
         </div>
@@ -47,17 +47,17 @@ export default function ContactUs() {
           <div className="grid grid-cols-1 gap-3 py-7 sm:gap-4 sm:py-9 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
             {phone && (
               <a href={`tel:${phone.replace(/\s+/g, "")}`} className={cardClass}>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1dbd5] text-[#865973]"><Phone size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[9px] tracking-[.15em] text-[#a2738e]">GIVE US A CALL</p><p className="text-sm font-medium text-[#592d49]">{phone}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#9f708b]" aria-hidden="true" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1dbd5] text-[#865973]"><Phone size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[11px] tracking-[.15em] text-[#a2738e]">GIVE US A CALL</p><p className="text-sm font-medium text-[#592d49]">{phone}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#9f708b]" aria-hidden="true" />
               </a>
             )}
             {email && (
               <a href={`mailto:${email}`} className={cardClass}>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e8ebdf] text-[#747b53]"><Mail size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[9px] tracking-[.15em] text-[#a2738e]">DROP US A NOTE</p><p className="break-all text-[12px] font-medium text-[#592d49]">{email}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#9f708b]" aria-hidden="true" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e8ebdf] text-[#747b53]"><Mail size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[11px] tracking-[.15em] text-[#a2738e]">DROP US A NOTE</p><p className="break-all text-[12px] font-medium text-[#592d49]">{email}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#9f708b]" aria-hidden="true" />
               </a>
             )}
             {chat && (
               <a href={chat} target="_blank" rel="noopener noreferrer" className={cardClass}>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eee2df] text-[#9b6886]"><MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[9px] tracking-[.15em] text-[#a2738e]">WHATSAPP</p><p className="text-sm font-medium text-[#592d49]">Chat with us</p></div><ArrowUpRight size={15} className="shrink-0 text-[#9f708b]" aria-hidden="true" />
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eee2df] text-[#9b6886]"><MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[11px] tracking-[.15em] text-[#a2738e]">WHATSAPP</p><p className="text-sm font-medium text-[#592d49]">Chat with us</p></div><ArrowUpRight size={15} className="shrink-0 text-[#9f708b]" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -68,7 +68,7 @@ export default function ContactUs() {
         <div className={`grid min-w-0 gap-6 lg:gap-8 ${email && address ? "lg:grid-cols-[1.05fr_.95fr]" : ""}`}>
           {email && (
           <div className="min-w-0 rounded-[24px] border border-[#e1d3db] bg-[#fffaf9] p-5 sm:p-8 lg:p-9">
-            <div className="mb-7 flex items-start justify-between gap-4"><div><p className="mb-2 text-[9px] font-medium tracking-[.2em] text-[#9e6d8a]">LET'S TALK</p><h2 className="font-serif text-[29px] font-normal tracking-tight text-[#502b42] sm:text-[32px]">What's on your mind?</h2><p className="mt-2 text-xs leading-6 text-[#996c86]">A few details will help us point you in the right direction.</p></div><MessageCircle className="mt-1 size-6 shrink-0 text-[#b48fa5]" strokeWidth={1.2} aria-hidden="true" /></div>
+            <div className="mb-7 flex items-start justify-between gap-4"><div><p className="mb-2 text-[11px] font-medium tracking-[.2em] text-[#9e6d8a]">LET'S TALK</p><h2 className="font-serif text-[29px] font-normal tracking-tight text-[#502b42] sm:text-[32px]">What's on your mind?</h2><p className="mt-2 text-xs leading-6 text-[#996c86]">A few details will help us point you in the right direction.</p></div><MessageCircle className="mt-1 size-6 shrink-0 text-[#b48fa5]" strokeWidth={1.2} aria-hidden="true" /></div>
 
             <form onSubmit={composeMessage} className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -88,14 +88,14 @@ export default function ContactUs() {
                 </select>
               </div>
               <div><label htmlFor="contact-message" className="text-xs font-medium text-[#6e4a5f]">Your message <span className="text-[#9b6986]">*</span></label><textarea id="contact-message" name="message" rows={5} required maxLength={3000} placeholder="Tell us a little more. For order queries, please include your order number." className={`${inputClass} min-h-[140px] resize-y`} /></div>
-              <div className="border-t border-[#eddcd8] pt-5"><button type="submit" aria-describedby="email-draft-note" className="inline-flex w-full cursor-pointer items-center justify-center gap-6 rounded-full bg-[#922e4c] px-6 py-3.5 text-xs font-medium text-[#feebe6] transition-colors hover:bg-[#6e2553] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#922e4c] sm:w-auto">Compose your message<ArrowUpRight size={16} aria-hidden="true" /></button><p id="email-draft-note" className="mt-3 max-w-[390px] text-[10px] leading-5 text-[#a3748f]">Opens your email app with a draft ready to send. You can also email us directly at {email}.</p></div>
+              <div className="border-t border-[#eddcd8] pt-5"><button type="submit" aria-describedby="email-draft-note" className="inline-flex w-full cursor-pointer items-center justify-center gap-6 rounded-full bg-[#922e4c] px-6 py-3.5 text-xs font-medium text-[#feebe6] transition-colors hover:bg-[#6e2553] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#922e4c] sm:w-auto">Compose your message<ArrowUpRight size={16} aria-hidden="true" /></button><p id="email-draft-note" className="mt-3 max-w-[390px] text-[11px] leading-5 text-[#a3748f]">Opens your email app with a draft ready to send. You can also email us directly at {email}.</p></div>
               {draftReady && <p role="status" className="flex items-start gap-2 rounded-xl border border-[#d9dfc8] bg-[#f1f4e9] p-3 text-xs leading-6 text-[#68744c]"><Check size={15} className="mt-1 shrink-0" aria-hidden="true" />Your email draft is ready. If your email app didn't open, use the email link above to reach us.</p>}
             </form>
           </div>
           )}
 
           {address && (
-            <div className="min-w-0 self-start rounded-[24px] bg-[#eedad5] p-6 sm:p-7"><div className="mb-3 flex items-center gap-2 text-[9px] font-medium tracking-[.18em] text-[#93627f]"><MapPin size={14} aria-hidden="true" />OUR ADDRESS</div><p className="whitespace-pre-line text-sm leading-7 text-[#8f5f7b]">{address}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-3 text-xs font-medium text-[#592c49] underline">Open in Google Maps<ArrowUpRight size={14} aria-hidden="true" /></a></div>
+            <div className="min-w-0 self-start rounded-[24px] bg-[#eedad5] p-6 sm:p-7"><div className="mb-3 flex items-center gap-2 text-[11px] font-medium tracking-[.18em] text-[#93627f]"><MapPin size={14} aria-hidden="true" />OUR ADDRESS</div><p className="whitespace-pre-line text-sm leading-7 text-[#8f5f7b]">{address}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-3 text-xs font-medium text-[#592c49] underline">Open in Google Maps<ArrowUpRight size={14} aria-hidden="true" /></a></div>
           )}
         </div>
 

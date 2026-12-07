@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaStar, FaHeart, FaRegHeart, FaBolt, FaShoppingCart } from "react-icons/fa";
+import { FaStar, FaHeart, FaRegHeart } from "react-icons/fa";
+import { ShoppingBag } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useCartActions } from "../../hooks/useCartActions";
 import useCombosEnabled from "../../hooks/useCombosEnabled";
@@ -47,13 +48,6 @@ export default function BestSellPC({ product, onProductClick }) {
     }
   };
 
-  const handleBuyNow = async (e) => {
-    if (e) e.stopPropagation();
-    if (soldOut) return;
-    const result = await addToCart(product, size, color, 1);
-    if (result.success) navigate("/cart");
-  };
-
   return (
     <motion.div
       onHoverStart={() => setIsHovered(true)}
@@ -74,25 +68,25 @@ export default function BestSellPC({ product, onProductClick }) {
           height="400"
           animate={{ scale: isHovered ? 1.05 : 1 }}
           transition={{ duration: 0.4 }}
-          className="w-full h-full object-contain p-4"
+          className="w-full h-full object-contain p-2 sm:p-4"
         />
 
         {/* 🏷 Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
           {product.isBestSeller && (
-            <div className="bg-amber-400 text-white text-[9px] font-black px-2 py-1 rounded shadow-sm uppercase tracking-tighter shadow-amber-100">
+            <div className="bg-amber-400 text-white text-[11px] font-black px-2 py-1 rounded shadow-sm uppercase tracking-tighter shadow-amber-100">
               Bestseller
             </div>
           )}
           {discount > 0 && (
-            <div className="bg-gradient-to-r from-accent to-primary-500 text-white text-[9px] font-bold px-2 py-1 rounded shadow-sm">
+            <div className="bg-gradient-to-r from-accent to-primary-500 text-white text-[11px] font-bold px-2 py-1 rounded shadow-sm">
               {discount}% OFF
             </div>
           )}
         </div>
 
         {combosOn && product?.isCombo && (
-          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-primary-700 px-2 py-1 text-[9px] font-black uppercase tracking-widest text-white shadow-sm ring-1 ring-secondary/60">
+          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-primary-700 px-2 py-1 text-[11px] font-black uppercase tracking-widest text-white shadow-sm ring-1 ring-secondary/60">
             Combo
           </div>
         )}
@@ -125,9 +119,9 @@ export default function BestSellPC({ product, onProductClick }) {
             >
               <button
                 onClick={handleAddToCart}
-                className="w-full bg-white text-brand-text text-[10px] font-black py-2 rounded-lg flex items-center justify-center gap-2 shadow-lg hover:bg-primary-500 hover:text-white transition-all shadow-primary-50"
+                className="w-full bg-white text-brand-text text-[11px] font-black py-2 rounded-lg flex items-center justify-center gap-2 shadow-lg hover:bg-primary-500 hover:text-white transition-all shadow-primary-50"
               >
-                <FaShoppingCart size={10} /> QUICK ADD
+                <ShoppingBag size={14} strokeWidth={2} /> QUICK ADD
               </button>
             </motion.div>
           )}
@@ -146,7 +140,7 @@ export default function BestSellPC({ product, onProductClick }) {
           <div className="flex flex-col">
             <span className="text-lg font-black text-brand-text leading-none tracking-tight">₹{activeVariant?.price}</span>
             {activeVariant?.realPrice > activeVariant?.price && (
-              <span className="text-[10px] text-gray-400 line-through mt-1 leading-none">₹{activeVariant?.realPrice}</span>
+              <span className="text-[11px] text-gray-400 line-through mt-1 leading-none">₹{activeVariant?.realPrice}</span>
             )}
           </div>
 
@@ -164,14 +158,15 @@ export default function BestSellPC({ product, onProductClick }) {
                 >+</button>
               </div>
             ) : soldOut ? (
-              <span className="rounded-lg bg-gray-100 px-2.5 py-2 text-[10px] font-bold uppercase tracking-wide text-gray-500">Out of stock</span>
+              <span className="rounded-lg bg-gray-100 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wide text-gray-500">Out of stock</span>
             ) : (
               <button
-                onClick={handleBuyNow}
-                aria-label="Buy now"
-                className="w-9 h-9 rounded-lg bg-primary-500 text-white flex items-center justify-center hover:bg-secondary hover:text-brand-text transition-colors shadow-sm"
+                onClick={handleAddToCart}
+                title="Add to bag"
+                aria-label="Add to bag"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-primary-200 bg-white text-primary-700 transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-95"
               >
-                <FaBolt size={12} />
+                <ShoppingBag size={18} strokeWidth={1.8} />
               </button>
             )}
           </div>
@@ -196,8 +191,8 @@ export default function BestSellPC({ product, onProductClick }) {
               <h4 className="text-xl font-black text-brand-text mb-1 leading-none">Added to Bag</h4>
               <p className="text-sm text-gray-500 mb-8 px-4">"{product.name}" has been added to your bag.</p>
               <div className="flex gap-3 px-4 w-full">
-                <button onClick={() => navigate("/cart")} className="flex-1 bg-primary-600 text-white h-12 rounded-xl font-bold uppercase text-[10px] tracking-widest shadow-lg shadow-primary-100">Bag</button>
-                <button onClick={() => setShowPopup(false)} className="flex-1 border border-gray-100 text-brand-text h-14 rounded-xl font-bold uppercase text-[10px] tracking-widest">Later</button>
+                <button onClick={() => navigate("/cart")} className="flex-1 bg-primary-600 text-white h-12 rounded-xl font-bold uppercase text-[11px] tracking-widest shadow-lg shadow-primary-100">Bag</button>
+                <button onClick={() => setShowPopup(false)} className="flex-1 border border-gray-100 text-brand-text h-14 rounded-xl font-bold uppercase text-[11px] tracking-widest">Later</button>
               </div>
             </motion.div>
           </motion.div>

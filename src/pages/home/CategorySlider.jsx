@@ -123,7 +123,7 @@ export default function CategorySlider() {
                       draggable="false"
                     />
                   </div>
-                  <h3 className="mt-2 line-clamp-1 text-[10px] font-semibold text-brand-text transition group-hover:text-accent sm:text-[11px]">
+                  <h3 className="mt-2 line-clamp-1 text-[11px] font-semibold text-brand-text transition group-hover:text-accent sm:text-[11px]">
                     {cat.name}
                   </h3>
                 </button>

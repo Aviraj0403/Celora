@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaStar, FaHeart, FaRegHeart, FaBolt, FaShoppingCart } from "react-icons/fa";
+import { FaStar, FaHeart, FaRegHeart } from "react-icons/fa";
+import { ShoppingBag } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useCartActions } from "../../hooks/useCartActions";
 import useCombosEnabled from "../../hooks/useCombosEnabled";
@@ -73,13 +74,6 @@ export default function ProductCard({ product, onProductClick }) {
     }
   };
 
-  const handleBuyNow = async (e) => {
-    if (e) e.stopPropagation();
-    if (soldOut) return;
-    const result = await addToCart(product, size, color, 1);
-    if (result.success) navigate("/cart");
-  };
-
   return (
     <motion.div
       onHoverStart={() => setIsHovered(true)}
@@ -100,12 +94,12 @@ export default function ProductCard({ product, onProductClick }) {
           height="400"
           animate={{ scale: isHovered ? 1.05 : 1 }}
           transition={{ duration: 0.4 }}
-          className="w-full h-full object-contain p-4"
+          className="w-full h-full object-contain p-2 sm:p-4"
         />
 
         {/* 🏷 Discount Badge */}
         {discount > 0 && (
-          <div className="absolute top-3 left-3 z-10 bg-gradient-to-r from-accent to-primary-500 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm">
+          <div className="absolute top-3 left-3 z-10 bg-gradient-to-r from-accent to-primary-500 text-white text-[11px] font-bold px-2 py-1 rounded-md shadow-sm">
             {discount}% OFF
           </div>
         )}
@@ -117,7 +111,7 @@ export default function ProductCard({ product, onProductClick }) {
         )}
 
         {combosOn && product?.isCombo && (
-          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-primary-700 px-2 py-1 text-[9px] font-black uppercase tracking-widest text-white shadow-sm ring-1 ring-secondary/60">
+          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-primary-700 px-2 py-1 text-[11px] font-black uppercase tracking-widest text-white shadow-sm ring-1 ring-secondary/60">
             Combo
           </div>
         )}
@@ -158,7 +152,7 @@ export default function ProductCard({ product, onProductClick }) {
                 onClick={handleAddToCart}
                 className="w-full bg-white text-brand-text text-[11px] font-black py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-lg hover:bg-primary-500 hover:text-white transition-colors"
               >
-                <FaShoppingCart size={11} /> ADD TO BAG
+                <ShoppingBag size={14} strokeWidth={2} /> ADD TO BAG
               </button>
             </motion.div>
           )}
@@ -197,15 +191,15 @@ export default function ProductCard({ product, onProductClick }) {
                 >+</button>
               </div>
             ) : soldOut ? (
-              <span className="rounded-lg bg-gray-100 px-2.5 py-2 text-[10px] font-bold uppercase tracking-wide text-gray-500">Out of stock</span>
+              <span className="rounded-lg bg-gray-100 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wide text-gray-500">Out of stock</span>
             ) : (
               <button
-                onClick={handleBuyNow}
-                className="w-9 h-9 rounded-lg bg-primary-500 text-white flex items-center justify-center hover:bg-secondary hover:text-brand-text transition-colors shadow-sm"
-                title="Instant Checkout"
-                aria-label="Buy now"
+                onClick={handleAddToCart}
+                title="Add to bag"
+                aria-label="Add to bag"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-primary-200 bg-white text-primary-700 transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-95"
               >
-                <FaBolt size={12} />
+                <ShoppingBag size={18} strokeWidth={1.8} />
               </button>
             )}
           </div>
@@ -226,8 +220,8 @@ export default function ProductCard({ product, onProductClick }) {
               <h4 className="text-xl font-bold text-brand-text mb-1 leading-none">Added to Bag</h4>
               <p className="text-sm text-gray-500 mb-6 px-4">"{product.name}" is now in your bag.</p>
               <div className="flex gap-3 px-4 w-full">
-                <button onClick={() => navigate("/cart")} className="flex-1 bg-primary-600 text-white h-12 rounded-xl font-bold uppercase text-[10px] tracking-widest">Bag</button>
-                <button onClick={() => setShowPopup(false)} className="flex-1 border border-gray-100 text-brand-text h-12 rounded-xl font-bold uppercase text-[10px] tracking-widest">Later</button>
+                <button onClick={() => navigate("/cart")} className="flex-1 bg-primary-600 text-white h-12 rounded-xl font-bold uppercase text-[11px] tracking-widest">Bag</button>
+                <button onClick={() => setShowPopup(false)} className="flex-1 border border-gray-100 text-brand-text h-12 rounded-xl font-bold uppercase text-[11px] tracking-widest">Later</button>
               </div>
             </div>
           </motion.div>

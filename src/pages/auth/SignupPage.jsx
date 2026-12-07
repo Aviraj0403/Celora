@@ -68,7 +68,7 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 bg-brand-bg font-sans">
+    <div className="min-h-screen relative flex items-center justify-center px-4 py-6 bg-brand-bg font-sans">
       {/* Soft Theme Background */}
       <div className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none">
         <div className="absolute top-[-5%] left-[-5%] w-[30%] h-[30%] bg-primary-100/50 rounded-full blur-[100px]" />
@@ -77,18 +77,18 @@ const SignupPage = () => {
 
       <div className="relative z-10 w-full max-w-2xl">
         {/* Branding */}
-        <div className="text-center mb-8">
+        <div className="hidden md:block text-center mb-8">
           <BrandMark size="lg" className="inline-flex" />
         </div>
 
         {/* Elegant Card */}
-        <div className="bg-brand-bg rounded-[2.5rem] shadow-[0_20px_50px_rgba(125,44,95,0.10)] border border-primary-50 p-8 md:p-12 relative overflow-hidden">
+        <div className="bg-brand-bg rounded-2xl md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(125,44,95,0.10)] border border-primary-100 px-4 py-6 md:p-12 relative overflow-hidden">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-serif font-bold text-brand-text tracking-tight">Create Account</h1>
-            <p className="text-gray-400 text-sm font-medium italic">Join Celora and find your own shade</p>
+            <p className="mt-1 text-brand-text/60 text-sm">Join Celora and find your own shade</p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-5">
             {/* Social Signup */}
             <button
               onClick={handleGoogle}
@@ -96,20 +96,20 @@ const SignupPage = () => {
               className="w-full flex items-center justify-center gap-4 bg-brand-bg border border-gray-200 py-3.5 rounded-2xl hover:bg-gray-50 transition-all disabled:opacity-50"
             >
               <FcGoogle size={20} />
-              <span className="text-[10px] font-black text-brand-text uppercase tracking-widest">Sign Up with Google</span>
+              <span className="text-sm font-semibold text-brand-text">Sign up with Google</span>
             </button>
 
             <div className="flex items-center gap-4">
               <div className="flex-1 h-px bg-primary-100"></div>
-              <span className="text-[9px] font-black text-primary-300 uppercase tracking-[0.3em]">MANUAL REGISTRATION</span>
+              <span className="text-xs text-brand-text/55">or sign up with email</span>
               <div className="flex-1 h-px bg-primary-100"></div>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
                 <div className="relative group">
-                  <User className="absolute left-6 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
                   <input
                     name="userName"
                     type="text"
@@ -118,12 +118,12 @@ const SignupPage = () => {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full pl-16 pr-6 py-4.5 bg-primary-50/50 border-2 border-transparent rounded-2xl text-sm font-bold text-brand-text focus:bg-brand-bg focus:border-primary-400 outline-none transition-all placeholder-gray-300"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
                 <div className="relative group">
-                  <User className="absolute left-6 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
                   <input
                     name="firstName"
                     type="text"
@@ -131,12 +131,12 @@ const SignupPage = () => {
                     value={form.firstName}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full pl-16 pr-6 py-4.5 bg-primary-50/50 border-2 border-transparent rounded-2xl text-sm font-bold text-brand-text focus:bg-brand-bg focus:border-primary-400 outline-none transition-all placeholder-gray-300"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
                 <div className="relative group">
-                  <User className="absolute left-6 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
                   <input
                     name="lastName"
                     type="text"
@@ -144,12 +144,12 @@ const SignupPage = () => {
                     value={form.lastName}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full pl-16 pr-6 py-4.5 bg-primary-50/50 border-2 border-transparent rounded-2xl text-sm font-bold text-brand-text focus:bg-brand-bg focus:border-primary-400 outline-none transition-all placeholder-gray-300"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
                 <div className="relative group">
-                  <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
                   <input
                     name="email"
                     type="email"
@@ -158,12 +158,12 @@ const SignupPage = () => {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full pl-16 pr-6 py-4.5 bg-primary-50/50 border-2 border-transparent rounded-2xl text-sm font-bold text-brand-text focus:bg-brand-bg focus:border-primary-400 outline-none transition-all placeholder-gray-300"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
                 <div className="relative group">
-                  <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
                   <input
                     name="password"
                     type="password"
@@ -172,12 +172,12 @@ const SignupPage = () => {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full pl-16 pr-6 py-4.5 bg-primary-50/50 border-2 border-transparent rounded-2xl text-sm font-bold text-brand-text focus:bg-brand-bg focus:border-primary-400 outline-none transition-all placeholder-gray-300"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
 
                 <div className="relative group">
-                  <Phone className="absolute left-6 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
                   <input
                     name="phoneNumber"
                     type="tel"
@@ -185,7 +185,7 @@ const SignupPage = () => {
                     value={form.phoneNumber}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full pl-16 pr-6 py-4.5 bg-primary-50/50 border-2 border-transparent rounded-2xl text-sm font-bold text-brand-text focus:bg-brand-bg focus:border-primary-400 outline-none transition-all placeholder-gray-300"
+                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
                   />
                 </div>
               </div>
@@ -200,9 +200,9 @@ const SignupPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-accent text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] shadow-lg shadow-primary-100 hover:bg-accent-600 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+                className="w-full bg-accent text-white h-12 rounded-xl font-semibold shadow-lg shadow-primary-100 hover:bg-accent-600 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
               >
-                <span className="text-[11px]">{isSubmitting ? "Creating Profile..." : "Complete Sign Up"}</span>
+                <span className="text-sm">{isSubmitting ? "Creating account..." : "Create account"}</span>
                 {!isSubmitting && <ChevronRight size={18} />}
               </button>
             </form>
@@ -221,7 +221,7 @@ const SignupPage = () => {
         {/* Footer */}
         <div className="mt-10 flex flex-col items-center gap-4 opacity-30">
            <Fingerprint size={20} className="text-primary-400" />
-           <p className="text-[9px] font-black uppercase tracking-[0.5em] text-gray-400">Secure Registration</p>
+           <p className="text-[11px] font-black uppercase tracking-[0.5em] text-gray-400">Secure Registration</p>
         </div>
       </div>
 

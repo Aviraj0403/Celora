@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { CircleUserRound, Grid2X2, Home, Menu, Search, ShoppingBasket, Store } from "lucide-react";
+import { CircleUserRound, Grid2X2, Home, Menu, Search, ShoppingBag, Store } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
@@ -65,7 +65,7 @@ export default function MobileHeader() {
   };
 
   const bottomItemClass = (active) =>
-    `flex min-w-[52px] flex-col items-center justify-center gap-1 text-[10px] font-semibold transition ${
+    `flex min-w-[52px] flex-col items-center justify-center gap-1 text-[11px] font-semibold transition ${
       active ? "text-primary-600" : "text-[#73606b]"
     }`;
 
@@ -90,12 +90,12 @@ export default function MobileHeader() {
           <div className="flex items-center gap-1.5">
             <Link
               to="/cart"
-              className="relative grid h-10 w-10 place-items-center rounded-full text-brand-text transition hover:bg-secondary-50 hover:text-[#2b1c26] active:scale-95"
+              className="relative grid h-11 w-11 place-items-center rounded-full text-brand-text transition hover:bg-secondary-50 hover:text-[#2b1c26] active:scale-95"
               aria-label="Open cart"
             >
-              <ShoppingBasket size={24} strokeWidth={1.7} />
+              <ShoppingBag size={23} strokeWidth={1.6} />
               {totalQuantity > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary-600 px-1 text-[9px] font-bold text-white ring-2 ring-white">
+                <span className="absolute right-0 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary-600 px-1 text-[11px] font-semibold leading-none text-white ring-2 ring-brand-bg">
                   {totalQuantity > 99 ? "99+" : totalQuantity}
                 </span>
               )}
@@ -127,7 +127,7 @@ export default function MobileHeader() {
 
           <Link
             to="/search"
-            className="group -mt-7 flex flex-col items-center gap-1 text-[10px] font-bold text-primary-600"
+            className="group -mt-7 flex flex-col items-center gap-1 text-[11px] font-bold text-primary-600"
             aria-label="Search products"
           >
             <span

@@ -59,10 +59,10 @@ function PromoBannerInner() {
                 <>
                   <div className="absolute inset-0 bg-[linear-gradient(90deg,#3a1430_0%,#3a1430_52%,#3a143000_74%)]" />
                   <div className="absolute inset-y-0 left-[6%] flex w-[72%] flex-col justify-center py-5 sm:w-[56%] lg:left-[7%] lg:w-[48%]">
-                    <p className="mb-2 flex items-center gap-2 text-[8px] font-medium tracking-[.2em] text-[#d5b88f] sm:mb-3 sm:text-[10px]"><Sparkles className="size-3 sm:size-4" aria-hidden="true" />THE FRAGRANCE EDIT</p>
+                    <p className="mb-2 flex items-center gap-2 text-[11px] font-medium tracking-[.2em] text-[#d5b88f] sm:mb-3 sm:text-[11px]"><Sparkles className="size-3 sm:size-4" aria-hidden="true" />THE FRAGRANCE EDIT</p>
                     <h2 className="font-serif text-[25px] font-normal leading-[1.08] tracking-tight text-[#fbe4de] sm:text-4xl lg:text-[48px]">Find your<br /><em className="font-normal text-[#d4b68c]">signature scent.</em></h2>
-                    <p className="mt-2 max-w-[290px] text-[10px] leading-relaxed text-[#f3dce5cc] sm:mt-3 sm:max-w-[370px] sm:text-xs lg:text-sm">Fresh, floral or warm. Choose the one that feels like you.</p>
-                    <Link to="/#categories" className="mt-3 inline-flex w-fit items-center gap-4 border-b border-[#d1b18499] pb-1 text-[10px] font-medium text-[#e1ccae] transition-colors hover:border-[#fddad1] hover:text-[#fddad1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dac09b] sm:mt-4 sm:text-xs lg:mt-5">Shop by category<ArrowUpRight className="size-3.5" aria-hidden="true" /></Link>
+                    <p className="mt-2 max-w-[290px] text-[11px] leading-relaxed text-[#f3dce5cc] sm:mt-3 sm:max-w-[370px] sm:text-xs lg:text-sm">Fresh, floral or warm. Choose the one that feels like you.</p>
+                    <Link to="/#categories" className="mt-3 inline-flex w-fit items-center gap-4 border-b border-[#d1b18499] pb-1 text-[11px] font-medium text-[#e1ccae] transition-colors hover:border-[#fddad1] hover:text-[#fddad1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dac09b] sm:mt-4 sm:text-xs lg:mt-5">Shop by category<ArrowUpRight className="size-3.5" aria-hidden="true" /></Link>
                   </div>
                 </>
               )}

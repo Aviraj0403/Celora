@@ -93,7 +93,7 @@ export default function OrderDetails() {
         <div className="bg-brand-bg rounded-2xl border border-gray-100 shadow-sm p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Placed on</p>
+              <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">Placed on</p>
               <p className="text-sm font-bold text-brand-text">
                 {new Date(order.placedAt).toLocaleDateString("en-IN", {
                   day: "numeric", month: "long", year: "numeric"
@@ -101,7 +101,7 @@ export default function OrderDetails() {
               </p>
             </div>
             <div className="text-right">
-              <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total</p>
+              <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">Total</p>
               <p className="text-lg font-black text-primary-600">₹{order.totalAmount?.toLocaleString()}</p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function OrderDetails() {
         <div className="bg-brand-bg rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div className="px-4 py-3 border-b border-gray-50 flex items-center justify-between">
             <h2 className="text-sm font-black text-brand-text uppercase tracking-wide">Items</h2>
-            <span className="text-[10px] font-black text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[11px] font-black text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
               {order.items?.length || 0}
             </span>
           </div>
@@ -185,7 +185,7 @@ export default function OrderDetails() {
             className="col-span-1 flex flex-col items-center gap-1.5 py-3.5 bg-brand-bg rounded-2xl border border-gray-100 shadow-sm text-brand-text hover:border-primary-200 transition-all active:scale-95"
           >
             <Download size={18} className="text-primary-500" />
-            <span className="text-[10px] font-black uppercase tracking-wide">Invoice</span>
+            <span className="text-[11px] font-black uppercase tracking-wide">Invoice</span>
           </button>
           {(() => {
             const chat = whatsappLink(store.social.whatsapp, `Hi, I need help with my order ${order.orderID || order._id}`);
@@ -193,7 +193,7 @@ export default function OrderDetails() {
             const content = (
               <>
                 <MessageCircle size={18} className="text-emerald-500" />
-                <span className="text-[10px] font-black uppercase tracking-wide">Support</span>
+                <span className="text-[11px] font-black uppercase tracking-wide">Support</span>
               </>
             );
             return chat
@@ -205,7 +205,7 @@ export default function OrderDetails() {
             className="col-span-1 flex flex-col items-center gap-1.5 py-3.5 bg-brand-bg rounded-2xl border border-gray-100 shadow-sm text-brand-text hover:border-blue-200 transition-all active:scale-95"
           >
             <RefreshCcw size={18} className="text-blue-500" />
-            <span className="text-[10px] font-black uppercase tracking-wide">Reorder</span>
+            <span className="text-[11px] font-black uppercase tracking-wide">Reorder</span>
           </button>
         </div>
 

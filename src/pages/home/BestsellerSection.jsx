@@ -59,7 +59,7 @@ export default function BestsellerSection({ categorySlug }) {
 
           <Link
             to="/new-products"
-            className="mt-1 inline-flex shrink-0 items-center gap-2 text-[10px] font-bold text-primary-600 transition hover:text-brand-text sm:text-[11px]"
+            className="mt-1 inline-flex shrink-0 items-center gap-2 text-[11px] font-bold text-primary-600 transition hover:text-brand-text sm:text-[11px]"
           >
             <span className="sm:hidden">View All</span>
             <span className="hidden sm:inline">View All Best Sellers</span>

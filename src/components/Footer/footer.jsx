@@ -13,7 +13,7 @@ import BrandMark from "../BrandMark";
 import { openConsentPreferences } from "../../marketing/api";
 
 const footerLinkClass = "inline-flex py-1 text-[13px] text-[#c2a4b6] transition-colors hover:text-[#e9dac5]";
-const accountLinkClass = "inline-flex items-center gap-2 rounded-full border border-[#d5b78d]/20 px-3.5 py-2 text-[10px] text-[#c8acbc] transition-colors hover:border-[#d5b78d]/60 hover:bg-[#d5b78d]/5 hover:text-[#e9dac5]";
+const accountLinkClass = "inline-flex items-center gap-2 rounded-full border border-[#d5b78d]/20 px-3.5 py-2 text-[11px] text-[#c8acbc] transition-colors hover:border-[#d5b78d]/60 hover:bg-[#d5b78d]/5 hover:text-[#e9dac5]";
 
 export default function Footer() {
   const { data: storeSettings } = useQuery({
@@ -41,8 +41,8 @@ export default function Footer() {
       <div className="relative isolate overflow-hidden border-t border-[#e2ceb2] bg-[#eed2cb] px-6 py-10 sm:px-10 lg:px-16 lg:py-12">
         <Sparkles className="pointer-events-none absolute -right-12 -top-12 -z-10 size-72 rotate-12 text-[#a67a94]/15 sm:right-[30%]" strokeWidth={0.5} aria-hidden="true" />
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-7 md:flex-row md:items-center">
-          <div><p className="mb-3 text-[9px] font-medium tracking-[.22em] text-[#a03354] sm:text-[10px]">BEAUTY, YOUR WAY</p><h2 className="font-serif text-[34px] font-normal leading-[1.1] tracking-[-.035em] text-[#4e2940] sm:text-[44px]">Glow,<br /><em className="font-normal text-[#a63557]">in your own shade.</em></h2></div>
-          <div className="md:pr-4"><Link to="/#categories" className="inline-flex items-center gap-8 rounded-full bg-[#5a2b49] px-6 py-3.5 text-xs font-medium text-[#fde6e1] transition-colors hover:bg-[#832a45]">Find your everyday favourites<ArrowUpRight size={17} aria-hidden="true" /></Link><p className="mt-3 text-[10px] text-[#91607d] md:text-center">For every tone. For everyone.</p></div>
+          <div><p className="mb-3 text-[11px] font-medium tracking-[.22em] text-[#a03354] sm:text-[11px]">BEAUTY, YOUR WAY</p><h2 className="font-serif text-[34px] font-normal leading-[1.1] tracking-[-.035em] text-[#4e2940] sm:text-[44px]">Glow,<br /><em className="font-normal text-[#a63557]">in your own shade.</em></h2></div>
+          <div className="md:pr-4"><Link to="/#categories" className="inline-flex items-center gap-8 rounded-full bg-[#5a2b49] px-6 py-3.5 text-xs font-medium text-[#fde6e1] transition-colors hover:bg-[#832a45]">Find your everyday favourites<ArrowUpRight size={17} aria-hidden="true" /></Link><p className="mt-3 text-[11px] text-[#91607d] md:text-center">For every tone. For everyone.</p></div>
         </div>
       </div>
 
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer shopping links">
-            <h3 className="mb-4 font-sans text-[10px] font-medium uppercase tracking-[.2em] text-[#dec6a4]">Discover</h3>
+            <h3 className="mb-4 font-sans text-[11px] font-medium uppercase tracking-[.2em] text-[#dec6a4]">Discover</h3>
             <ul className="space-y-2">
               <li><Link to="/#categories" className={footerLinkClass}>All collections</Link></li>
               <li><Link to="/new-products" className={footerLinkClass}>New arrivals</Link></li>
@@ -68,7 +68,7 @@ export default function Footer() {
           </nav>
 
           <nav aria-label="Footer customer care links">
-            <h3 className="mb-4 font-sans text-[10px] font-medium uppercase tracking-[.2em] text-[#dec6a4]">Here to help</h3>
+            <h3 className="mb-4 font-sans text-[11px] font-medium uppercase tracking-[.2em] text-[#dec6a4]">Here to help</h3>
             <ul className="space-y-2">
               <li><Link to="/track-order" className={footerLinkClass}>Track your order</Link></li>
               <li><Link to="/shipping-info" className={footerLinkClass}>Shipping & delivery</Link></li>
@@ -86,7 +86,7 @@ export default function Footer() {
           </nav>
 
           <div className="col-span-2 border-t border-[#d5b78d]/15 pt-7 lg:col-span-1 lg:border-t-0 lg:pt-0">
-            <h3 className="mb-4 font-sans text-[10px] font-medium uppercase tracking-[.2em] text-[#dec6a4]">Let's stay connected</h3>
+            <h3 className="mb-4 font-sans text-[11px] font-medium uppercase tracking-[.2em] text-[#dec6a4]">Let's stay connected</h3>
             {supportEmail ? (
               <a href={`mailto:${supportEmail}`} className="group flex w-fit max-w-full items-center gap-2 border-b border-[#d5b78d]/30 pb-2 text-[14px] text-[#eadbc6] transition-colors hover:text-white sm:text-base">{supportEmail}<ArrowUpRight size={15} className="shrink-0" aria-hidden="true" /></a>
             ) : (
@@ -114,18 +114,18 @@ export default function Footer() {
             {isWalletEnabled && <Link to="/wallet" className={accountLinkClass}><Wallet size={13} aria-hidden="true" />Wallet</Link>}
             <Link to="/cart" className={accountLinkClass}><ShoppingBag size={13} aria-hidden="true" />Shopping bag</Link>
           </nav>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} className="flex w-fit shrink-0 cursor-pointer items-center gap-3 text-[10px] text-[#b793a8] transition-colors hover:text-[#e9dac5]">Back to top<span className="grid size-8 place-items-center rounded-full border border-[#d5b78d]/25"><ArrowUp size={13} aria-hidden="true" /></span></button>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} className="flex w-fit shrink-0 cursor-pointer items-center gap-3 text-[11px] text-[#b793a8] transition-colors hover:text-[#e9dac5]">Back to top<span className="grid size-8 place-items-center rounded-full border border-[#d5b78d]/25"><ArrowUp size={13} aria-hidden="true" /></span></button>
         </div>
 
         <div className="pointer-events-none select-none overflow-hidden pb-2 pt-7 text-center sm:pt-9" aria-hidden="true"><span className="block font-serif text-[clamp(48px,12.8vw,184px)] font-normal leading-none tracking-[-.055em] text-[#dcc39f]/10">Celora</span></div>
 
-        <div className="flex flex-col items-start justify-between gap-5 border-t border-[#d5b78d]/10 py-6 text-[10px] text-[#9f738d] md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-5 border-t border-[#d5b78d]/10 py-6 text-[11px] text-[#9f738d] md:flex-row md:items-center">
           <div><p>© {new Date().getFullYear()} {store.name}. All rights reserved.</p><p className="mt-1.5 text-[#7f596f]">Developed by <a href="https://www.jdinfotechsolutions.in/" target="_blank" rel="noopener noreferrer" className="text-[#a87c96] transition-colors hover:text-[#e9dac5]">JD Infotech Solutions<ArrowUpRight className="ml-1 inline size-2.5" aria-hidden="true" /></a></p></div>
           <div className="flex flex-wrap items-center gap-2" aria-label="Payment methods">
-            <span className="mr-2 text-[9px] text-[#9f738d]">Ways to pay</span>
+            <span className="mr-2 text-[11px] text-[#9f738d]">Ways to pay</span>
             <span className="grid h-7 w-10 place-items-center rounded border border-[#d5b78d]/20 bg-[#feede8]/5 text-[#ddc5a3]" aria-label="Visa"><FaCcVisa size={23} aria-hidden="true" /></span>
             <span className="grid h-7 w-10 place-items-center rounded border border-[#d5b78d]/20 bg-[#feede8]/5 text-[#ddc5a3]" aria-label="Mastercard"><FaCcMastercard size={23} aria-hidden="true" /></span>
-            <span className="grid h-7 w-10 place-items-center rounded border border-[#d5b78d]/20 bg-[#feede8]/5 text-[10px] font-bold italic text-[#ddc5a3]">UPI</span>
+            <span className="grid h-7 w-10 place-items-center rounded border border-[#d5b78d]/20 bg-[#feede8]/5 text-[11px] font-bold italic text-[#ddc5a3]">UPI</span>
             <span className="grid h-7 w-10 place-items-center rounded border border-[#d5b78d]/20 bg-[#feede8]/5 text-[#ddc5a3]" aria-label="Razorpay"><SiRazorpay size={15} aria-hidden="true" /></span>
           </div>
         </div>

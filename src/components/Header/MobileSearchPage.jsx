@@ -243,7 +243,7 @@ export default function MobileSearchPage() {
               <div>
                 <div className="mb-5 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#987141]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#987141]">
                       Search results
                     </p>
                     <h2 className="mt-1 font-serif text-xl font-semibold text-[#371229] sm:text-2xl">
@@ -277,7 +277,7 @@ export default function MobileSearchPage() {
                             }}
                           />
                           {item.discount > 0 && (
-                            <span className="absolute left-2 top-2 rounded-full bg-[#a03354] px-2 py-1 text-[9px] font-bold text-white shadow-sm sm:text-[10px]">
+                            <span className="absolute left-2 top-2 rounded-full bg-[#a03354] px-2 py-1 text-[11px] font-bold text-white shadow-sm sm:text-[11px]">
                               {item.discount}% OFF
                             </span>
                           )}
@@ -298,7 +298,7 @@ export default function MobileSearchPage() {
                               </span>
                             )}
                             {originalPrice != null && Number(originalPrice) > Number(price) && (
-                              <span className="text-[10px] text-[#9a8792] line-through sm:text-xs">
+                              <span className="text-[11px] text-[#9a8792] line-through sm:text-xs">
                                 ₹{originalPrice}
                               </span>
                             )}
@@ -460,7 +460,7 @@ export default function MobileSearchPage() {
                       <span className="mt-3 block line-clamp-1 text-xs font-semibold text-[#492f40] transition group-hover:text-[#a03354] sm:text-sm">
                         {category.name}
                       </span>
-                      <span className="mb-1 mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-[#987141]">
+                      <span className="mb-1 mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#987141]">
                         Explore <ArrowRight size={11} />
                       </span>
                     </button>

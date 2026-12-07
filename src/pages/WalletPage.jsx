@@ -185,7 +185,7 @@ export default function WalletPage() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-16 bg-brand-bg">
+    <div className="min-h-[70vh] pt-6 md:pt-28 pb-16 bg-brand-bg">
       <div className="max-w-5xl mx-auto px-4">
         
         {/* Banner */}
@@ -337,7 +337,7 @@ export default function WalletPage() {
                         <p className="text-sm font-semibold text-brand-text">{tx.description}</p>
                         
                         <div className="flex flex-wrap items-center gap-2 mt-1">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
                             tx.source === 'RAZORPAY' ? 'bg-blue-50 text-blue-700 border border-blue-200' :
                             tx.source === 'REFERRAL' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
                             tx.source === 'ORDER_PAYMENT' ? 'bg-purple-50 text-purple-700 border border-purple-200' :

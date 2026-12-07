@@ -7,10 +7,13 @@ import {
   FaStar, FaRegStar, FaStarHalfAlt,
   FaHeart, FaRegHeart,
   FaTruck, FaShieldAlt, FaUndo,
-  FaCheckCircle, FaShoppingCart, FaBolt,
+  FaCheckCircle, FaBolt,
   FaChevronRight, FaChevronDown, FaChevronUp,
   FaTag
 } from "react-icons/fa";
+import { ShoppingBag } from "lucide-react";
+import { toggleWishlistHelper, isProductInWishlist } from "../../utils/wishlistHelper";
+import { useAuth } from "../../context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { getProductBySlug } from "../../services/productApi";
 import RelatedProduct from "../../pages/home/RelatedProduct";
@@ -81,6 +84,7 @@ export default function ProductDetails() {
   const [toastMsg,    setToastMsg]    = useState("");
 
   const { addToCart } = useCartActions();
+  const { user } = useAuth();
   const combosOn = useCombosEnabled();
 
   const { data, isLoading, error } = useQuery({
@@ -89,6 +93,10 @@ export default function ProductDetails() {
     enabled:  !!slug,
   });
   const product = data?.product;
+
+  useEffect(() => {
+    setWished(product?._id ? isProductInWishlist(product._id) : false);
+  }, [product?._id]);
 
   /* auto-hide toast */
   useEffect(() => {
@@ -203,10 +211,12 @@ export default function ProductDetails() {
 
   const doAdd = async () => {
     if (soldOut) return;
-    if (!variant || !color) return alert("Please select a size and shade.");
+    // Shade is only required when the variant has shades (perfume, skincare and similar have none)
+    if (!variant || (variant.color?.length > 0 && !color)) return alert("Please select a shade.");
+    const shade = color || "default";
     const r = await addToCart(
-      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color } },
-      variant.size, color, qty
+      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color: shade } },
+      variant.size, shade, qty
     );
     if (r.success) setToastMsg("Added to cart!");
     else alert("Could not add to cart.");
@@ -214,10 +224,12 @@ export default function ProductDetails() {
 
   const doBuy = async () => {
     if (soldOut) return;
-    if (!variant || !color) return alert("Please select a size and shade.");
+    // Shade is only required when the variant has shades (perfume, skincare and similar have none)
+    if (!variant || (variant.color?.length > 0 && !color)) return alert("Please select a shade.");
+    const shade = color || "default";
     const r = await addToCart(
-      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color } },
-      variant.size, color, qty
+      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color: shade } },
+      variant.size, shade, qty
     );
     if (r.success) navigate("/cart");
   };
@@ -265,14 +277,16 @@ export default function ProductDetails() {
               </div>
 
               {/* Main image */}
-              <div className="relative flex-1 rounded-2xl border border-secondary-200 bg-brand-bg shadow-sm overflow-hidden flex items-center justify-center group order-1 sm:order-2" style={{ minHeight: 450 }}>
+              <div className="relative flex-1 aspect-square sm:aspect-auto sm:min-h-[450px] rounded-2xl border border-secondary-200 bg-brand-bg shadow-sm overflow-hidden flex items-center justify-center group order-1 sm:order-2" >
                 {disc > 0 && (
                   <div className="absolute top-4 left-4 bg-primary-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10 shadow-lg shadow-primary-200 uppercase tracking-widest">
                     {disc}% OFF
                   </div>
                 )}
                 <button
-                  onClick={() => setWished(w => !w)}
+                  onClick={async () => setWished(await toggleWishlistHelper(product, !!user))}
+                  aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
+                  aria-pressed={wished}
                   className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-brand-bg/80 backdrop-blur-md shadow-md flex items-center justify-center border border-secondary-200 hover:border-primary-300 transition-all hover:scale-110"
                 >
                   {wished
@@ -284,7 +298,7 @@ export default function ProductDetails() {
                   alt={name}
                   width="420"
                   height="420"
-                  className="max-h-[420px] max-w-full object-contain p-6 transition-all duration-500 group-hover:scale-105"
+                  className="h-full w-full sm:h-auto sm:w-auto sm:max-h-[420px] max-w-full object-contain p-4 sm:p-6 transition-all duration-500 group-hover:scale-105"
                 loading="lazy" decoding="async" />
               </div>
             </div>
@@ -302,7 +316,7 @@ export default function ProductDetails() {
                     </div>
                     <div className="text-center">
                       <p className="text-[13px] font-bold text-brand-text tracking-tight">{label}</p>
-                      <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">{sub}</p>
+                      <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">{sub}</p>
                     </div>
                   </div>
                 ))}
@@ -328,15 +342,15 @@ export default function ProductDetails() {
             {/* Title + rating + SKU */}
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-primary-600/80">{category?.name}</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary-600/80">{category?.name}</p>
                 {productCode && (
-                  <span className="text-[10px] text-gray-400 font-bold uppercase">
+                  <span className="text-[11px] text-gray-400 font-bold uppercase">
                     SKU: {productCode}
                   </span>
                 )}
               </div>
               {combosOn && product.isCombo && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-700 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white ring-1 ring-secondary/60">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-700 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white ring-1 ring-secondary/60">
                   <FaTag size={9} aria-hidden="true" /> Combo
                 </span>
               )}
@@ -494,7 +508,7 @@ export default function ProductDetails() {
                 disabled={soldOut}
                 className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg border-2 border-primary-500 text-primary-600 font-bold py-4 rounded-xl hover:bg-primary-50 active:scale-[0.98] transition-all shadow-sm text-sm sm:text-base"
               >
-                <FaShoppingCart size={16} /> {soldOut ? "Out of stock" : "Add to Cart"}
+                <ShoppingBag size={18} strokeWidth={1.8} /> {soldOut ? "Out of stock" : "Add to Cart"}
               </button>
               <button
                 onClick={doBuy}
@@ -517,19 +531,19 @@ export default function ProductDetails() {
                 ].map(({ Icon, label, sub }) => (
                   <div key={label} className="flex flex-col items-center gap-1 bg-primary-50/60 border border-primary-100 rounded-xl py-3 px-1 text-center">
                     <Icon size={16} className="text-primary-500" />
-                    <p className="text-[10px] font-bold text-brand-text leading-tight">{label}</p>
-                    <p className="text-[9px] text-gray-400">{sub}</p>
+                    <p className="text-[11px] font-bold text-brand-text leading-tight">{label}</p>
+                    <p className="text-[11px] text-gray-400">{sub}</p>
                   </div>
                 ))}
               </div>
               <div className="flex flex-wrap gap-2">
                 {productCode && (
-                  <span className="text-[10px] bg-secondary-100 text-gray-500 px-3 py-1 rounded-full font-medium">
+                  <span className="text-[11px] bg-secondary-100 text-gray-500 px-3 py-1 rounded-full font-medium">
                     SKU: {productCode}
                   </span>
                 )}
                 {tags?.map(t => (
-                  <span key={t} className="text-[10px] bg-primary-50 text-primary-600 px-3 py-1 rounded-full font-medium lowercase">
+                  <span key={t} className="text-[11px] bg-primary-50 text-primary-600 px-3 py-1 rounded-full font-medium lowercase">
                     #{t}
                   </span>
                 ))}
@@ -625,13 +639,13 @@ export default function ProductDetails() {
       </div>
 
       {/* ═══ Mobile sticky CTA ═══ */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 flex gap-0 border-t border-primary-100 bg-brand-bg shadow-[0_-4px_20px_rgba(107,46,159,0.1)]">
+      <div className="lg:hidden fixed bottom-[calc(58px+max(8px,env(safe-area-inset-bottom)))] md:bottom-0 inset-x-0 z-[70] flex gap-0 border-t border-primary-100 bg-brand-bg shadow-[0_-4px_20px_rgba(107,46,159,0.1)]">
         <button
           onClick={doAdd}
           disabled={soldOut}
           className="disabled:opacity-50 flex-1 flex items-center justify-center gap-2 bg-brand-bg text-primary-600 font-bold py-4 text-sm border-r border-primary-100"
         >
-          <FaShoppingCart size={15} /> {soldOut ? "Out of stock" : "Add to Cart"}
+          <ShoppingBag size={17} strokeWidth={1.8} /> {soldOut ? "Out of stock" : "Add to Cart"}
         </button>
         <button
           onClick={doBuy}
@@ -644,7 +658,7 @@ export default function ProductDetails() {
 
       {/* ═══ Toast ═══ */}
       {toastMsg && (
-        <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
+        <div className="fixed bottom-36 md:bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
           <FaCheckCircle className="text-primary-400" size={15} />
           {toastMsg}
           <button onClick={() => navigate("/cart")} className="ml-1 font-bold text-primary-300 hover:text-white">

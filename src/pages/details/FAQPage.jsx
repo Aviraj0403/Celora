@@ -29,29 +29,29 @@ export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="bg-gradient-to-br from-primary-50 to-white min-h-screen p-6 md:p-12">
+    <section className="bg-gradient-to-br from-primary-50 to-white min-h-[60vh] px-4 py-8 md:p-12">
       {/* Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-primary-600 mb-4 flex justify-center items-center gap-2">
-          <HelpCircle className="text-primary-500" size={40} /> FAQ
+      <div className="text-center mb-6 md:mb-12">
+        <h1 className="text-3xl md:text-5xl font-bold text-primary-600 mb-2 md:mb-4 flex justify-center items-center gap-2">
+          <HelpCircle className="text-primary-500" size={28} /> FAQ
         </h1>
-        <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+        <p className="text-gray-600 max-w-2xl mx-auto text-sm md:text-lg">
           Find answers to commonly asked questions.
         </p>
       </div>
 
       {/* FAQ Box */}
-      <div className="max-w-3xl mx-auto space-y-4">
+      <div className="max-w-3xl mx-auto space-y-3 md:space-y-4">
         {faqs.map((item, i) => (
           <div
             key={i}
-            className="bg-brand-bg shadow-lg rounded-xl p-5 border border-primary-100 transition hover:shadow-xl hover:border-primary-300"
+            className="bg-brand-bg shadow-sm rounded-xl p-4 md:p-5 border border-primary-100 transition hover:shadow-xl hover:border-primary-300"
           >
             <button
               className="w-full flex justify-between items-center text-left"
               onClick={() => setOpenIndex(openIndex === i ? null : i)}
             >
-              <h3 className="text-lg md:text-xl font-semibold text-brand-text">
+              <h3 className="pr-3 text-base md:text-xl font-semibold text-brand-text">
                 {item.q}
               </h3>
               {openIndex === i ? (

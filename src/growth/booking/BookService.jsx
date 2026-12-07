@@ -145,7 +145,7 @@ export default function BookService() {
               <button key={s.time} type="button" disabled={!s.available} onClick={() => setTime(s.time)} aria-pressed={time === s.time}
                 className={`rounded-xl border px-2 py-2 text-sm transition ${time === s.time ? "border-primary-500 bg-primary-500 font-bold text-white" : s.available ? "border-secondary-200 bg-white text-brand-text hover:border-primary-300" : "cursor-not-allowed border-secondary-100 bg-secondary-50 text-brand-text/30 line-through"}`}>
                 {new Date(`2000-01-01T${s.time}:00Z`).toLocaleTimeString("en-IN", { timeZone: "UTC", hour: "numeric", minute: "2-digit", hour12: true })}
-                {s.available && svc.capacityPerSlot > 1 && <span className="block text-[10px] font-normal opacity-80">{s.remaining} left</span>}
+                {s.available && svc.capacityPerSlot > 1 && <span className="block text-[11px] font-normal opacity-80">{s.remaining} left</span>}
               </button>
             ))}
           </div>

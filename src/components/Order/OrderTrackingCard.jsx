@@ -79,7 +79,7 @@ const TrackingProgress = ({ orderStatus, shiprocketStatus }) => {
                   <Icon size={16} />
                 </div>
                 <span
-                  className={`text-[10px] font-bold text-center leading-tight max-w-[60px] ${isCurrent ? "text-brand-text" : isDone ? "text-primary-500" : "text-gray-300"
+                  className={`text-[11px] font-bold text-center leading-tight max-w-[60px] ${isCurrent ? "text-brand-text" : isDone ? "text-primary-500" : "text-gray-300"
                     }`}
                 >
                   {step.label}
@@ -127,7 +127,7 @@ const TrackingProgress = ({ orderStatus, shiprocketStatus }) => {
                   {step.label}
                 </p>
                 {isCurrent && (
-                  <p className="text-[10px] text-primary-500 font-medium mt-0.5">Current status</p>
+                  <p className="text-[11px] text-primary-500 font-medium mt-0.5">Current status</p>
                 )}
               </div>
             </div>
@@ -172,7 +172,7 @@ const OrderTrackingCard = ({ order }) => {
 
         <div className="relative z-10 flex flex-col gap-4">
           {/* Live tag */}
-          <div className="self-start inline-flex items-center gap-1.5 px-3 py-1 bg-brand-bg/10 backdrop-blur-xl rounded-full text-[10px] font-bold uppercase tracking-widest text-primary-300 border border-white/10">
+          <div className="self-start inline-flex items-center gap-1.5 px-3 py-1 bg-brand-bg/10 backdrop-blur-xl rounded-full text-[11px] font-bold uppercase tracking-widest text-primary-300 border border-white/10">
             <Activity size={10} className="animate-pulse" />
             Live Tracking
           </div>
@@ -210,7 +210,7 @@ const OrderTrackingCard = ({ order }) => {
           {shiprocket.awb_code && (
             <div className="flex items-center justify-between bg-brand-bg/5 border border-white/10 rounded-xl px-4 py-3 gap-3">
               <div className="min-w-0">
-                <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-0.5">
+                <p className="text-[11px] font-black text-gray-500 uppercase tracking-widest mb-0.5">
                   AWB / Tracking No.
                 </p>
                 <p className="text-white font-mono text-sm sm:text-base font-bold truncate">
@@ -249,7 +249,7 @@ const OrderTrackingCard = ({ order }) => {
             <h3 className="text-sm font-black text-brand-text uppercase tracking-wide">
               Shipment Contents
             </h3>
-            <span className="text-[10px] font-black text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[11px] font-black text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
               {order.items?.length || 0} item{order.items?.length !== 1 ? "s" : ""}
             </span>
           </div>
@@ -266,7 +266,7 @@ const OrderTrackingCard = ({ order }) => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy" decoding="async" />
                   </div>
-                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-brand-bg rounded-full shadow border border-gray-100 flex items-center justify-center text-[9px] font-black text-brand-text">
+                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-brand-bg rounded-full shadow border border-gray-100 flex items-center justify-center text-[11px] font-black text-brand-text">
                     ×{item.quantity}
                   </div>
                 </div>
@@ -288,7 +288,7 @@ const OrderTrackingCard = ({ order }) => {
           <div className="bg-gray-50 rounded-xl p-4 border border-transparent hover:border-primary-100 transition-colors">
             <div className="flex items-center gap-2 text-primary-500 mb-2">
               <MapPin size={14} />
-              <span className="text-[10px] font-black uppercase tracking-widest">Delivering To</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">Delivering To</span>
             </div>
             <p className="font-black text-brand-text text-sm">{order.shippingAddress?.name}</p>
             <p className="text-xs text-gray-500 font-medium leading-relaxed mt-0.5">
@@ -307,7 +307,7 @@ const OrderTrackingCard = ({ order }) => {
           <div className="bg-gray-50 rounded-xl p-4 border border-transparent hover:border-blue-100 transition-colors">
             <div className="flex items-center gap-2 text-blue-500 mb-2">
               <Truck size={14} />
-              <span className="text-[10px] font-black uppercase tracking-widest">Carrier</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">Carrier</span>
             </div>
             <p className="font-black text-brand-text text-sm">{shipping.courier?.name || "Courier partner"}</p>
             <p className="text-xs text-gray-500 font-medium mt-1">Standard delivery</p>
@@ -317,10 +317,10 @@ const OrderTrackingCard = ({ order }) => {
           <div className="bg-gray-50 rounded-xl p-4 border border-transparent hover:border-emerald-100 transition-colors">
             <div className="flex items-center gap-2 text-emerald-500 mb-2">
               <CheckCircle size={14} />
-              <span className="text-[10px] font-black uppercase tracking-widest">Payment</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">Payment</span>
             </div>
             <p className="text-xl font-black text-brand-text">₹{order.totalAmount?.toLocaleString()}</p>
-            <span className={`inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider ${order.paymentStatus === "Paid"
+            <span className={`inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider ${order.paymentStatus === "Paid"
               ? "bg-emerald-100 text-emerald-700"
               : "bg-primary-100 text-primary-700"
               }`}>

@@ -61,7 +61,7 @@ export default function HomeNewArrivals() {
 
           <Link
             to="/new-products"
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-primary-500 px-3 text-[10px] font-semibold text-white transition hover:bg-secondary hover:text-brand-text sm:px-4 sm:text-[11px]"
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-primary-500 px-3 text-[11px] font-semibold text-white transition hover:bg-secondary hover:text-brand-text sm:px-4 sm:text-[11px]"
           >
             <span className="sm:hidden">View All</span>
             <span className="hidden sm:inline">View All New Arrivals</span>

@@ -200,8 +200,8 @@ export default function CartPage() {
                       {item.name}
                     </h2>
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      {item.size && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[10px] text-[#75606c]">Size: {item.size}</span>}
-                      {item.color && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[10px] text-[#75606c]">Color: {item.color}</span>}
+                      {item.size && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[11px] text-[#75606c]">Size: {item.size}</span>}
+                      {item.color && <span className="rounded-md bg-[#f4eeec] px-2 py-1 text-[11px] text-[#75606c]">Color: {item.color}</span>}
                     </div>
                     <p className="mt-2 font-bold text-[#a03354]">
                       {formatINR(item.price)}
@@ -259,7 +259,7 @@ export default function CartPage() {
               <div className="mb-4 rounded-xl border border-[#bcdcc7] bg-[#f1faf4] p-3.5">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[#568267]">Coupon applied</p>
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[#568267]">Coupon applied</p>
                     <p className="text-sm font-bold text-[#245e3b]">{coupon.code}</p>
                     {coupon.name && coupon.name !== coupon.code && (
                       <p className="text-sm text-gray-600 mt-1">{coupon.name}</p>
@@ -311,7 +311,7 @@ export default function CartPage() {
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-sm font-bold text-[#33202c]">Total Amount</p>
-                  <p className="text-[10px] text-[#8a7581]">Excludes delivery. Final price, discount and delivery are confirmed at checkout.</p>
+                  <p className="text-[11px] text-[#8a7581]">Excludes delivery. Final price, discount and delivery are confirmed at checkout.</p>
                 </div>
                 <p className="text-xl font-extrabold text-[#a03354]">{formatINR(finalAmount)}</p>
               </div>
@@ -352,8 +352,8 @@ export default function CartPage() {
             </button>
 
             <div className="mt-4 grid grid-cols-2 border-t border-[#eee1de] pt-4">
-              <span className="flex items-center gap-1.5 text-[10px] font-semibold text-[#6f5c67]"><ShieldCheck size={14} className="text-[#548164]" /> Secure Payment</span>
-              <span className="flex items-center justify-end gap-1.5 text-[10px] font-semibold text-[#6f5c67]"><Truck size={15} className="text-[#c4446a]" /> Reliable Delivery</span>
+              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#6f5c67]"><ShieldCheck size={14} className="text-[#548164]" /> Secure Payment</span>
+              <span className="flex items-center justify-end gap-1.5 text-[11px] font-semibold text-[#6f5c67]"><Truck size={15} className="text-[#c4446a]" /> Reliable Delivery</span>
             </div>
           </div>
         </div>

@@ -31,7 +31,29 @@ export default function BannerSlider() {
 
   return (
     <section className="w-full overflow-hidden bg-brand-bg text-brand-text" aria-label="Celora collections">
-      <div className="relative w-full aspect-[1600/656] overflow-hidden [container-type:inline-size] bg-[#f4ddd7] text-[#471c37] [&_a:focus-visible]:outline-2 [&_button:focus-visible]:outline-2 [&_a:focus-visible]:outline-[#832a45] [&_button:focus-visible]:outline-[#832a45] [&_a:focus-visible]:outline-offset-3 [&_button:focus-visible]:outline-offset-3 motion-reduce:[&_*]:transition-none" role="region" aria-roledescription="carousel" aria-label="Beauty collections"
+      <div className="md:hidden" role="region" aria-roledescription="carousel" aria-label="Beauty collections">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f4ddd7]">
+          {banners.map((banner, index) => (
+            <img key={banner.eyebrow} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${banner.position} ${index === current ? "opacity-100" : "opacity-0"}`} src={banner.image} alt={index === current ? banner.alt : ""} aria-hidden={index !== current} />
+          ))}
+        </div>
+        <div className="bg-[#f8e8e3] px-5 pb-3 pt-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#942f4d]">{banners[current].eyebrow}</p>
+          <h2 className="mt-2 font-serif text-[34px] font-medium leading-[1.1] text-[#471c37]">{banners[current].title} <em className="text-[#a93558]">{banners[current].highlight}</em></h2>
+          <p className="mt-3 min-h-12 text-sm leading-6 text-[#775067]">{banners[current].description}</p>
+          <Link to={banners[current].to} className="mt-4 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#832a45] px-6 text-sm font-medium text-[#fef0ec]">
+            {banners[current].action}<ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <div className="mt-3 flex justify-center">
+            {banners.map((banner, index) => (
+              <button key={banner.eyebrow} type="button" onClick={() => { setCurrent(index); setPaused(true); }} aria-label={`Show banner ${index + 1}`} aria-current={current === index ? "true" : undefined} className="grid h-11 w-8 place-items-center">
+                <span className={`block h-1.5 rounded-full transition-all ${current === index ? "w-5 bg-[#912e4c]" : "w-1.5 bg-[#92617e66]"}`} />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="relative hidden md:block w-full aspect-[1600/656] overflow-hidden [container-type:inline-size] bg-[#f4ddd7] text-[#471c37] [&_a:focus-visible]:outline-2 [&_button:focus-visible]:outline-2 [&_a:focus-visible]:outline-[#832a45] [&_button:focus-visible]:outline-[#832a45] [&_a:focus-visible]:outline-offset-3 [&_button:focus-visible]:outline-offset-3 motion-reduce:[&_*]:transition-none" role="region" aria-roledescription="carousel" aria-label="Beauty collections"
         onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
         onFocusCapture={() => setInteracting(true)}
         onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
@@ -67,7 +89,7 @@ export default function BannerSlider() {
           {serviceBenefits.map(({ icon, title, subtitle }) => (
             <div key={title} className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left lg:border-r lg:border-secondary-200 lg:last:border-r-0">
               {createElement(icon, { className: "h-7 w-7 sm:h-6 sm:w-6 shrink-0 text-accent", strokeWidth: 1.8 })}
-              <div><p className="text-[12px] sm:text-[11px] font-semibold leading-5 sm:leading-4 text-brand-text">{title}</p><p className="text-[11px] sm:text-[10px] text-brand-text/65 mt-0.5 sm:mt-0">{subtitle}</p></div>
+              <div><p className="text-[12px] sm:text-[11px] font-semibold leading-5 sm:leading-4 text-brand-text">{title}</p><p className="text-[11px] sm:text-[11px] text-brand-text/65 mt-0.5 sm:mt-0">{subtitle}</p></div>
             </div>
           ))}
         </div>
