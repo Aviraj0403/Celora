@@ -798,8 +798,8 @@ export default function CheckoutPage() {
     : "Place Order (COD)";
 
   const methodCls = (active) =>
-    `flex-1 border-2 rounded-xl p-4 cursor-pointer transition flex items-center gap-3 focus-within:ring-2 focus-within:ring-primary-400 ${
-      active ? "border-primary-500 bg-primary-50 shadow-sm" : "border-secondary-200 hover:bg-secondary-50"
+    `flex-1 border rounded-xl p-4 cursor-pointer transition flex items-center gap-3 focus-within:ring-2 focus-within:ring-primary-300 ${
+      active ? "border-primary-600 bg-primary-50/60" : "border-border bg-surface hover:border-border-strong"
     }`;
 
   const summaryLines = quote?.lines?.length
@@ -819,10 +819,10 @@ export default function CheckoutPage() {
     if (authLoading || !fastReady) return null;
     if (!fast?.otpLoginAtCheckout) return <Navigate to="/signin" state={{ from: location }} replace />;
     return (
-      <div className="min-h-[60vh] bg-brand-bg flex justify-center items-start p-4 sm:p-8">
-        <div className="w-full max-w-md bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
-          <h1 className="font-serif text-xl font-bold text-brand-text mb-1 text-center">Sign in to checkout</h1>
-          <p className="text-sm text-gray-600 mb-5 text-center">Verify your mobile number to continue. Your cart is saved.</p>
+      <div className="min-h-[60vh] bg-brand-bg flex justify-center items-start p-4 sm:p-8 pb-24 md:pb-12">
+        <div className="w-full max-w-md celora-card p-6 sm:p-8">
+          <h1 className="font-serif text-2xl font-medium text-brand-text mb-1 text-center">Sign in to checkout</h1>
+          <p className="text-sm text-text-secondary mb-5 text-center">Verify your mobile number to continue. Your cart is saved.</p>
           <InlineOtpLogin />
         </div>
       </div>
@@ -839,32 +839,34 @@ export default function CheckoutPage() {
           checked={paymentMethod === "COD"}
           disabled={!!codBlockedMsg}
           onChange={() => choosePayment("COD")}
-          className="text-primary-500"
+          className="accent-primary-600"
         />
         <div>
-          <p className="font-semibold text-brand-text">Cash on Delivery</p>
-          <p className="text-xs text-gray-500">Pay when you receive your order</p>
+          <p className="font-semibold text-sm text-brand-text">Cash on Delivery</p>
+          <p className="text-xs text-text-muted">Pay when you receive your order</p>
         </div>
       </label>
-      {codBlockedMsg && <p role="alert" className="mt-1 text-xs text-red-600">{codBlockedMsg}</p>}
-      {!codBlockedMsg && nudgeMessage && <p className="mt-1 text-xs font-medium text-green-700">{nudgeMessage}</p>}
+      {codBlockedMsg && <p role="alert" className="mt-1 text-xs text-danger-text">{codBlockedMsg}</p>}
+      {!codBlockedMsg && nudgeMessage && <p className="mt-1 text-xs font-medium text-success-text">{nudgeMessage}</p>}
     </div>
   );
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-[60vh] bg-brand-bg flex flex-col items-center justify-center p-8 text-center">
-        <h1 className="font-serif text-2xl font-bold text-brand-text">Your cart is empty</h1>
-        <p className="mt-2 text-sm text-gray-600">Add something meaningful to your cart to check out.</p>
-        <Link to="/new-products" className="mt-5 rounded-xl bg-primary-500 px-6 py-3 text-sm font-bold text-white hover:bg-primary-600">
-          Explore products
-        </Link>
+      <div className="min-h-[60vh] bg-brand-bg flex flex-col items-center justify-center p-6 text-center">
+        <div className="celora-card p-8 max-w-sm w-full">
+          <h1 className="font-serif text-2xl font-medium text-brand-text">Your bag is empty</h1>
+          <p className="mt-2 text-sm text-text-secondary">Add something meaningful to your bag to check out.</p>
+          <Link to="/new-products" className="mt-6 celora-btn-primary text-xs uppercase tracking-wider">
+            Explore products
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-brand-bg flex justify-center items-start p-4 sm:p-8">
+    <div className="min-h-screen bg-brand-bg flex justify-center items-start px-3 pt-5 pb-28 sm:px-6 sm:py-8 md:pb-12">
       <AddressSidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
@@ -873,9 +875,9 @@ export default function CheckoutPage() {
         email={user?.email || ""}
       />
 
-      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
-          <h1 className="font-serif text-xl font-bold text-brand-text mb-6 text-center">Shipping Information</h1>
+      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 celora-card p-5 sm:p-7">
+          <h1 className="font-serif text-2xl font-medium text-brand-text mb-5">Shipping Information</h1>
 
           {fast ? (
             <>
@@ -901,16 +903,16 @@ export default function CheckoutPage() {
             </>
           ) : (
             <>
-            <fieldset className="space-y-4 mb-6">
+            <fieldset className="space-y-3 mb-5">
               <legend className="sr-only">Delivery address</legend>
               {addresses.length > 0 ? (
                 addresses.map((addr) => (
                   <label
                     key={addr._id}
-                    className={`block border-2 rounded-xl p-4 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-400 ${
+                    className={`block border rounded-xl p-4 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-300 ${
                       selectedAddress?._id === addr._id
-                        ? "border-primary-500 bg-primary-50"
-                        : "border-secondary-200 hover:bg-secondary-50"
+                        ? "border-primary-600 bg-primary-50/60"
+                        : "border-border bg-surface hover:border-border-strong"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -919,14 +921,14 @@ export default function CheckoutPage() {
                         name="address"
                         checked={selectedAddress?._id === addr._id}
                         onChange={() => setSelectedAddress(addr)}
-                        className="mt-1 text-primary-500"
+                        className="mt-1 accent-primary-600"
                       />
                       <div>
-                        <p className="font-semibold text-brand-text">
+                        <p className="font-semibold text-sm text-brand-text">
                           {addr.label || addr.type} ({addr.phoneNumber})
-                          {addr.isDefault && <span className="text-sm text-gray-500 ml-2">(Default)</span>}
+                          {addr.isDefault && <span className="text-[11px] font-medium text-primary-700 bg-primary-50 border border-primary-200 px-2 py-0.5 rounded-full ml-2">Default</span>}
                         </p>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-xs sm:text-sm text-text-secondary mt-0.5">
                           {addr.street || addr.flat}, {addr.city}, {addr.state} - {addr.pincode || addr.postalCode}
                         </p>
                       </div>
@@ -934,15 +936,15 @@ export default function CheckoutPage() {
                   </label>
                 ))
               ) : (
-                <p className="text-center text-gray-500">No saved addresses</p>
+                <p className="text-center text-sm text-text-muted py-4">No saved addresses yet.</p>
               )}
             </fieldset>
 
-            <div className="text-center mb-8">
+            <div className="mb-7">
               <button
                 type="button"
                 onClick={() => setIsSidebarOpen(true)}
-                className="bg-primary-500 text-white font-semibold px-4 py-2 md:px-6 md:py-3 rounded-lg hover:bg-primary-600 shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                className="celora-btn-secondary w-full sm:w-auto text-xs uppercase tracking-wider"
               >
                 + Add New Address
               </button>
@@ -950,94 +952,96 @@ export default function CheckoutPage() {
             </>
           )}
 
-          <h2 className="text-center font-serif font-bold text-lg mb-4 text-brand-text">Select Payment Method</h2>
+          <div className="border-t border-border pt-6 mt-2">
+            <h2 className="font-serif font-medium text-xl mb-3 text-brand-text">Payment Method</h2>
 
-          <div className="bg-secondary-50 border border-secondary-200 rounded-xl p-3 mb-4 text-sm text-brand-text">
-            <p className="font-medium mb-1">Important</p>
-            <p>Complete payment within 10 minutes to avoid timeout.</p>
-          </div>
+            <div className="bg-surface-muted/65 border border-border rounded-xl p-3.5 mb-4 text-xs sm:text-sm text-text-secondary">
+              <span className="font-semibold text-brand-text">Note: </span>
+              Complete payment within 10 minutes to avoid session timeout.
+            </div>
 
-          <fieldset className="space-y-4">
-            <legend className="sr-only">Payment method</legend>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <label className={methodCls(paymentMethod === "Razorpay")}>
-                <input
-                  type="radio"
-                  name="payment_method"
-                  checked={paymentMethod === "Razorpay"}
-                  onChange={() => choosePayment("Razorpay")}
-                  className="text-primary-500"
-                />
-                <div>
-                  <p className="font-semibold text-brand-text">
-                    {upiFirst ? "UPI / Pay Online" : "Pay Online"}
-                    {upiFirst && <span className="ml-2 rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold uppercase text-green-800">Fastest</span>}
-                  </p>
-                  <p className="text-xs text-gray-500">{upiFirst ? "GPay, PhonePe, Paytm, other UPI apps, cards & NetBanking" : "Fast & Secure (Cards, UPI, NetBanking)"}</p>
-                </div>
-              </label>
-
-              <GatewayOptions gateways={extraGateways} paymentMethod={paymentMethod} onChoose={choosePayment} methodCls={methodCls} />
-
-              {isWalletEnabled && (
-                <label className={methodCls(paymentMethod === "Wallet")}>
+            <fieldset className="space-y-4">
+              <legend className="sr-only">Payment method</legend>
+              <div className="flex flex-col sm:flex-row justify-center gap-3">
+                <label className={methodCls(paymentMethod === "Razorpay")}>
                   <input
                     type="radio"
                     name="payment_method"
-                    checked={paymentMethod === "Wallet"}
-                    onChange={() => choosePayment("Wallet")}
-                    className="text-primary-500"
+                    checked={paymentMethod === "Razorpay"}
+                    onChange={() => choosePayment("Razorpay")}
+                    className="accent-primary-600"
                   />
                   <div>
-                    <p className="font-semibold text-brand-text">Wallet</p>
-                    <p className="text-xs text-gray-500">Pay instantly from your Celora wallet balance</p>
+                    <p className="font-semibold text-sm text-brand-text">
+                      {upiFirst ? "UPI / Pay Online" : "Pay Online"}
+                      {upiFirst && <span className="ml-2 rounded-full bg-success-bg border border-success-border px-2 py-0.5 text-[10px] font-semibold uppercase text-success-text">Fastest</span>}
+                    </p>
+                    <p className="text-xs text-text-muted">{upiFirst ? "GPay, PhonePe, Paytm, other UPI apps, cards & NetBanking" : "Fast & Secure (Cards, UPI, NetBanking)"}</p>
                   </div>
                 </label>
-              )}
 
-              {codOption}
-            </div>
+                <GatewayOptions gateways={extraGateways} paymentMethod={paymentMethod} onChoose={choosePayment} methodCls={methodCls} />
 
-            <p className="text-center text-xs text-gray-500">
-              By placing an order you agree to our{" "}
-              <Link to="/terms-and-conditions" className="underline text-primary-600">Terms &amp; Conditions</Link>,{" "}
-              <Link to="/privacy-policy" className="underline text-primary-600">Privacy Policy</Link> and{" "}
-              <Link to="/cancellation-refund-policy" className="underline text-primary-600">Cancellation &amp; Refund Policy</Link>.
-            </p>
+                {isWalletEnabled && (
+                  <label className={methodCls(paymentMethod === "Wallet")}>
+                    <input
+                      type="radio"
+                      name="payment_method"
+                      checked={paymentMethod === "Wallet"}
+                      onChange={() => choosePayment("Wallet")}
+                      className="accent-primary-600"
+                    />
+                    <div>
+                      <p className="font-semibold text-sm text-brand-text">Wallet</p>
+                      <p className="text-xs text-text-muted">Pay instantly from your Celora wallet balance</p>
+                    </div>
+                  </label>
+                )}
 
-            <div className="flex justify-center mt-4">
-              <button
-                type="button"
-                onClick={placeOrder}
-                disabled={payDisabled}
-                className="w-full sm:w-auto bg-primary-500 text-white font-extrabold px-10 py-3.5 rounded-xl hover:bg-primary-600 disabled:opacity-60 disabled:cursor-not-allowed transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-              >
-                {payLabel}
-              </button>
-            </div>
-          </fieldset>
+                {codOption}
+              </div>
+
+              <p className="text-center text-xs text-text-muted">
+                By placing an order you agree to our{" "}
+                <Link to="/terms-and-conditions" className="underline text-primary-700 hover:text-primary-600">Terms &amp; Conditions</Link>,{" "}
+                <Link to="/privacy-policy" className="underline text-primary-700 hover:text-primary-600">Privacy Policy</Link> and{" "}
+                <Link to="/cancellation-refund-policy" className="underline text-primary-700 hover:text-primary-600">Cancellation &amp; Refund Policy</Link>.
+              </p>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={placeOrder}
+                  disabled={payDisabled}
+                  className="w-full celora-btn-primary py-3.5 text-xs uppercase tracking-wider"
+                >
+                  {payLabel}
+                </button>
+              </div>
+            </fieldset>
+          </div>
         </div>
 
-        <div className="bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
-          <h2 className="font-serif text-xl font-bold text-brand-text mb-6 text-center">Order Summary</h2>
+        <div className="lg:col-span-5 lg:sticky lg:top-28 celora-card p-5 sm:p-7">
+          <h2 className="font-serif text-2xl font-medium text-brand-text mb-5">Order Summary</h2>
 
           {/* Live region: price changes and stock problems are announced to assistive tech */}
           <div aria-live="polite" role="status" className="space-y-3 mb-4">
-            {isQuoting && <p className="text-xs text-gray-500">Confirming latest prices...</p>}
+            {isQuoting && <p className="text-xs text-text-muted">Confirming latest prices...</p>}
             {quoteError && (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <div className="rounded-xl border border-danger-border bg-danger-bg p-3 text-xs sm:text-sm text-danger-text">
                 <p>{quoteError}</p>
                 <button type="button" onClick={refreshQuote} className="mt-1 font-semibold underline">Try again</button>
               </div>
             )}
             {priceNotice && (
-              <div className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="flex items-start gap-2 rounded-xl border border-warning-border bg-warning-bg p-3 text-xs sm:text-sm text-warning-text">
                 <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                 <p>{priceNotice}</p>
               </div>
             )}
             {(issues.length > 0 || (stockConflict && stockConflict.length > 0)) && (
-              <div className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800" role="alert">
+              <div className="rounded-xl border border-danger-border bg-danger-bg p-3 text-xs sm:text-sm text-danger-text" role="alert">
                 <p className="flex items-center gap-2 font-semibold">
                   <AlertTriangle size={16} aria-hidden="true" /> Some items need your attention
                 </p>
@@ -1057,7 +1061,7 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={removeUnavailableItems}
-                  className="mt-3 rounded-lg bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                  className="mt-3 rounded-lg bg-danger-text px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
                 >
                   Remove unavailable items
                 </button>
@@ -1065,50 +1069,50 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 text-sm">
             {summaryLines.map((line, idx) => (
               <div key={`${line.productId}-${line.size}-${idx}`} className="flex justify-between gap-3 text-brand-text">
-                <span>
+                <span className="text-text-secondary">
                   {line.name} {line.size ? `(${line.size})` : ""} × {line.quantity}
-                  {line.available === false && <span className="ml-2 text-xs font-bold text-red-600">Out of stock</span>}
+                  {line.available === false && <span className="ml-2 text-xs font-semibold text-danger-text">Out of stock</span>}
                 </span>
-                <span className="font-medium whitespace-nowrap">{line.lineTotal != null ? formatINR(line.lineTotal) : "—"}</span>
+                <span className="font-medium whitespace-nowrap tabular-nums text-brand-text">{line.lineTotal != null ? formatINR(line.lineTotal) : "—"}</span>
               </div>
             ))}
 
-            <div className="border-t border-dashed border-secondary-200 pt-4 space-y-2">
-              <div className="flex justify-between">
+            <div className="border-t border-dashed border-border-strong pt-4 space-y-2.5 text-sm">
+              <div className="flex justify-between text-text-secondary">
                 <span>Subtotal</span>
-                <span className="font-semibold">{quote ? formatINR(quote.subtotal) : "—"}</span>
+                <span className="font-medium text-brand-text tabular-nums">{quote ? formatINR(quote.subtotal) : "—"}</span>
               </div>
               {quote && Number(quote.discount) - prepaidDiscount > 0.004 && (
-                <div className="flex justify-between text-green-700">
+                <div className="flex justify-between text-success-text font-medium">
                   <span>Discount{discountCode ? ` (${discountCode})` : ""}</span>
-                  <span>-{formatINR(Number(quote.discount) - prepaidDiscount)}</span>
+                  <span className="tabular-nums">-{formatINR(Number(quote.discount) - prepaidDiscount)}</span>
                 </div>
               )}
               {prepaidDiscount > 0 && (
-                <div className="flex justify-between text-green-700">
+                <div className="flex justify-between text-success-text font-medium">
                   <span>Prepaid discount</span>
-                  <span>-{formatINR(prepaidDiscount)}</span>
+                  <span className="tabular-nums">-{formatINR(prepaidDiscount)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-brand-text">
+              <div className="flex justify-between text-text-secondary">
                 <span>Shipping</span>
-                <span>{quote ? (Number(quote.shipping) > 0 ? formatINR(quote.shipping) : "Free") : "—"}</span>
+                <span className="tabular-nums font-medium text-brand-text">{quote ? (Number(quote.shipping) > 0 ? formatINR(quote.shipping) : "Free") : "—"}</span>
               </div>
               {codFee > 0 && (
-                <div className="flex justify-between text-brand-text">
+                <div className="flex justify-between text-text-secondary">
                   <span>COD fee</span>
-                  <span>{formatINR(codFee)}</span>
+                  <span className="tabular-nums font-medium text-brand-text">{formatINR(codFee)}</span>
                 </div>
               )}
               {!selectedAddress && (
-                <p className="text-xs text-gray-500">Select a delivery address to confirm shipping.</p>
+                <p className="text-xs text-text-muted">Select a delivery address to confirm shipping.</p>
               )}
-              <div className="flex justify-between text-xl font-bold text-brand-text mt-4 border-t border-dashed border-secondary-200 pt-4">
+              <div className="flex justify-between items-baseline text-lg font-semibold text-brand-text mt-4 border-t border-dashed border-border-strong pt-4">
                 <span>Total Payable</span>
-                <span className="text-primary-600">{quote ? formatINR(quote.total) : "—"}</span>
+                <span className="text-xl text-primary-700 tabular-nums">{quote ? formatINR(quote.total) : "—"}</span>
               </div>
             </div>
           </div>

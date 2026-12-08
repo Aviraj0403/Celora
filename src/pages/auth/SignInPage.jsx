@@ -137,39 +137,39 @@ const SignInPage = () => {
     }
   };
 
-  const inputCls = "w-full pl-12 pr-4 py-3 border border-white/10 rounded-xl focus:ring-1 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all bg-black/20 focus:bg-black/40 text-white placeholder-gray-500";
-  const primaryBtn = "w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white py-3.5 rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 font-semibold shadow-lg shadow-primary-500/20";
+  const inputCls = "w-full pl-11 pr-4 py-3 border border-white/15 rounded-xl focus:ring-2 focus:ring-primary-400/50 focus:border-primary-400 outline-none transition-all bg-black/25 focus:bg-black/40 text-sm text-white placeholder-white/45";
+  const primaryBtn = "w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white py-3.5 rounded-xl transition-all active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 font-semibold text-sm shadow-lg";
 
   return (
     <div
-      className="flex items-center justify-center md:justify-end min-h-screen bg-cover bg-center p-6 md:pr-24 relative overflow-hidden font-sans bg-brand-text"
-      style={{ backgroundImage: `linear-gradient(rgba(43,28,38,0.45), rgba(43,28,38,0.7)), url(${loginBg})` }}
+      className="flex items-center justify-center md:justify-end min-h-screen bg-cover bg-center px-4 py-8 pb-24 md:pb-8 md:pr-16 lg:pr-24 relative overflow-hidden font-sans bg-surface-plum"
+      style={{ backgroundImage: `linear-gradient(rgba(43,28,38,0.52), rgba(43,28,38,0.78)), url(${loginBg})` }}
     >
-      <div className="w-full max-w-md bg-black/40 backdrop-blur-xl rounded-2xl p-8 shadow-[0_0_50px_rgba(179,133,77,0.15)] border border-white/10 relative z-10">
+      <div className="w-full max-w-md bg-surface-plum/85 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15 relative z-10">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-7">
           <BrandMark variant="light" size="lg" className="inline-flex" />
-          <h2 className="text-lg font-semibold text-white mt-5">Welcome Back</h2>
-          <p className="text-sm text-gray-300 mt-1">Sign in to pick up where you left off</p>
+          <h1 className="font-serif text-3xl font-medium text-white mt-4">Welcome Back</h1>
+          <p className="text-xs sm:text-sm text-white/75 mt-1">Sign in to pick up where you left off</p>
         </div>
 
         {/* Login Type Toggle */}
-        <div className="flex p-1 bg-black/30 rounded-xl mb-8 border border-white/5">
+        <div className="flex p-1 bg-black/25 rounded-xl mb-7 border border-white/10">
           <button
             onClick={() => setLoginType("mobile")}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-              loginType === "mobile" ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" : "text-gray-400 hover:text-white"
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+              loginType === "mobile" ? "bg-primary-600 text-white shadow-sm" : "text-white/70 hover:text-white"
             }`}
           >
-            <Phone size={16} /> Phone
+            <Phone size={15} /> Phone
           </button>
           <button
             onClick={() => setLoginType("email")}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-              loginType === "email" ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" : "text-gray-400 hover:text-white"
+            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+              loginType === "email" ? "bg-primary-600 text-white shadow-sm" : "text-white/70 hover:text-white"
             }`}
           >
-            <Mail size={16} /> Email
+            <Mail size={15} /> Email
           </button>
         </div>
 
@@ -269,34 +269,33 @@ const SignInPage = () => {
           )}
         </div>
 
-        <div className="mt-8">
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-white/10"></div></div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-[#150d12] text-gray-500 rounded-full border border-white/5">Or continue with</span>
-            </div>
+        <div className="mt-7">
+          <div className="flex items-center gap-3">
+            <div className="flex-1 h-px bg-white/15" />
+            <span className="text-xs text-white/60 uppercase tracking-wider">Or continue with</span>
+            <div className="flex-1 h-px bg-white/15" />
           </div>
-          <div className="mt-6">
+          <div className="mt-5">
             <button
               onClick={handleGoogleLogin}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 bg-brand-bg/5 border border-white/10 text-white py-3.5 rounded-xl hover:bg-brand-bg/10 hover:border-white/20 transition-all active:scale-[0.98] font-medium shadow-sm disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white py-3 rounded-xl hover:bg-white/15 transition-colors active:scale-[0.98] text-sm font-medium disabled:opacity-50"
             >
-              <FcGoogle size={22} />
+              <FcGoogle size={20} />
               Continue with Google
             </button>
           </div>
         </div>
 
-        <p className="text-center text-xs text-gray-500 mt-6">
+        <p className="text-center text-xs text-white/60 mt-6">
           By continuing you agree to our{" "}
-          <Link to="/terms-and-conditions" className="underline hover:text-white">Terms</Link> and{" "}
-          <Link to="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link>.
+          <Link to="/terms-and-conditions" className="underline text-white/85 hover:text-white">Terms</Link> and{" "}
+          <Link to="/privacy-policy" className="underline text-white/85 hover:text-white">Privacy Policy</Link>.
         </p>
 
-        <p className="text-center text-sm text-gray-400 mt-4">
+        <p className="text-center text-sm text-white/75 mt-4">
           Don't have an account?{" "}
-          <Link to="/signup" className="text-primary-400 font-semibold hover:text-primary-300 transition-colors">
+          <Link to="/signup" className="text-secondary-300 font-semibold hover:text-white transition-colors">
             Create an account
           </Link>
         </p>

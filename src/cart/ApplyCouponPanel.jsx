@@ -51,50 +51,53 @@ export default function ApplyCouponPanel({ isOpen, onClose, onApply, appliedCoup
 
   return (
     <div
-      className={`fixed right-0 top-0 z-[200] h-full w-full bg-[#fcfaf9] shadow-[-15px_0_45px_rgba(25,10,20,0.22)] sm:w-96 transform transition-transform duration-300 ${
+      className={`fixed right-0 top-0 z-[200] h-full w-full bg-surface border-l border-border shadow-[-15px_0_45px_rgba(42,26,36,0.18)] sm:w-96 transform transition-transform duration-300 flex flex-col ${
         isOpen ? "translate-x-0" : "translate-x-full"
       }`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between bg-[#a03354] p-5 text-white">
+      <div className="flex items-center justify-between bg-surface-plum p-5 text-white shrink-0">
         <div>
-          <h2 className="text-lg font-bold">Coupons & Offers</h2>
-          <p className="mt-0.5 text-[11px] text-white/65">Save more on your order</p>
+          <h2 className="font-serif text-xl font-medium text-white">Coupons &amp; Offers</h2>
+          <p className="mt-0.5 text-[11px] text-white/70">Save more on your order</p>
         </div>
         <button
           onClick={onClose}
-          className="grid h-9 w-9 place-items-center rounded-full bg-brand-bg/10 transition hover:bg-brand-bg/20"
+          aria-label="Close offers drawer"
+          className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
       </div>
 
       {/* Content */}
-      <div className="flex flex-col gap-4 overflow-y-auto p-5">
+      <div className="flex flex-col gap-4 overflow-y-auto p-5 flex-1">
         {appliedCoupon ? (
-          <div className="flex flex-col items-center gap-2">
-            <Check className="text-green-500" size={32} />
-            <p className="text-green-600 font-semibold text-center">
+          <div className="flex flex-col items-center gap-3 py-8 text-center">
+            <div className="w-12 h-12 rounded-full bg-success-bg border border-success-border text-success-text flex items-center justify-center">
+              <Check size={24} />
+            </div>
+            <p className="text-sm text-success-text font-semibold">
               Coupon "{appliedCoupon}" Applied Successfully!
             </p>
             <button
               onClick={onClose}
-              className="mt-2 rounded-xl bg-[#a03354] px-5 py-2.5 text-white transition hover:bg-[#9c3151]"
+              className="mt-2 celora-btn-primary px-6 text-xs uppercase tracking-wider"
             >
-              Close
+              Done
             </button>
           </div>
         ) : (
           <>
             {error && (
-              <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                <AlertCircle size={20} />
+              <div className="flex items-center gap-2 rounded-xl border border-danger-border bg-danger-bg p-3 text-xs font-medium text-danger-text">
+                <AlertCircle size={17} className="shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
-            <p className="mb-1 text-sm leading-5 text-[#715c68]">
-              Enter your coupon code or choose one of our amazing offers:
+            <p className="text-xs leading-relaxed text-text-secondary">
+              Enter your coupon code or choose one of our active offers:
             </p>
 
             {/* Custom Coupon Input */}
@@ -104,39 +107,39 @@ export default function ApplyCouponPanel({ isOpen, onClose, onApply, appliedCoup
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
                 placeholder="Enter coupon code"
-                className="min-w-0 flex-1 rounded-xl border border-[#dbc8d3] bg-brand-bg p-3 text-sm outline-none transition focus:border-[#c4446a] focus:ring-2 focus:ring-[#c4446a]/15"
+                className="celora-input flex-1 text-sm"
               />
               <button
                 onClick={() => handleApply(coupon)}
-                className="rounded-xl bg-[#a03354] px-4 font-semibold text-white transition hover:bg-[#9c3151]"
+                className="celora-btn-primary px-4 text-xs uppercase tracking-wider shrink-0"
               >
                 Apply
               </button>
             </div>
 
             {/* Loading State */}
-            {loading && <p className="text-gray-500 mt-4">Loading offers...</p>}
+            {loading && <p className="text-text-muted text-sm mt-2">Loading offers...</p>}
 
             {/* Active Offers Section */}
-            <div className="mt-4 flex flex-col gap-3">
+            <div className="mt-2 flex flex-col gap-3">
               {!loading && offers.length === 0 ? (
-                <p className="text-gray-600">No active offers available.</p>
+                <p className="text-text-secondary text-sm">No active offers available.</p>
               ) : (
                 offers.map((offer) => (
                   <div
                     key={offer._id}
-                    className="relative flex cursor-pointer items-center justify-between rounded-xl border border-[#e5d3ba] bg-brand-bg p-4 shadow-sm transition hover:border-[#c8a16b] hover:shadow-md"
+                    className="relative flex cursor-pointer items-center justify-between gap-3 celora-card celora-card-interactive p-4"
                     onClick={() => handleApply(offer.code, offer.name)}
                   >
-                    <div className="flex flex-col">
-                      <span className="text-sm font-bold tracking-wide text-[#a03354] sm:text-base">
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-sm font-semibold tracking-wider text-primary-700 uppercase">
                         {offer.code}
                       </span>
-                      <span className="text-gray-600 text-xs sm:text-sm">
-                        {offer.name} - {offer.discountPercentage}% off
+                      <span className="text-text-secondary text-xs mt-0.5 line-clamp-2">
+                        {offer.name} — {offer.discountPercentage}% off
                       </span>
                     </div>
-                    <button className="rounded-lg bg-[#f3d5cd] px-3 py-1.5 text-xs font-semibold text-[#6e522f] transition hover:bg-[#e5d3ba] sm:text-sm">
+                    <button className="rounded-lg bg-primary-50 border border-primary-200 px-3 py-1.5 text-xs font-semibold text-primary-700 transition hover:bg-primary-600 hover:text-white shrink-0">
                       Apply
                     </button>
                   </div>

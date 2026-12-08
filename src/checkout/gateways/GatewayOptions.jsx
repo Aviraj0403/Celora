@@ -17,11 +17,11 @@ export default function GatewayOptions({ gateways, paymentMethod, onChoose, meth
               name="payment_method"
               checked={paymentMethod === value}
               onChange={() => onChoose(value)}
-              className="text-primary-500"
+              className="accent-primary-600"
             />
             <div>
-              <p className="font-semibold text-brand-text">{g.title}</p>
-              {g.subtitle && <p className="text-xs text-gray-500">{g.subtitle}</p>}
+              <p className="font-semibold text-sm text-brand-text">{g.title}</p>
+              {g.subtitle && <p className="text-xs text-text-muted">{g.subtitle}</p>}
             </div>
           </label>
         );

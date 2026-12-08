@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { MapPin, X, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import axios from "../utils/Axios"; // Your Axios instance
 import { addAddress, updateAddress } from "../services/userApi";
 import { checkPincodeServiceability } from "../services/shippingApi";
@@ -229,17 +230,17 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
       if (formMode === "edit" && propAddress) {
         const id = propAddress._id || propAddress.id;
         await updateAddress(id, addressPayload);
-        toast.success("✅ Address updated!");
+        toast.success("Address updated");
       } else {
         await addAddress(addressPayload);
-        toast.success("✅ Address saved!");
+        toast.success("Address saved");
       }
       setIsLoading(false);
       onClose(); // Automatically close the sidebar after successful save
       if (refreshAddresses) refreshAddresses();
     } catch (err) {
       console.error(err);
-      toast.error("❌ Failed to save address.");
+      toast.error("Failed to save address.");
       setIsLoading(false);
     }
   };
@@ -263,19 +264,27 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
   ];
 
   const panel = (
-    <div className="w-full sm:w-[420px] bg-brand-bg h-full shadow-2xl p-0 overflow-y-auto relative">
+    <div className={`${embedded ? "w-full" : "w-full sm:w-[420px] shadow-2xl border-l border-border"} bg-surface h-full overflow-y-auto relative`}>
       {/* Header Section */}
-      <div className="sticky top-0 z-[10000] bg-brand-bg px-6 py-4 flex justify-between items-center border-b border-secondary-200 shadow-sm">
-        <h2 className="font-serif text-xl font-semibold text-brand-text">Add New Address</h2>
-        <button onClick={onClose} className="text-gray-500 hover:text-brand-text text-lg font-bold">
-          ✕
-        </button>
-      </div>
+      {!embedded && (
+        <div className="sticky top-0 z-[10000] bg-surface px-6 py-4 flex justify-between items-center border-b border-border">
+          <h2 className="font-serif text-xl font-medium text-brand-text">
+            {formMode === "edit" ? "Edit Address" : "Add New Address"}
+          </h2>
+          <button
+            onClick={onClose}
+            aria-label="Close address drawer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-brand-text hover:bg-surface-muted transition-colors"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      )}
 
       {/* Content Section */}
-      <div className="p-6">
-        {/* Leaflet Map or Custom Image */}
-        <div className="w-full h-48 rounded-lg overflow-hidden mb-4 border">
+      <div className="p-5 sm:p-6">
+        {/* Leaflet Map or Location Placeholder */}
+        <div className="w-full h-44 rounded-xl overflow-hidden mb-4 border border-border bg-surface-muted/40">
           {location.lat ? (
             <MapContainer center={[location.lat, location.lng]} zoom={16} style={{ width: "100%", height: "100%" }}>
               <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
@@ -284,26 +293,29 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
               </Marker>
             </MapContainer>
           ) : (
-            <div className="flex flex-col items-center justify-center gap-2 h-full text-gray-500">
-              <img src="/favicon.svg" alt="" aria-hidden="true" className="h-16 w-16" />
-              <p className="text-sm text-center px-4">Map will appear here after syncing location</p>
+            <div className="flex flex-col items-center justify-center gap-2 h-full text-text-muted px-4 text-center">
+              <div className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-primary-600">
+                <MapPin size={18} />
+              </div>
+              <p className="text-xs">Map will appear here after syncing your location</p>
             </div>
           )}
         </div>
 
         {/* Sync Button */}
         <button
+          type="button"
           onClick={handleSyncLocation}
-          className="w-full bg-secondary-50 text-primary-700 border border-secondary-200 font-medium py-2 rounded-lg mb-5 hover:bg-secondary-100 transition"
+          className="w-full celora-btn-secondary py-2.5 text-xs uppercase tracking-wider mb-5"
         >
-          📍 Sync My Location
+          <MapPin size={14} className="text-primary-600" /> Sync My Location
         </button>
 
         {/* Address Form */}
         <form onSubmit={saveAddress} className="space-y-4">
           {fields.map(({ label, field, type, maxLength }) => (
             <div key={field}>
-              <label htmlFor={`addr-${field}`} className="block text-brand-text font-medium mb-1">
+              <label htmlFor={`addr-${field}`} className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1.5">
                 {label}
               </label>
               <div className="relative">
@@ -318,22 +330,22 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
                   onChange={handleChange}
                   onBlur={field === 'pincode' ? handlePincodeBlur : undefined}
                   placeholder={label}
-                  className={`w-full rounded-lg px-3 py-2 outline-none border ${errors[field] ? 'border-red-500 focus:ring-2 focus:ring-red-400' : 'border-secondary-200 bg-brand-bg focus:ring-2 focus:ring-primary-400'}`}
+                  className={`celora-input text-sm ${field === 'pincode' ? 'pr-9' : ''} ${errors[field] ? '!border-danger-text focus:!ring-danger-border' : ''}`}
                 />
 
                 {/* Pincode validation indicator */}
                 {field === 'pincode' && address.pincode && address.pincode.length === 6 && (
-                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2">
                     {pincodeValidation.isValidating ? (
-                      <div className="animate-spin rounded-full h-4 w-4 border-2 border-blue-500 border-t-transparent"></div>
+                      <Loader2 size={16} className="animate-spin text-primary-600" />
                     ) : pincodeValidation.isValid === true ? (
                       pincodeValidation.isServiceable ? (
-                        <span className="text-green-500 text-lg">✓</span>
+                        <CheckCircle2 size={16} className="text-success-text" />
                       ) : (
-                        <span className="text-red-500 text-lg">✗</span>
+                        <XCircle size={16} className="text-danger-text" />
                       )
                     ) : pincodeValidation.isValid === false ? (
-                      <span className="text-red-500 text-lg">✗</span>
+                      <XCircle size={16} className="text-danger-text" />
                     ) : null}
                   </div>
                 )}
@@ -341,10 +353,10 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
 
               {/* Pincode validation message */}
               {field === 'pincode' && pincodeValidation.message && (
-                <div className={`text-sm mt-1 ${pincodeValidation.isServiceable ? 'text-green-600' : 'text-red-500'}`}>
+                <div className={`text-xs mt-1 ${pincodeValidation.isServiceable ? 'text-success-text' : 'text-danger-text'}`}>
                   {pincodeValidation.message}
                   {pincodeValidation.deliveryInfo && (
-                    <div className="text-xs text-gray-600 mt-1">
+                    <div className="text-[11px] text-text-muted mt-0.5">
                       Estimated delivery: {pincodeValidation.deliveryInfo.estimatedDelivery}
                     </div>
                   )}
@@ -352,22 +364,23 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
               )}
 
               {errors[field] && (
-                <p id={`addr-${field}-err`} role="alert" aria-live="polite" className="text-red-500 text-sm mt-1">{errors[field]}</p>
+                <p id={`addr-${field}-err`} role="alert" aria-live="polite" className="text-danger-text text-xs mt-1">{errors[field]}</p>
               )}
             </div>
           ))}
 
           {/* Address Type */}
           <div>
-            <label className="block text-brand-text font-medium mb-2">Address Type</label>
-            <div className="flex gap-4">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">Address Type</label>
+            <div className="flex gap-5">
               {["Home", "Work", "Other"].map((type) => (
-                <label key={type} className="flex items-center gap-2 cursor-pointer">
+                <label key={type} className="flex items-center gap-2 cursor-pointer text-sm text-brand-text">
                   <input
                     type="radio"
                     name="addressType"
                     checked={address.addressType === type}
                     onChange={() => setAddress({ ...address, addressType: type })}
+                    className="accent-primary-600"
                   />
                   <span>{type}</span>
                 </label>
@@ -377,7 +390,7 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
 
           <button
             type="submit"
-            className="w-full bg-primary-500 text-white py-2 rounded-lg font-medium hover:bg-primary-600 transition mt-2 shadow-md"
+            className="w-full celora-btn-primary py-3 text-xs uppercase tracking-wider mt-2"
             disabled={isLoading}
           >
             {isLoading ? "Saving..." : "Save Address"}
@@ -392,8 +405,10 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
   }
 
   return (
-    <div className="fixed inset-0 flex justify-end z-[9999]">
-      {panel}
+    <div className="fixed inset-0 flex justify-end z-[9999] bg-surface-plum/45 backdrop-blur-xs" onClick={onClose}>
+      <div onClick={(e) => e.stopPropagation()} className="h-full">
+        {panel}
+      </div>
     </div>
   );
 }

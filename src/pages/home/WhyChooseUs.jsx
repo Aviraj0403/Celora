@@ -76,8 +76,8 @@ export default function WhyChooseUs() {
         </div>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#d5c0cc] pt-5 text-[11px] tracking-[.16em] text-[#8b5c77] sm:mt-12 sm:gap-x-9 sm:text-[11px]">
-          <span>FOR YOUR FACE</span><span aria-hidden="true" className="text-[#c5466c]">✦</span>
-          <span>FOR YOUR ROUTINE</span><span aria-hidden="true" className="text-[#c5466c]">✦</span>
+          <span>FOR YOUR FACE</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#c5466c]" />
+          <span>FOR YOUR ROUTINE</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#c5466c]" />
           <span>FOR YOUR LOVED ONES</span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { productPath } from "../utils/productPath";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getMiniProducts } from "../services/productApi";
 import ProductCard from "../components/Product/ProductCard";
@@ -20,47 +21,51 @@ export default function CombosPage() {
 
   const products = data?.products || [];
   return (
-    <section className="min-h-screen bg-brand-bg py-8 sm:py-12">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-[11px] font-semibold text-gray-500">
-          <Link to="/" className="hover:text-primary-600">Home</Link>
-          <span className="text-gray-300">/</span>
+    <section className="min-h-screen bg-brand-bg py-6 sm:py-10">
+      <div className="celora-container">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-text-muted">
+          <Link to="/" className="hover:text-primary-600 transition-colors">Home</Link>
+          <ChevronRight size={13} className="text-border-strong shrink-0" />
           <span className="text-brand-text">Combos</span>
         </nav>
 
-        <div className="mb-10 text-center">
-          <h1 className="font-serif text-3xl font-bold text-primary-600 sm:text-4xl">Combos &amp; Bundles</h1>
-          <div className="mx-auto mt-4 flex items-center justify-center gap-2" aria-hidden="true">
-            <div className="h-px w-12 bg-primary-500/40" />
-            <div className="h-2 w-2 rotate-45 bg-primary-500" />
-            <div className="h-px w-12 bg-primary-500/40" />
-          </div>
-          <p className="mx-auto mt-4 max-w-2xl text-sm font-medium text-brand-text/70">
+        <div className="mb-8 sm:mb-10 text-center">
+          <p className="celora-eyebrow mb-1.5">Value Sets</p>
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-brand-text">
+            Combos &amp; <span className="italic text-primary-600">Bundles</span>
+          </h1>
+          <div className="mt-3 mx-auto h-px w-16 bg-border-strong" aria-hidden="true" />
+          <p className="mx-auto mt-3 max-w-xl text-sm text-text-secondary">
             Your favourites, bundled together
           </p>
         </div>
 
         {isLoading && (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:gap-6">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4 lg:gap-5">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="animate-pulse">
-                <div className="aspect-square rounded-xl bg-black/5" />
-                <div className="mt-3 h-3.5 w-3/4 rounded bg-black/5" />
+              <div key={i} className="celora-card overflow-hidden">
+                <div className="aspect-square bg-surface-muted/70 animate-pulse" />
+                <div className="p-3.5 space-y-2">
+                  <div className="h-3.5 w-3/4 rounded bg-surface-muted animate-pulse" />
+                  <div className="h-4 w-1/3 rounded bg-surface-muted animate-pulse" />
+                </div>
               </div>
             ))}
           </div>
         )}
 
         {isError && (
-          <p className="py-12 text-center text-sm text-primary-600">{error?.message || "Unable to load combos."}</p>
+          <p className="py-12 text-center text-sm text-danger-text">{error?.message || "Unable to load combos."}</p>
         )}
 
         {!isLoading && !isError && products.length === 0 && (
-          <p className="py-12 text-center font-medium text-brand-text/70">No combos right now</p>
+          <div className="celora-card py-12 px-6 text-center max-w-md mx-auto font-medium text-sm text-text-secondary">
+            No combos right now
+          </div>
         )}
 
         {!isLoading && !isError && products.length > 0 && (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:gap-6">
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4 lg:gap-5">
             {products.map((product) => (
               <ProductCard
                 key={product._id}

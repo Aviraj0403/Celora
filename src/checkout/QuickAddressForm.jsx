@@ -4,8 +4,8 @@ import usePincodeLookup, { isPincode } from "./usePincodeLookup";
 const last10 = (v) => String(v || "").replace(/\D/g, "").slice(-10);
 
 const inputCls = (bad) =>
-  `w-full rounded-lg px-3 py-2.5 outline-none border bg-brand-bg focus:ring-2 ${
-    bad ? "border-red-500 focus:ring-red-400" : "border-secondary-200 focus:ring-primary-400"
+  `celora-input text-sm ${
+    bad ? "!border-danger-text focus:!ring-danger-border" : ""
   }`;
 
 /**
@@ -90,7 +90,7 @@ export default function QuickAddressForm({ config, user, onChange, saveable, sav
           className={inputCls(phoneBad)}
           placeholder="10 digit mobile number"
         />
-        {phoneBad && <p role="alert" className="text-xs text-red-600 mt-1">Enter a valid 10-digit mobile number</p>}
+        {phoneBad && <p role="alert" className="text-xs text-danger-text mt-1">Enter a valid 10-digit mobile number</p>}
       </div>
 
       <div>
@@ -113,11 +113,11 @@ export default function QuickAddressForm({ config, user, onChange, saveable, sav
           className={inputCls(pinBad)}
           placeholder="6 digit pincode"
         />
-        {pinBad && <p role="alert" className="text-xs text-red-600 mt-1">Enter a valid 6-digit pincode</p>}
+        {pinBad && <p role="alert" className="text-xs text-danger-text mt-1">Enter a valid 6-digit pincode</p>}
         <div aria-live="polite" className="min-h-[1rem]">
-          {autofill && lookup.status === "loading" && <p className="text-xs text-gray-500 mt-1">Checking pincode...</p>}
+          {autofill && lookup.status === "loading" && <p className="text-xs text-text-muted mt-1">Checking pincode...</p>}
           {autofill && lookup.status === "found" && (city || state) && (
-            <p className="text-xs text-green-700 mt-1">Delivering to {[city, state].filter(Boolean).join(", ")}</p>
+            <p className="text-xs text-success-text mt-1">Delivering to {[city, state].filter(Boolean).join(", ")}</p>
           )}
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function QuickAddressForm({ config, user, onChange, saveable, sav
           className={inputCls(streetBad)}
           placeholder="Flat / house no., street, landmark"
         />
-        {streetBad && <p role="alert" className="text-xs text-red-600 mt-1">Please enter your street address</p>}
+        {streetBad && <p role="alert" className="text-xs text-danger-text mt-1">Please enter your street address</p>}
       </div>
 
       {minimal && !detailsVisible && (

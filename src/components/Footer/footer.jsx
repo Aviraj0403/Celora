@@ -119,7 +119,7 @@ export default function Footer() {
 
         <div className="pointer-events-none select-none overflow-hidden pb-2 pt-7 text-center sm:pt-9" aria-hidden="true"><span className="block font-serif text-[clamp(48px,12.8vw,184px)] font-normal leading-none tracking-[-.055em] text-[#dcc39f]/10">Celora</span></div>
 
-        <div className="flex flex-col items-start justify-between gap-5 border-t border-[#d5b78d]/10 py-6 text-[11px] text-[#9f738d] md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-5 border-t border-[#d5b78d]/10 pb-24 pt-6 text-[11px] text-[#9f738d] md:flex-row md:items-center md:py-6">
           <div><p>© {new Date().getFullYear()} {store.name}. All rights reserved.</p><p className="mt-1.5 text-[#7f596f]">Developed by <a href="https://www.jdinfotechsolutions.in/" target="_blank" rel="noopener noreferrer" className="text-[#a87c96] transition-colors hover:text-[#e9dac5]">JD Infotech Solutions<ArrowUpRight className="ml-1 inline size-2.5" aria-hidden="true" /></a></p></div>
           <div className="flex flex-wrap items-center gap-2" aria-label="Payment methods">
             <span className="mr-2 text-[11px] text-[#9f738d]">Ways to pay</span>

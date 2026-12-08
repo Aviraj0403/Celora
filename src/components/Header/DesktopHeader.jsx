@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
   Heart,
@@ -20,11 +20,12 @@ import BrandMark from "../BrandMark";
 const shopLinks = [
   { label: "All Products", to: "/new-products" },
   { label: "New Arrivals", to: "/new-products" },
-  { label: "Popular Products", to: "/new-products" },
+  { label: "Best Sellers", to: "/#best-sellers" },
 ];
 
 export default function DesktopHeader() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [activeMenu, setActiveMenu] = useState(null);
   const [showTopBar, setShowTopBar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -45,7 +46,6 @@ export default function DesktopHeader() {
   });
 
   const combosOn = useCombosEnabled();
-  const isWalletEnabled = storeSettings?.walletEnabled !== false && storeSettings?.modules?.wallet !== false;
   const isWishlistEnabled = storeSettings?.wishlistEnabled !== false && storeSettings?.modules?.wishlist !== false;
 
   const handleProfileClick = () => {
@@ -53,13 +53,16 @@ export default function DesktopHeader() {
     else navigate("/signin?redirect=/profile");
   };
 
-  // Sync wishlist count
   useEffect(() => {
     const updateCount = () => setWishlistCount(getLocalWishlist().length);
     updateCount();
     window.addEventListener("wishlistUpdated", updateCount);
     return () => window.removeEventListener("wishlistUpdated", updateCount);
   }, []);
+
+  useEffect(() => {
+    setActiveMenu(null);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,31 +74,42 @@ export default function DesktopHeader() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
+  const navLinkCls = (isActive) =>
+    `relative py-2 text-[14px] font-medium tracking-[0.01em] transition-colors ${
+      isActive ? "text-primary-600" : "text-brand-text hover:text-primary-600"
+    }`;
+
   return (
     <header className="relative z-[999] w-full">
+      {/* Announcement Strip */}
       <div
-        className={`fixed left-0 top-0 z-[999] flex h-[34px] w-full items-center bg-[#2b1c26] px-8 text-[12px] font-medium text-[#fef3f1] shadow-sm transition-transform duration-300 ${
+        className={`fixed left-0 top-0 z-[999] flex h-[34px] w-full items-center bg-surface-plum px-6 text-[12px] font-medium tracking-[0.04em] text-[#F9EBE7] transition-transform duration-300 ${
           showTopBar ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-center gap-14">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-center gap-3">
           <p className="flex items-center gap-2 whitespace-nowrap">
-            <Sparkles size={13} className="text-secondary-300" />
-            Welcome to Celora — Glow, in your own shade.
+            <Sparkles size={13} strokeWidth={1.75} className="text-secondary-300" aria-hidden="true" />
+            <span>Welcome to Celora — Glow, in your own shade.</span>
           </p>
         </div>
       </div>
 
+      {/* Main Navigation Bar */}
       <nav
-        className="fixed left-0 z-[998] h-[88px] w-full border-b border-secondary-200/70 bg-brand-bg/95 shadow-[0_5px_22px_rgba(125,44,95,0.08)] backdrop-blur-lg transition-all duration-300"
+        aria-label="Main navigation"
+        className="fixed left-0 z-[998] h-[78px] w-full border-b border-border bg-surface/95 shadow-[0_4px_20px_rgba(42,26,36,0.05)] backdrop-blur-md transition-[top] duration-300"
         style={{ top: showTopBar ? "34px" : "0px" }}
       >
-        <div className="mx-auto grid h-full max-w-[1280px] grid-cols-[235px_1fr_auto] items-center gap-6 px-7 xl:px-4">
+        <div className="mx-auto grid h-full max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-6 px-6 lg:px-8">
           <BrandMark />
 
-          <ul className="flex items-center justify-center gap-7 whitespace-nowrap text-[15px] font-semibold text-brand-text xl:gap-8">
+          <ul className="flex items-center justify-center gap-6 whitespace-nowrap xl:gap-8">
             <li>
-              <Link to="/" className="text-primary-600 transition hover:text-primary-600">
+              <Link
+                to="/"
+                className={navLinkCls(location.pathname === "/" && !location.hash)}
+              >
                 Home
               </Link>
             </li>
@@ -105,16 +119,19 @@ export default function DesktopHeader() {
               onMouseEnter={() => setActiveMenu("shop")}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <Link to="/new-products" className="flex items-center gap-1 py-8 transition hover:text-primary-600">
-                Shop <ChevronDown size={13} />
+              <Link
+                to="/new-products"
+                className={`flex items-center gap-1 py-6 ${navLinkCls(location.pathname === "/new-products")}`}
+              >
+                Shop <ChevronDown size={14} strokeWidth={1.8} className={`transition-transform duration-200 ${activeMenu === "shop" ? "rotate-180" : ""}`} />
               </Link>
               {activeMenu === "shop" && (
-                <div className="absolute left-1/2 top-[70px] w-48 -translate-x-1/2 rounded-lg border border-secondary-200 bg-brand-bg py-2 shadow-xl">
+                <div className="absolute left-1/2 top-[64px] w-52 -translate-x-1/2 rounded-xl border border-border bg-surface p-1.5 shadow-[0_14px_32px_rgba(42,26,36,0.12)] animate-fadeIn">
                   {shopLinks.map((item) => (
                     <Link
                       key={item.label}
                       to={item.to}
-                      className="block px-4 py-2.5 text-[12px] text-[#523547] transition hover:bg-secondary-50 hover:text-[#2b1c26]"
+                      className="block rounded-lg px-3.5 py-2.5 text-[13px] font-medium text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary-600"
                     >
                       {item.label}
                     </Link>
@@ -128,31 +145,38 @@ export default function DesktopHeader() {
               onMouseEnter={() => setActiveMenu("categories")}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <button type="button" className="flex items-center gap-1 py-8 transition hover:text-primary-600">
-                Categories <ChevronDown size={13} />
+              <button
+                type="button"
+                aria-expanded={activeMenu === "categories"}
+                onClick={() => setActiveMenu(activeMenu === "categories" ? null : "categories")}
+                className="flex items-center gap-1 py-6 text-[14px] font-medium tracking-[0.01em] text-brand-text transition-colors hover:text-primary-600"
+              >
+                Categories <ChevronDown size={14} strokeWidth={1.8} className={`transition-transform duration-200 ${activeMenu === "categories" ? "rotate-180" : ""}`} />
               </button>
               {activeMenu === "categories" && (
-                <div className="absolute left-1/2 top-[70px] max-h-[360px] w-60 -translate-x-1/2 overflow-y-auto rounded-lg border border-secondary-200 bg-brand-bg py-2 shadow-xl">
-                  {isLoading && <p className="px-4 py-3 text-xs text-[#77646f]">Loading categories...</p>}
-                  {isError && <p className="px-4 py-3 text-xs text-red-600">Unable to load categories</p>}
+                <div className="absolute left-1/2 top-[64px] max-h-[380px] w-64 -translate-x-1/2 overflow-y-auto rounded-xl border border-border bg-surface p-1.5 shadow-[0_14px_32px_rgba(42,26,36,0.12)] animate-fadeIn">
+                  {isLoading && <p className="px-3.5 py-3 text-xs text-text-muted">Loading categories...</p>}
+                  {isError && <p className="px-3.5 py-3 text-xs text-danger-text">Unable to load categories</p>}
                   {!isLoading &&
                     !isError &&
                     menuItems?.map((item) => (
                       <div key={item._id} className="group/category relative">
                         <Link
                           to={`/${item.slug}`}
-                          className="flex items-center justify-between px-4 py-2.5 text-[12px] text-[#523547] transition hover:bg-secondary-50 hover:text-[#2b1c26]"
+                          className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-[13px] font-medium text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary-600"
                         >
-                          {item.name}
-                          {item.subcategories?.length > 0 && <ChevronDown size={12} className="-rotate-90" />}
+                          <span>{item.name}</span>
+                          {item.subcategories?.length > 0 && (
+                            <ChevronDown size={13} className="-rotate-90 text-text-muted" />
+                          )}
                         </Link>
                         {item.subcategories?.length > 0 && (
-                          <div className="hidden border-y border-secondary-200 bg-secondary-50 py-1 group-hover/category:block">
+                          <div className="hidden rounded-lg bg-brand-bg/70 py-1 group-hover/category:block">
                             {item.subcategories.map((sub) => (
                               <Link
                                 key={sub._id || sub.slug}
                                 to={`/${item.slug}/${sub.slug}`}
-                                className="block px-7 py-2 text-[11px] text-[#695460] hover:text-[#2b1c26]"
+                                className="block rounded-md py-2 pl-6 pr-3.5 text-[12px] text-text-muted transition-colors hover:text-primary-600"
                               >
                                 {sub.name}
                               </Link>
@@ -165,27 +189,50 @@ export default function DesktopHeader() {
               )}
             </li>
 
-            {combosOn && <li><Link to="/combos" className="transition hover:text-primary-600">Combos</Link></li>}
-            <li><Link to="/#best-sellers" className="transition hover:text-primary-600">Best Sellers</Link></li>
-            <li><Link to="/about-us" className="transition hover:text-primary-600">About</Link></li>
-            <li><Link to="/contact-us" className="transition hover:text-primary-600">Contact</Link></li>
+            {combosOn && (
+              <li>
+                <Link to="/combos" className={navLinkCls(location.pathname === "/combos")}>
+                  Combos
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link to="/#best-sellers" className={navLinkCls(location.hash === "#best-sellers")}>
+                Best Sellers
+              </Link>
+            </li>
+            <li>
+              <Link to="/about-us" className={navLinkCls(location.pathname === "/about-us")}>
+                About
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact-us" className={navLinkCls(location.pathname === "/contact-us")}>
+                Contact
+              </Link>
+            </li>
           </ul>
 
-          <div className="flex items-center justify-end gap-5 text-brand-text">
+          {/* Utility Icon Actions */}
+          <div className="flex items-center justify-end gap-1.5 text-brand-text">
             <button
               type="button"
               onClick={() => navigate("/search")}
-              className="transition hover:text-primary-600"
-              aria-label="Search"
+              className="grid h-10 w-10 place-items-center rounded-full text-brand-text transition-colors hover:bg-surface-muted hover:text-primary-600"
+              aria-label="Search products"
             >
-              <Search size={22} strokeWidth={1.8} />
+              <Search size={19} strokeWidth={1.75} />
             </button>
 
             {isWishlistEnabled && (
-              <Link to="/wishlist" className="relative transition hover:text-primary-600" aria-label="Wishlist">
-                <Heart size={22} strokeWidth={1.8} />
+              <Link
+                to="/wishlist"
+                className="relative grid h-10 w-10 place-items-center rounded-full text-brand-text transition-colors hover:bg-surface-muted hover:text-primary-600"
+                aria-label="Wishlist"
+              >
+                <Heart size={19} strokeWidth={1.75} />
                 {wishlistCount > 0 && (
-                  <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[#2b1c26] px-1 text-[11px] font-bold text-white ring-2 ring-white">
+                  <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-surface-plum px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-surface">
                     {wishlistCount}
                   </span>
                 )}
@@ -195,16 +242,20 @@ export default function DesktopHeader() {
             <button
               type="button"
               onClick={handleProfileClick}
-              className="transition hover:text-primary-600"
+              className="grid h-10 w-10 place-items-center rounded-full text-brand-text transition-colors hover:bg-surface-muted hover:text-primary-600"
               aria-label={user ? "Open profile" : "Sign in"}
             >
-              <UserRound size={22} strokeWidth={1.8} />
+              <UserRound size={19} strokeWidth={1.75} />
             </button>
 
-            <Link to="/cart" className="relative transition hover:text-primary-600" aria-label="Cart">
-              <ShoppingBag size={23} strokeWidth={1.8} />
+            <Link
+              to="/cart"
+              className="relative grid h-10 w-10 place-items-center rounded-full text-brand-text transition-colors hover:bg-surface-muted hover:text-primary-600"
+              aria-label="Shopping bag"
+            >
+              <ShoppingBag size={20} strokeWidth={1.75} />
               {totalQuantity > 0 && (
-                <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-primary-600 px-1 text-[11px] font-bold text-white ring-2 ring-white">
+                <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary-600 px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-surface">
                   {totalQuantity > 99 ? "99+" : totalQuantity}
                 </span>
               )}
@@ -213,7 +264,8 @@ export default function DesktopHeader() {
         </div>
       </nav>
 
-      <div className="h-[122px]" />
+      {/* Fixed Header Spacer */}
+      <div className="h-[112px]" />
     </header>
   );
 }

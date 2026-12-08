@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { Truck } from 'lucide-react';
 import { calculateCartShipping } from '../utils/shippingCalculator';
 
 /**
@@ -14,17 +15,20 @@ const ShippingCalculator = ({ cartItems = [] }) => {
 
   if (!cartItems.length) {
     return (
-      <div className="bg-gray-50 p-4 rounded-lg">
-        <p className="text-gray-600">Add items to calculate shipping</p>
+      <div className="bg-surface-muted/60 border border-border p-4 rounded-xl">
+        <p className="text-sm text-text-secondary">Add items to calculate shipping</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-brand-bg border border-secondary-200 rounded-lg p-4 shadow-sm">
-      <div className="flex justify-between items-center">
-        <span className="font-semibold text-brand-text">Delivery Fee:</span>
-        <span className="font-bold text-lg text-green-600">₹{totalShipping}</span>
+    <div className="celora-card p-4">
+      <div className="flex justify-between items-center gap-3">
+        <span className="inline-flex items-center gap-2 text-sm font-medium text-brand-text">
+          <Truck size={16} className="text-primary-600" />
+          Delivery Fee
+        </span>
+        <span className="font-semibold text-base text-success-text tabular-nums">₹{totalShipping}</span>
       </div>
     </div>
   );

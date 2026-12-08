@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getMenuCategories } from "../../services/categoryApi";
@@ -27,8 +27,8 @@ export default function CategorySlider() {
   const scroll = (direction) => {
     const { current } = scrollRef;
     if (!current) return;
-    if (direction === "left") current.scrollBy({ left: -250, behavior: "smooth" });
-    else current.scrollBy({ left: 250, behavior: "smooth" });
+    if (direction === "left") current.scrollBy({ left: -280, behavior: "smooth" });
+    else current.scrollBy({ left: 280, behavior: "smooth" });
   };
 
   const handleMouseDown = (e) => {
@@ -56,36 +56,37 @@ export default function CategorySlider() {
   return (
     <section
       id="categories"
-      className="relative w-full overflow-hidden bg-brand-bg px-4 py-10 sm:px-8"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-brand-bg px-4 py-8 sm:px-6 sm:py-10"
     >
       <div className="mx-auto">
-        <div className="mb-8 text-center sm:mb-9">
-          <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-secondary-700 sm:text-[14px]">
+        <div className="mb-7 text-center sm:mb-9">
+          <p className="celora-eyebrow inline-flex items-center gap-2 text-secondary-700">
+            <Sparkles size={12} strokeWidth={1.8} aria-hidden="true" />
             Shop by Category
           </p>
-          <h2 className="mt-1 text-[25px] font-bold leading-tight text-brand-text sm:text-[36px]">
-            Find What Suits You
+          <h2 className="mt-1.5 font-serif text-[28px] font-medium leading-tight text-brand-text sm:text-[38px]">
+            Find What <em className="font-normal text-primary-600">Suits You</em>
           </h2>
-          <div className="mt-3 flex items-center justify-center gap-1.5 text-secondary">
-            <span className="h-px w-8 bg-secondary-300" />
-            <span className="text-[11px] leading-none">◆</span>
-            <span className="h-px w-8 bg-secondary-300" />
+          <div className="mt-3 flex items-center justify-center gap-2.5 text-secondary-500" aria-hidden="true">
+            <span className="h-px w-10 bg-border-strong" />
+            <span className="h-1.5 w-1.5 rounded-full bg-secondary-500" />
+            <span className="h-px w-10 bg-border-strong" />
           </div>
         </div>
 
-        <div className="relative px-0">
+        <div className="relative">
           <button
             type="button"
             onClick={() => scroll("left")}
             aria-label="Previous categories"
-            className="absolute left-0 top-1/2 z-20 hidden h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-secondary-200 bg-brand-bg text-accent shadow-sm transition hover:border-secondary hover:text-primary-600 sm:flex"
+            className="absolute left-1 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/95 text-brand-text shadow-md backdrop-blur-sm transition hover:border-primary-600 hover:bg-primary-600 hover:text-white sm:flex"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={17} />
           </button>
 
           <div
             ref={scrollRef}
-            className="scrollbar-hide flex cursor-grab select-none gap-3 overflow-x-auto scroll-smooth pb-1 sm:gap-4 lg:gap-5"
+            className="scrollbar-hide flex cursor-grab select-none gap-3 overflow-x-auto scroll-smooth px-1 pb-2 sm:gap-4 lg:gap-5"
             onMouseDown={handleMouseDown}
             onMouseLeave={handleMouseLeave}
             onMouseUp={handleMouseUp}
@@ -95,12 +96,12 @@ export default function CategorySlider() {
               Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-[150px] w-[125px] shrink-0 animate-pulse rounded-xl bg-secondary-50 sm:h-[172px] sm:w-[160px]"
+                  className="h-[158px] w-[130px] shrink-0 animate-pulse rounded-2xl border border-border bg-surface-muted sm:h-[182px] sm:w-[164px]"
                 />
               ))}
 
             {isError && (
-              <p className="w-full py-10 text-center text-sm text-brand-text/70">
+              <p className="w-full py-10 text-center text-sm text-text-secondary">
                 {error?.message || "Unable to load categories."}
               </p>
             )}
@@ -112,18 +113,18 @@ export default function CategorySlider() {
                   type="button"
                   key={cat._id}
                   onClick={() => handleCategoryClick(cat.slug)}
-                  className="group flex h-[150px] w-[125px] shrink-0 flex-col items-center justify-between overflow-hidden rounded-xl border border-secondary-100 bg-secondary-50/45 px-3 pb-3 pt-4 text-center transition duration-300 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_10px_25px_rgba(125,44,95,0.10)] sm:h-[172px] sm:w-[160px] sm:px-4 sm:pb-4 sm:pt-5"
+                  className="celora-card celora-card-interactive group flex h-[158px] w-[130px] shrink-0 flex-col items-center justify-between overflow-hidden px-3 pb-3.5 pt-4 text-center hover:-translate-y-1 sm:h-[182px] sm:w-[164px] sm:px-4 sm:pb-4 sm:pt-5"
                 >
-                  <div className="flex min-h-0 flex-1 items-center justify-center">
+                  <div className="flex min-h-0 w-full flex-1 items-center justify-center rounded-xl bg-surface-muted/60 p-2">
                     <img
                       src={cat.image?.[0]}
                       alt={cat.name}
-                      className="h-[92px] w-[98px] object-contain transition duration-300 group-hover:scale-105 sm:h-[112px] sm:w-[126px]"
+                      className="h-[88px] w-[96px] object-contain transition duration-300 group-hover:scale-105 sm:h-[106px] sm:w-[120px]"
                       loading="lazy"
                       draggable="false"
                     />
                   </div>
-                  <h3 className="mt-2 line-clamp-1 text-[11px] font-semibold text-brand-text transition group-hover:text-accent sm:text-[11px]">
+                  <h3 className="mt-2.5 line-clamp-1 font-sans text-xs font-medium text-brand-text transition-colors group-hover:text-primary-600 sm:text-[13px]">
                     {cat.name}
                   </h3>
                 </button>
@@ -134,9 +135,9 @@ export default function CategorySlider() {
             type="button"
             onClick={() => scroll("right")}
             aria-label="Next categories"
-            className="absolute right-0 top-1/2 z-20 flex h-8 w-8 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-secondary-200 bg-brand-bg text-accent shadow-sm transition hover:border-secondary hover:text-primary-600"
+            className="absolute right-1 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/95 text-brand-text shadow-md backdrop-blur-sm transition hover:border-primary-600 hover:bg-primary-600 hover:text-white"
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={17} />
           </button>
         </div>
 
@@ -144,9 +145,10 @@ export default function CategorySlider() {
           <button
             type="button"
             onClick={() => navigate("/categories")}
-            className="rounded-lg bg-primary-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-secondary hover:text-brand-text"
+            className="celora-btn-secondary rounded-full px-6 py-3 text-xs font-semibold tracking-wide"
           >
-            View All Categories
+            <span>View All Categories</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -75,16 +75,15 @@ export default function InlineOtpLogin({ signInHref = "/signin?redirect=/checkou
       }
     });
 
-  const btn =
-    "w-full bg-primary-500 text-white font-bold py-3 rounded-xl hover:bg-primary-600 disabled:opacity-60 disabled:cursor-not-allowed transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
+  const btn = "w-full celora-btn-primary py-3 text-xs uppercase tracking-wider";
 
   return (
     <div className="space-y-4">
       <div>
-        <label htmlFor="co-mobile" className="block text-sm font-medium text-brand-text mb-1">Mobile number</label>
-        <div className="flex rounded-xl overflow-hidden border border-secondary-200 focus-within:ring-2 focus-within:ring-primary-400 bg-brand-bg">
-          <span className="flex items-center gap-1 px-3 border-r border-secondary-200 text-primary-700 font-medium bg-secondary-50">
-            <Phone size={14} aria-hidden="true" /> +91
+        <label htmlFor="co-mobile" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1.5">Mobile number</label>
+        <div className="flex rounded-xl overflow-hidden border border-border-strong focus-within:ring-2 focus-within:ring-primary-200 focus-within:border-primary-600 bg-surface">
+          <span className="flex items-center gap-1.5 px-3 border-r border-border text-brand-text font-medium bg-surface-muted/60 text-sm">
+            <Phone size={14} aria-hidden="true" className="text-primary-600" /> +91
           </span>
           <input
             id="co-mobile"
@@ -97,7 +96,7 @@ export default function InlineOtpLogin({ signInHref = "/signin?redirect=/checkou
             onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
             onKeyDown={(e) => e.key === "Enter" && !sessionId && (direct ? directLogin() : sendOtp())}
             placeholder="10 digit mobile number"
-            className="flex-1 min-w-0 px-3 py-3 outline-none bg-transparent"
+            className="flex-1 min-w-0 px-3 py-3 text-sm outline-none bg-transparent text-brand-text placeholder:text-text-muted"
           />
         </div>
       </div>
@@ -112,20 +111,20 @@ export default function InlineOtpLogin({ signInHref = "/signin?redirect=/checkou
         </button>
       ) : (
         <div className="space-y-3">
-          <p className="text-sm text-center text-brand-text">Enter the {OTP_LENGTH}-digit OTP sent to +91 {mobile}</p>
+          <p className="text-sm text-center text-text-secondary">Enter the {OTP_LENGTH}-digit OTP sent to <strong className="text-brand-text">+91 {mobile}</strong></p>
           <OtpInput length={OTP_LENGTH} value={otp} onChange={setOtp} />
           <button type="button" onClick={verifyOtp} disabled={busy || otp.length !== OTP_LENGTH} className={btn}>
             {busy ? "Verifying..." : "Verify & continue"}
           </button>
-          <div className="flex justify-between text-xs text-gray-600">
-            <button type="button" onClick={sendOtp} disabled={busy} className="underline">Resend OTP</button>
-            <button type="button" onClick={() => { setSessionId(null); setOtp(""); }} className="underline">Change number</button>
+          <div className="flex justify-between text-xs text-text-secondary">
+            <button type="button" onClick={sendOtp} disabled={busy} className="underline hover:text-primary-600">Resend OTP</button>
+            <button type="button" onClick={() => { setSessionId(null); setOtp(""); }} className="underline hover:text-primary-600">Change number</button>
           </div>
         </div>
       )}
 
-      <p className="text-center text-xs text-gray-500">
-        Prefer email or Google? <a href={signInHref} className="underline text-primary-600">Use the full sign-in page</a>
+      <p className="text-center text-xs text-text-muted">
+        Prefer email or Google? <a href={signInHref} className="underline text-primary-700 hover:text-primary-600">Use the full sign-in page</a>
       </p>
     </div>
   );

@@ -49,7 +49,6 @@ const getProductPrice = (product) => {
 
 export default function MobileSearchPage() {
   usePageMeta({ title: "Search | Celora", description: "Search Celora beauty products.", noindex: true });
-  // "Popular right now" is driven by the store's best-selling products (no hard-coded terms).
   const { data: popularData } = useQuery({
     queryKey: ["popularSearches"],
     queryFn: () => getMiniProducts(1, 6, "", "", "", "true"),
@@ -141,17 +140,18 @@ export default function MobileSearchPage() {
   const canSearch = debouncedQuery.length > 1;
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] pb-24 text-[#301f2a] md:pb-12">
-      <div className="sticky top-0 z-40 border-b border-[#e5dddb] bg-brand-bg px-4 py-3 shadow-[0_3px_12px_rgba(39,13,29,0.08)] md:top-0 md:px-8 md:py-4">
+    <div className="min-h-screen bg-brand-bg pb-24 text-brand-text md:pb-12">
+      <div className="sticky top-0 z-40 border-b border-border bg-surface/95 px-4 py-3 shadow-[0_4px_16px_rgba(42,26,36,0.05)] backdrop-blur-md md:px-8 md:py-4">
         <form
           onSubmit={handleSubmit}
-          className="mx-auto flex max-w-3xl items-center gap-2"
+          className="mx-auto flex max-w-3xl items-center gap-2.5"
         >
           <label className="relative flex-1">
             <span className="sr-only">Search beauty products</span>
             <Search
-              size={20}
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#826038]"
+              size={18}
+              strokeWidth={1.8}
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-secondary-700"
             />
             <input
               ref={inputRef}
@@ -161,7 +161,7 @@ export default function MobileSearchPage() {
               placeholder="Search lipstick, serum, perfume..."
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="h-12 w-full rounded-xl border border-[#d8c9d2] bg-[#f8f8f8] pl-12 pr-11 text-sm text-[#34222e] outline-none transition placeholder:text-[#8b7582] focus:border-[#826038] focus:bg-brand-bg focus:ring-2 focus:ring-[#826038]/15 sm:h-14 sm:text-base"
+              className="h-12 w-full rounded-xl border border-border bg-brand-bg pl-11 pr-10 text-sm text-brand-text outline-none transition placeholder:text-text-muted focus:border-primary-600 focus:bg-surface focus:ring-2 focus:ring-primary-500/15 sm:h-13 sm:text-base"
             />
             {hasQuery && (
               <button
@@ -170,7 +170,7 @@ export default function MobileSearchPage() {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-[#765d6c] transition hover:bg-[#ece4e2] hover:text-[#a03354]"
+                className="absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-text-muted transition hover:bg-surface-muted hover:text-primary-600"
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -180,27 +180,27 @@ export default function MobileSearchPage() {
           <button
             type="submit"
             disabled={!hasQuery}
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#a03354] text-white shadow-sm transition hover:bg-[#9c3151] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-14 sm:w-auto sm:px-6"
+            className="celora-btn-primary h-12 w-12 shrink-0 !p-0 sm:h-13 sm:w-auto sm:!px-6"
             aria-label="Search"
           >
-            <Search size={20} className="sm:hidden" />
-            <span className="hidden text-sm font-semibold sm:inline">Search</span>
+            <Search size={18} className="sm:hidden" />
+            <span className="hidden text-sm font-medium sm:inline">Search</span>
           </button>
         </form>
       </div>
 
-      <main className="mx-auto max-w-6xl px-3 py-5 sm:px-6 md:py-7">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-8">
         {hasQuery ? (
           <section aria-live="polite">
             {query.trim().length === 1 && (
-              <div className="rounded-3xl border border-[#ebdcc8] bg-brand-bg px-6 py-12 text-center shadow-sm">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#fbe8e3] text-[#826038]">
-                  <Search size={25} />
+              <div className="celora-card px-6 py-12 text-center">
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-surface-muted text-secondary-700">
+                  <Search size={24} strokeWidth={1.6} />
                 </span>
-                <h2 className="mt-4 font-serif text-xl font-semibold text-[#3f1530]">
+                <h2 className="mt-4 font-serif text-2xl font-medium text-brand-text">
                   Keep typing your search
                 </h2>
-                <p className="mt-1 text-sm text-[#765d6c]">
+                <p className="mt-1.5 text-sm text-text-secondary">
                   Enter at least two letters to see matching products.
                 </p>
               </div>
@@ -208,17 +208,17 @@ export default function MobileSearchPage() {
 
             {canSearch && isLoading && (
               <div>
-                <div className="mb-5 h-6 w-44 animate-pulse rounded-lg bg-[#ead4cf]" />
+                <div className="mb-5 h-6 w-44 animate-pulse rounded-lg bg-surface-muted" />
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
                   {Array.from({ length: 8 }).map((_, index) => (
                     <div
                       key={index}
-                      className="overflow-hidden rounded-2xl border border-[#eed9d4] bg-brand-bg p-2.5"
+                      className="celora-card overflow-hidden p-3"
                     >
-                      <div className="aspect-square animate-pulse rounded-xl bg-[#f2e3df]" />
-                      <div className="mt-3 h-3 w-full animate-pulse rounded bg-[#eededa]" />
-                      <div className="mt-2 h-3 w-2/3 animate-pulse rounded bg-[#eededa]" />
-                      <div className="mb-2 mt-4 h-4 w-1/2 animate-pulse rounded bg-[#e8d8c2]" />
+                      <div className="aspect-square animate-pulse rounded-xl bg-surface-muted" />
+                      <div className="mt-3 h-3.5 w-full animate-pulse rounded bg-surface-muted" />
+                      <div className="mt-2 h-3 w-2/3 animate-pulse rounded bg-surface-muted" />
+                      <div className="mb-1 mt-4 h-4 w-1/2 animate-pulse rounded bg-secondary-100" />
                     </div>
                   ))}
                 </div>
@@ -226,14 +226,14 @@ export default function MobileSearchPage() {
             )}
 
             {canSearch && isError && (
-              <div className="rounded-3xl border border-[#ead6db] bg-brand-bg px-6 py-14 text-center shadow-sm">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#fef1f4] text-[#a03354]">
-                  <X size={25} />
+              <div className="celora-card px-6 py-14 text-center">
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-danger-bg text-danger-text">
+                  <X size={24} strokeWidth={1.75} />
                 </span>
-                <h2 className="mt-4 font-serif text-xl font-semibold text-[#3f1530]">
+                <h2 className="mt-4 font-serif text-2xl font-medium text-brand-text">
                   We could not complete your search
                 </h2>
-                <p className="mt-1 text-sm text-[#765d6c]">
+                <p className="mt-1.5 text-sm text-text-secondary">
                   Please check your connection and try again.
                 </p>
               </div>
@@ -243,14 +243,12 @@ export default function MobileSearchPage() {
               <div>
                 <div className="mb-5 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#987141]">
-                      Search results
-                    </p>
-                    <h2 className="mt-1 font-serif text-xl font-semibold text-[#371229] sm:text-2xl">
+                    <p className="celora-eyebrow">Search results</p>
+                    <h2 className="mt-1 font-serif text-2xl font-medium text-brand-text sm:text-3xl">
                       Results for “{debouncedQuery}”
                     </h2>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#f1d8d2] px-3 py-1 text-[11px] font-semibold text-[#6e2553]">
+                  <span className="shrink-0 rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-brand-text">
                     {suggestions.length} {suggestions.length === 1 ? "item" : "items"}
                   </span>
                 </div>
@@ -264,47 +262,47 @@ export default function MobileSearchPage() {
                         type="button"
                         key={item._id || item.slug}
                         onClick={() => handleProductClick(item)}
-                        className="group overflow-hidden rounded-xl border border-[#e5dddb] bg-brand-bg p-2.5 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#d4b68c] hover:shadow-lg sm:p-3"
+                        className="celora-card celora-card-interactive group overflow-hidden p-2.5 text-left hover:-translate-y-0.5 sm:p-3"
                       >
-                        <div className="relative aspect-square overflow-hidden rounded-xl bg-[#f8edea] sm:rounded-2xl">
+                        <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-muted/70">
                           <img
                             src={getProductImage(item)}
                             alt={item.name}
-                            className="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-105"
+                            className="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"
                             loading="lazy"
                             onError={(event) => {
                               event.currentTarget.src = "/logo.svg";
                             }}
                           />
                           {item.discount > 0 && (
-                            <span className="absolute left-2 top-2 rounded-full bg-[#a03354] px-2 py-1 text-[11px] font-bold text-white shadow-sm sm:text-[11px]">
+                            <span className="absolute left-2 top-2 rounded-md bg-primary-600 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white">
                               {item.discount}% OFF
                             </span>
                           )}
                         </div>
 
                         <div className="px-1 pb-1 pt-3">
-                          <p className="line-clamp-2 min-h-9 text-xs font-semibold leading-[18px] text-[#3f2937] transition group-hover:text-[#a03354] sm:text-sm">
+                          <p className="line-clamp-2 min-h-9 text-xs font-medium leading-[18px] text-brand-text transition group-hover:text-primary-600 sm:text-sm">
                             {item.name}
                           </p>
-                          <div className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
                             {price != null ? (
-                              <span className="text-sm font-bold text-[#a03354] sm:text-base">
+                              <span className="text-sm font-semibold text-primary-600 sm:text-base">
                                 ₹{price}
                               </span>
                             ) : (
-                              <span className="text-xs font-semibold text-[#826038]">
+                              <span className="text-xs font-medium text-secondary-700">
                                 View details
                               </span>
                             )}
                             {originalPrice != null && Number(originalPrice) > Number(price) && (
-                              <span className="text-[11px] text-[#9a8792] line-through sm:text-xs">
+                              <span className="text-[11px] text-text-muted line-through sm:text-xs">
                                 ₹{originalPrice}
                               </span>
                             )}
                             <ArrowRight
                               size={15}
-                              className="ml-auto text-[#a27845] transition-transform group-hover:translate-x-1"
+                              className="ml-auto text-secondary-600 transition-transform group-hover:translate-x-1"
                             />
                           </div>
                         </div>
@@ -316,21 +314,21 @@ export default function MobileSearchPage() {
             )}
 
             {canSearch && !isLoading && !isError && suggestions.length === 0 && (
-              <div className="rounded-3xl border border-[#ebdcc8] bg-brand-bg px-6 py-14 text-center shadow-sm">
-                <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#fbe8e3] text-[#826038]">
-                  <ShoppingBag size={28} strokeWidth={1.6} />
+              <div className="celora-card px-6 py-14 text-center">
+                <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-surface-muted text-secondary-700">
+                  <ShoppingBag size={26} strokeWidth={1.5} />
                 </span>
-                <h2 className="mt-4 font-serif text-xl font-semibold text-[#3f1530]">
+                <h2 className="mt-4 font-serif text-2xl font-medium text-brand-text">
                   No matches yet
                 </h2>
-                <p className="mx-auto mt-1 max-w-sm text-sm leading-5 text-[#765d6c]">
+                <p className="mx-auto mt-1.5 max-w-sm text-sm leading-6 text-text-secondary">
                   Try a broader word like “lipstick” or “serum”, or explore one of
                   our categories below.
                 </p>
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="mt-5 rounded-full bg-[#a03354] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#9c3151]"
+                  className="celora-btn-primary mt-5 rounded-full"
                 >
                   Explore categories
                 </button>
@@ -338,20 +336,20 @@ export default function MobileSearchPage() {
             )}
           </section>
         ) : (
-          <div className="space-y-9">
+          <div className="space-y-8">
             {recentSearches.length > 0 && (
               <section>
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Clock3 size={17} className="text-[#826038]" />
-                    <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#5b4351]">
+                    <Clock3 size={16} className="text-secondary-700" />
+                    <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">
                       Recent searches
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={clearRecentSearches}
-                    className="text-xs font-semibold text-[#a03354] hover:underline"
+                    className="text-xs font-medium text-primary-600 hover:underline"
                   >
                     Clear all
                   </button>
@@ -360,19 +358,19 @@ export default function MobileSearchPage() {
                   {recentSearches.map((searchTerm) => (
                     <span
                       key={searchTerm}
-                      className="flex items-center overflow-hidden rounded-full border border-[#e6d4ba] bg-brand-bg shadow-sm"
+                      className="flex items-center overflow-hidden rounded-full border border-border bg-surface shadow-xs"
                     >
                       <button
                         type="button"
                         onClick={() => handleSuggestedSearch(searchTerm)}
-                        className="py-2 pl-3.5 pr-2 text-xs font-medium text-[#594350] transition hover:text-[#a03354] sm:text-sm"
+                        className="py-2 pl-3.5 pr-2 text-xs font-medium text-text-secondary transition hover:text-primary-600 sm:text-sm"
                       >
                         {searchTerm}
                       </button>
                       <button
                         type="button"
                         onClick={() => removeRecentSearch(searchTerm)}
-                        className="mr-1 grid h-7 w-7 place-items-center rounded-full text-[#a18696] transition hover:bg-[#f6e1dc] hover:text-[#a03354]"
+                        className="mr-1 grid h-7 w-7 place-items-center rounded-full text-text-muted transition hover:bg-surface-muted hover:text-primary-600"
                         aria-label={`Remove ${searchTerm} from recent searches`}
                       >
                         <X size={13} />
@@ -384,43 +382,43 @@ export default function MobileSearchPage() {
             )}
 
             {POPULAR_SEARCHES.length > 0 && (
-            <section>
-              <div className="mb-3 flex items-center gap-2">
-                <Flame size={17} className="text-[#846239]" />
-                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#5b4351]">
-                  Popular right now
-                </h2>
-              </div>
-              <div className="overflow-hidden rounded-2xl border border-[#ebdcc8] bg-brand-bg shadow-[0_8px_25px_rgba(70,23,53,0.05)]">
-                {POPULAR_SEARCHES.map((item, index) => (
-                  <button
-                    type="button"
-                    key={item}
-                    onClick={() => handleSuggestedSearch(item)}
-                    className="group flex w-full items-center gap-3 border-b border-[#f0ded9] px-4 py-3.5 text-left last:border-b-0 hover:bg-[#fef4f2] sm:px-5"
-                  >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f7e0da] font-serif text-xs font-bold text-[#826038]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex-1 text-sm font-semibold text-[#472e3e] group-hover:text-[#a03354]">
-                      {item}
-                    </span>
-                    <ChevronRight
-                      size={17}
-                      className="text-[#b38ca3] transition-transform group-hover:translate-x-1 group-hover:text-[#826038]"
-                    />
-                  </button>
-                ))}
-              </div>
-            </section>
+              <section>
+                <div className="mb-3 flex items-center gap-2">
+                  <Flame size={16} className="text-secondary-700" />
+                  <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary">
+                    Popular right now
+                  </h2>
+                </div>
+                <div className="celora-card overflow-hidden">
+                  {POPULAR_SEARCHES.map((item, index) => (
+                    <button
+                      type="button"
+                      key={item}
+                      onClick={() => handleSuggestedSearch(item)}
+                      className="group flex w-full items-center gap-3.5 border-b border-border/70 px-4 py-3.5 text-left transition-colors last:border-b-0 hover:bg-brand-bg sm:px-5"
+                    >
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface-muted font-serif text-xs font-semibold text-secondary-700">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex-1 text-sm font-medium text-brand-text group-hover:text-primary-600">
+                        {item}
+                      </span>
+                      <ChevronRight
+                        size={16}
+                        className="text-text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary-600"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </section>
             )}
 
             <section>
               <div className="mb-4">
-                <h2 className="text-lg font-bold text-[#34222e] sm:text-xl">
+                <h2 className="font-serif text-2xl font-medium text-brand-text sm:text-3xl">
                   Shop by Category
                 </h2>
-                <p className="mt-1 text-xs text-[#765d6c]">Browse every beauty category</p>
+                <p className="mt-1 text-xs text-text-muted">Browse every beauty category</p>
               </div>
 
               {isCategoriesLoading && (
@@ -428,14 +426,14 @@ export default function MobileSearchPage() {
                   {Array.from({ length: 6 }).map((_, index) => (
                     <div
                       key={index}
-                      className="h-44 animate-pulse rounded-2xl bg-[#eedcd7]"
+                      className="h-44 animate-pulse rounded-2xl bg-surface-muted"
                     />
                   ))}
                 </div>
               )}
 
               {isCategoriesError && (
-                <p className="rounded-2xl border border-[#ebdcc8] bg-brand-bg px-4 py-8 text-center text-sm text-[#a03354]">
+                <p className="celora-card px-4 py-8 text-center text-sm text-primary-600">
                   Categories are unavailable right now. Please try again later.
                 </p>
               )}
@@ -447,9 +445,9 @@ export default function MobileSearchPage() {
                       type="button"
                       key={category._id || category.slug}
                       onClick={() => navigate(`/${category.slug}`)}
-                      className="group overflow-hidden rounded-2xl border border-[#ecdeca] bg-brand-bg p-2.5 text-center shadow-[0_5px_18px_rgba(70,23,53,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#d5b78c] hover:shadow-[0_12px_26px_rgba(70,23,53,0.11)]"
+                      className="celora-card celora-card-interactive group overflow-hidden p-2.5 text-center hover:-translate-y-0.5"
                     >
-                      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-[#f8edea]">
+                      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-surface-muted/70">
                         <img
                           src={category.image?.[0]}
                           alt={category.name}
@@ -457,10 +455,10 @@ export default function MobileSearchPage() {
                           loading="lazy"
                         />
                       </div>
-                      <span className="mt-3 block line-clamp-1 text-xs font-semibold text-[#492f40] transition group-hover:text-[#a03354] sm:text-sm">
+                      <span className="mt-3 block line-clamp-1 text-xs font-medium text-brand-text transition group-hover:text-primary-600 sm:text-sm">
                         {category.name}
                       </span>
-                      <span className="mb-1 mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#987141]">
+                      <span className="mb-1 mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-secondary-700">
                         Explore <ArrowRight size={11} />
                       </span>
                     </button>

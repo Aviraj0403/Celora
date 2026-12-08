@@ -37,7 +37,7 @@ export const toggleWishlistHelper = async (product, userLoggedIn = false) => {
   } else {
     // Add to local storage
     currentList.push(product);
-    toast.success(`Added ${product.name || 'Item'} to Wishlist! ❤️`);
+    toast.success(`Added ${product.name || 'Item'} to Wishlist`);
     isAdded = true;
   }
 

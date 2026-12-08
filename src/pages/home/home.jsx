@@ -11,9 +11,7 @@ import ComboSection from "./ComboSection";
 import BeautyHighlightSection from "./BeautyHighlightSection";
 import FloatingNewArrival from "./FloatingNewArrival";
 import WhyChooseUs from "./WhyChooseUs";
-// import BeautyBanner from "./BeautyDiscountBanner";
 import usePageMeta from "../../hooks/usePageMeta";
-
 
 function Home() {
   const location = useLocation();
@@ -40,19 +38,18 @@ function Home() {
   }, [location.hash]);
 
   return (
-    <div className="bg-brand-bg min-h-screen">
+    <div className="min-h-screen bg-brand-bg">
       <FloatingNewArrival />
       <MobileCategorySection />
-      <div className="max-w-[1920px] mx-auto shadow-sm">
+      <div className="mx-auto max-w-[1920px]">
         <BannerSlider />
       </div>
-      <div className="px-0 sm:px-4 md:px-8 space-y-4 md:space-y-8 pb-12">
+      <div className="mx-auto max-w-[1440px] space-y-6 px-0 pb-14 sm:px-4 md:space-y-10 md:px-6 lg:px-8">
         <CategorySlider />
         <ComboSection />
         <BestsellerSection />
         <HomeNewArrivals />
         <PromoBanner />
-        {/* <BeautyBanner /> */}
         <WhyChooseUs />
         <BeautyHighlightSection />
       </div>

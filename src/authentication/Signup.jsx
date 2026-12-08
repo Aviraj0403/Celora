@@ -12,11 +12,11 @@ export default function Signup() {
         className="w-full sm:max-w-md md:max-w-2xl bg-brand-bg/80 backdrop-blur-xl rounded-none sm:rounded-3xl shadow-xl overflow-hidden border border-primary-100"
       >
         {/* Header */}
-        <div className="text-center py-8 bg-gradient-to-r from-primary-500 to-primary-400 text-white">
-          <h2 className="text-3xl font-bold mb-1 tracking-wide">
-            Join Us Today 💫
+        <div className="text-center py-7 bg-surface-plum text-white">
+          <h2 className="font-serif text-3xl font-medium text-white mb-1">
+            Join Us Today
           </h2>
-          <p className="text-sm opacity-90">
+          <p className="text-sm text-white/75">
             Create an account to get started
           </p>
         </div>
@@ -73,9 +73,9 @@ export default function Signup() {
             </div>
 
             <motion.button
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.98 }}
               type="submit"
-              className="w-full bg-gradient-to-r from-primary-500 to-primary-400 text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition duration-300"
+              className="w-full celora-btn-primary py-3 text-sm"
             >
               Create Account
             </motion.button>
@@ -83,15 +83,15 @@ export default function Signup() {
 
           {/* Divider */}
           <div className="flex items-center justify-center my-5">
-            <span className="h-px w-16 bg-gray-300"></span>
-            <span className="text-gray-400 mx-3 text-sm">OR</span>
-            <span className="h-px w-16 bg-gray-300"></span>
+            <span className="h-px w-16 bg-border-strong"></span>
+            <span className="text-text-muted mx-3 text-xs uppercase tracking-wider">OR</span>
+            <span className="h-px w-16 bg-border-strong"></span>
           </div>
 
           {/* Google Signup */}
-          <button className="w-full flex items-center justify-center gap-2 border border-gray-300 py-2 rounded-lg hover:bg-gray-50 transition">
-            <FcGoogle size={22} />
-            <span className="text-brand-text font-medium">
+          <button className="w-full celora-btn-secondary py-2.5 text-sm">
+            <FcGoogle size={20} />
+            <span>
               Continue with Google
             </span>
           </button>

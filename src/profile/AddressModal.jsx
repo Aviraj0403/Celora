@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { X } from "lucide-react";
 import AddressSidebar from "../checkout/AddressSidebar";
 
 export default function AddressModal({ isOpen, onClose, address, onSuccess }) {
@@ -24,37 +25,26 @@ export default function AddressModal({ isOpen, onClose, address, onSuccess }) {
 
 return (
   <div
-    className="
-      fixed left-0 right-0
-      top-[150px] bottom-[40px]
-      z-[9999]
-      flex items-center justify-center
-      bg-black/60
-      px-2 sm:px-4
-    "
+    className="fixed inset-0 z-[9999] flex items-center justify-center bg-surface-plum/50 backdrop-blur-sm p-3 sm:p-6"
     onClick={onClose}
   >
     <div
       onClick={(e) => e.stopPropagation()}
-      className="
-        bg-brand-bg w-full max-w-2xl
-        rounded-lg shadow-lg
-        max-h-full
-        flex flex-col
-      "
+      className="bg-surface w-full max-w-xl rounded-2xl border border-border shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
       role="dialog"
       aria-modal="true"
     >
       {/* Modal Header */}
-      <div className="sticky top-0 z-20 bg-brand-bg border-b px-5 py-3 flex justify-between">
-        <h2 className="text-lg font-semibold text-brand-text">
+      <div className="sticky top-0 z-20 bg-surface border-b border-border px-5 py-4 flex items-center justify-between">
+        <h2 className="font-serif text-xl font-medium text-brand-text">
           {formMode === "edit" ? "Edit Address" : "Add New Address"}
         </h2>
         <button
           onClick={onClose}
-          className="text-gray-500 hover:text-brand-text text-xl"
+          aria-label="Close address dialog"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-brand-text hover:bg-surface-muted transition-colors"
         >
-          ✕
+          <X size={18} />
         </button>
       </div>
 

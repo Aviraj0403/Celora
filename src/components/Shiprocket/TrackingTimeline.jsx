@@ -143,31 +143,41 @@ const TrackingTimeline = ({ order }) => {
   const pct = getProgressPct(shiprocket.current_status || order.orderStatus);
 
   return (
-    <div className="bg-brand-bg rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="celora-card overflow-hidden">
 
       {/* Header */}
-      <button
-        onClick={() => setExpanded((v) => !v)}
-        className="w-full flex items-center justify-between px-4 py-3 border-b border-gray-50"
-      >
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-black text-brand-text uppercase tracking-wide">Shipment Timeline</h2>
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-50 rounded-full border border-emerald-100">
-            <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-            <span className="text-[11px] font-black text-emerald-600 uppercase tracking-wider">Live</span>
+      <div className="w-full flex items-center justify-between px-5 py-3.5 border-b border-border bg-surface-muted/35">
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          className="flex items-center gap-2 text-left flex-1 min-w-0"
+        >
+          <h2 className="font-sans text-xs font-semibold text-brand-text uppercase tracking-wider">Shipment Timeline</h2>
+          <div className="flex items-center gap-1 px-2 py-0.5 bg-success-bg rounded-full border border-success-border">
+            <div className="w-1.5 h-1.5 bg-success-text rounded-full" />
+            <span className="text-[10px] font-semibold text-success-text uppercase tracking-wider">Live</span>
           </div>
-        </div>
-        <div className="flex items-center gap-2">
+        </button>
+        <div className="flex items-center gap-1.5">
           <button
-            onClick={(e) => { e.stopPropagation(); fetchTracking(); }}
-            className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 transition-colors"
+            type="button"
+            onClick={fetchTracking}
+            aria-label="Refresh tracking"
+            className="p-1.5 rounded-lg hover:bg-surface-muted text-text-muted transition-colors"
             disabled={loading}
           >
             <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
           </button>
-          {expanded ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-label={expanded ? "Collapse timeline" : "Expand timeline"}
+            className="p-1 rounded-lg text-text-muted hover:bg-surface-muted transition-colors"
+          >
+            {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </button>
         </div>
-      </button>
+      </div>
 
       {expanded && (
         <div className="p-4 space-y-4">

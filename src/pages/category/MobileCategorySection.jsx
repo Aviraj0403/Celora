@@ -1,108 +1,63 @@
-// import React from "react";
-// import {
-//   FaPalette,       // Makeup
-//   FaKissWinkHeart, // Lip Care
-//   FaLeaf,          // Skin Care
-//   FaCut,           // Hair Care
-//   FaHandHolding,   // Nail Paint
-//   FaCloud,         // Fragrance
-//   FaPumpSoap,      // Body Lotion
-//   FaGem            // Accessories
-// } from "react-icons/fa";
-// import { useNavigate } from "react-router-dom";
-
-// export default function MobileCategorySection() {
-//   const navigate = useNavigate();
-
-//   const categories = [
-//     { id: 1, title: "Makeup", icon: <FaPalette size={22} /> },
-//     { id: 2, title: "Lip Care", icon: <FaKissWinkHeart size={22} /> },
-//     { id: 3, title: "Skin Care", icon: <FaLeaf size={22} /> },
-//     { id: 4, title: "Hair Care", icon: <FaCut size={22} /> },
-//     { id: 5, title: "Nail Paint", icon: <FaHandHolding size={22} /> },
-//     { id: 6, title: "Fragrance", icon: <FaCloud size={22} /> },
-//     { id: 7, title: "Body Lotion", icon: <FaPumpSoap size={22} /> },
-//     { id: 8, title: "Accessories", icon: <FaGem size={22} /> },
-//   ];
-
-//   const handleCategoryClick = (categoryId) => {
-//     navigate(`/category/${categoryId}`); // ✅ Navigate to dynamic category page
-//   };
-
-//   return (
-//     <div className="block md:hidden bg-brand-bg py-3 border-t border-b border-secondary-200">
-//       <div className="flex items-center justify-start gap-4 overflow-x-auto px-4 scrollbar-hide">
-//         {categories.map((cat) => (
-//           <div
-//             key={cat.id}
-//             onClick={() => handleCategoryClick(cat.id)}
-//             className="flex flex-col items-center justify-center min-w-[70px] text-center cursor-pointer group active:scale-95 transition-all"
-//           >
-//             <div className="text-primary-600 mb-1 group-hover:text-primary-700 transition-colors">
-//               {cat.icon}
-//             </div>
-//             <span className="text-[11px] font-medium text-brand-text whitespace-nowrap group-hover:text-primary-600">
-//               {cat.title}
-//             </span>
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
-// _________________DYNAMIC CATEGORY SECTION USING API FETCH_________________
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";  // Import React Query hook
-import { getMenuCategories } from "../../services/categoryApi";  // API function for fetching categories
+import { useQuery } from "@tanstack/react-query";
+import { getMenuCategories } from "../../services/categoryApi";
 
 export default function MobileCategorySection() {
   const navigate = useNavigate();
 
-  // Fetch categories using React Query
-  const { data: menuItems, isLoading, isError, error } = useQuery({
-    queryKey: ["categories"],  // Query key
-    queryFn: getMenuCategories,  // Fetch function
+  const { data: menuItems, isLoading, isError } = useQuery({
+    queryKey: ["categories"],
+    queryFn: getMenuCategories,
     onError: (err) => {
       console.error("Error fetching categories:", err);
     },
   });
+
   const handleCategoryClick = (slug) => {
-    navigate(`/${slug}`); // Navigate to dynamic category page using slug
+    navigate(`/${slug}`);
   };
 
   return (
-    <div className="block md:hidden bg-brand-bg py-3 border-t border-b border-secondary-200">
-      <div className="flex items-center justify-start gap-4 overflow-x-auto px-4 scrollbar-hide">
-        {/* Loading State */}
-        {isLoading && <div className="w-full text-center text-primary-600">Loading...</div>}
-
-        {/* Error State */}
-        {isError && <div className="w-full text-center text-red-600">Error fetching categories. Please try again later.</div>}
-
-        {/* Display Categories */}
-        {!isLoading && !isError && menuItems?.map((cat) => (
-          <div
-            key={cat._id}
-            onClick={() => handleCategoryClick(cat.slug)}  // Handle category click
-            className="flex flex-col items-center justify-center min-w-[70px] text-center cursor-pointer group active:scale-95 transition-all"
-          >
-            {/* Category Image */}
-            <div className="text-primary-600 mb-1 group-hover:text-primary-700 transition-colors">
-              <img
-                src={cat.image[1]} // Use the second image from the image array
-                alt={cat.name}
-                className="w-20 h-20 object-cover rounded-full"
-              loading="lazy" decoding="async" />
+    <div className="block border-b border-border bg-surface py-3.5 md:hidden">
+      <div className="scrollbar-hide flex items-start justify-start gap-3.5 overflow-x-auto px-4">
+        {isLoading &&
+          Array.from({ length: 5 }).map((_, index) => (
+            <div key={index} className="flex min-w-[68px] flex-col items-center gap-1.5">
+              <div className="h-16 w-16 animate-pulse rounded-full bg-surface-muted" />
+              <div className="h-2.5 w-12 animate-pulse rounded bg-surface-muted" />
             </div>
+          ))}
 
-            {/* Category Title */}
-            <span className="text-[11px] font-medium text-brand-text whitespace-nowrap group-hover:text-primary-600">
-              {cat.name}
-            </span>
+        {isError && (
+          <div className="w-full py-2 text-center text-xs text-danger-text">
+            Unable to load categories right now.
           </div>
-        ))}
+        )}
+
+        {!isLoading &&
+          !isError &&
+          menuItems?.map((cat) => (
+            <button
+              type="button"
+              key={cat._id}
+              onClick={() => handleCategoryClick(cat.slug)}
+              className="group flex min-w-[68px] flex-col items-center justify-center text-center transition active:scale-95"
+            >
+              <div className="mb-1.5 h-16 w-16 overflow-hidden rounded-full border border-border bg-surface-muted p-1 transition-colors group-hover:border-primary-500">
+                <img
+                  src={cat.image?.[1] || cat.image?.[0]}
+                  alt={cat.name}
+                  className="h-full w-full rounded-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span className="max-w-[74px] truncate text-[11px] font-medium text-brand-text group-hover:text-primary-600">
+                {cat.name}
+              </span>
+            </button>
+          ))}
       </div>
     </div>
   );

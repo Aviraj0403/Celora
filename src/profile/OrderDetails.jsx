@@ -17,39 +17,43 @@ export default function OrderDetails() {
   /* ── Loading / Error states ── */
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4 p-6">
-        <div className="w-14 h-14 rounded-full border-4 border-primary-500 border-t-transparent animate-spin" />
-        <p className="text-gray-500 font-semibold text-sm">Fetching your order…</p>
+      <div className="min-h-[70vh] bg-brand-bg flex flex-col items-center justify-center gap-4 p-6">
+        <div className="w-10 h-10 rounded-full border-3 border-primary-600 border-t-transparent animate-spin" />
+        <p className="text-text-secondary font-medium text-sm">Fetching your order…</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4 p-6 text-center">
-        <Package size={40} className="text-primary-300" />
-        <p className="text-brand-text font-bold">{error}</p>
-        <button
-          onClick={() => navigate(-1)}
-          className="px-5 py-2 bg-primary-500 text-white rounded-xl text-sm font-bold"
-        >
-          Go Back
-        </button>
+      <div className="min-h-[70vh] bg-brand-bg flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <div className="celora-card p-8 max-w-sm w-full">
+          <Package size={36} className="text-primary-600 mx-auto mb-3" />
+          <p className="text-brand-text font-medium mb-4">{error}</p>
+          <button
+            onClick={() => navigate(-1)}
+            className="celora-btn-primary text-xs uppercase tracking-wider"
+          >
+            Go Back
+          </button>
+        </div>
       </div>
     );
   }
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4 p-6 text-center">
-        <Package size={40} className="text-gray-300" />
-        <p className="text-gray-600 font-bold">Order not found</p>
-        <button
-          onClick={() => navigate(-1)}
-          className="px-5 py-2 bg-primary-500 text-white rounded-xl text-sm font-bold"
-        >
-          Go Back
-        </button>
+      <div className="min-h-[70vh] bg-brand-bg flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <div className="celora-card p-8 max-w-sm w-full">
+          <Package size={36} className="text-text-muted mx-auto mb-3" />
+          <p className="font-serif text-xl font-medium text-brand-text mb-4">Order not found</p>
+          <button
+            onClick={() => navigate(-1)}
+            className="celora-btn-primary text-xs uppercase tracking-wider"
+          >
+            Go Back
+          </button>
+        </div>
       </div>
     );
   }
@@ -65,20 +69,20 @@ export default function OrderDetails() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen pb-10">
+    <div className="bg-brand-bg min-h-screen pb-24 md:pb-14">
 
       {/* ── Sticky top bar ── */}
-      <div className="sticky top-0 z-30 bg-brand-bg/90 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between gap-3">
+      <div className="sticky top-16 md:top-[112px] z-30 bg-surface/95 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between gap-3">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-primary-500 font-bold text-sm active:opacity-70"
+          className="flex items-center gap-2 text-primary-700 font-medium text-sm hover:text-primary-600 transition-colors"
         >
-          <ArrowLeft size={18} />
+          <ArrowLeft size={17} />
           <span className="hidden xs:inline">Back</span>
         </button>
         <div className="text-center min-w-0 flex-1">
-          <p className="text-xs text-gray-400 font-semibold truncate">Order ID</p>
-          <p className="text-xs font-mono font-bold text-brand-text truncate">{order.orderID || order._id}</p>
+          <p className="text-[11px] text-text-muted font-medium uppercase tracking-wider truncate">Order ID</p>
+          <p className="text-xs font-mono font-semibold text-brand-text truncate">{order.orderID || order._id}</p>
         </div>
         <OrderStatusBadge
           status={order.orderStatus}
@@ -87,60 +91,62 @@ export default function OrderDetails() {
         />
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 pt-5 space-y-4">
+      <div className="max-w-2xl mx-auto px-4 pt-6 space-y-5">
 
         {/* ── Order summary header card ── */}
-        <div className="bg-brand-bg rounded-2xl border border-gray-100 shadow-sm p-4">
+        <div className="celora-card p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">Placed on</p>
-              <p className="text-sm font-bold text-brand-text">
+              <p className="text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Placed on</p>
+              <p className="text-sm font-semibold text-brand-text">
                 {new Date(order.placedAt).toLocaleDateString("en-IN", {
                   day: "numeric", month: "long", year: "numeric"
                 })}
               </p>
             </div>
             <div className="text-right">
-              <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">Total</p>
-              <p className="text-lg font-black text-primary-600">₹{order.totalAmount?.toLocaleString()}</p>
+              <p className="text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Total</p>
+              <p className="text-lg font-semibold text-primary-700 tabular-nums">₹{order.totalAmount?.toLocaleString()}</p>
             </div>
           </div>
         </div>
 
         {/* ── Items ── */}
-        <div className="bg-brand-bg rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-50 flex items-center justify-between">
-            <h2 className="text-sm font-black text-brand-text uppercase tracking-wide">Items</h2>
-            <span className="text-[11px] font-black text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
+        <div className="celora-card overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-border flex items-center justify-between bg-surface-muted/35">
+            <h2 className="font-sans text-xs font-semibold text-brand-text uppercase tracking-wider">Items</h2>
+            <span className="text-[11px] font-semibold text-text-secondary bg-surface border border-border px-2.5 py-0.5 rounded-full">
               {order.items?.length || 0}
             </span>
           </div>
-          <div className="divide-y divide-gray-50">
+          <div className="divide-y divide-border">
             {order.items?.map((item, idx) => {
               const product = item.product || item.productId || {};
               const img = product.pimages?.[0] || product.image || "/placeholder-product.png";
               return (
-                <div key={idx} className="flex items-center gap-3 p-4">
+                <div key={idx} className="flex items-center gap-3.5 p-4">
                   <img
                     src={img}
                     alt={product.name || item.name}
-                    className="w-16 h-16 object-cover rounded-xl flex-shrink-0 bg-gray-50"
-                  loading="lazy" decoding="async" />
+                    className="w-16 h-16 object-contain rounded-xl shrink-0 bg-surface-muted/45 border border-border p-1"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-brand-text line-clamp-2 leading-snug">
+                    <p className="text-sm font-medium text-brand-text line-clamp-2 leading-snug">
                       {product.name || item.name}
                     </p>
                     {item.selectedVariant?.size && (
-                      <p className="text-xs text-gray-400 font-medium mt-0.5">
+                      <p className="text-xs text-text-muted mt-0.5">
                         Size: {item.selectedVariant.size}
                       </p>
                     )}
-                    <p className="text-sm font-black text-primary-500 mt-1">
+                    <p className="text-sm font-semibold text-primary-700 mt-1 tabular-nums">
                       ₹{item.selectedVariant?.price?.toLocaleString() || "—"}
                     </p>
                   </div>
-                  <div className="flex-shrink-0 text-right">
-                    <span className="text-xs text-gray-400 font-semibold">×{item.quantity}</span>
+                  <div className="shrink-0 text-right">
+                    <span className="text-xs text-text-muted font-medium">×{item.quantity}</span>
                   </div>
                 </div>
               );
@@ -155,25 +161,25 @@ export default function OrderDetails() {
         <TrackingTimeline order={order} />
 
         {/* ── Payment summary ── */}
-        <div className="bg-brand-bg rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-50">
-            <h2 className="text-sm font-black text-brand-text uppercase tracking-wide">Payment</h2>
+        <div className="celora-card overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-border bg-surface-muted/35">
+            <h2 className="font-sans text-xs font-semibold text-brand-text uppercase tracking-wider">Payment</h2>
           </div>
-          <div className="p-4 space-y-2.5">
+          <div className="p-5 space-y-2.5">
             {[
               { label: "Method", value: order.paymentMethod },
               { label: "Status", value: order.paymentStatus },
               { label: "Shipping", value: `₹${order.shipping?.charges ?? 80}` },
-              order.discountAmount > 0 && { label: "Discount", value: `-₹${order.discountAmount}`, highlight: "text-emerald-600" },
+              order.discountAmount > 0 && { label: "Discount", value: `-₹${order.discountAmount}`, highlight: "text-success-text" },
             ].filter(Boolean).map((row, i) => (
               <div key={i} className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-500">{row.label}</span>
-                <span className={`text-xs font-bold ${row.highlight || "text-brand-text"}`}>{row.value}</span>
+                <span className="text-xs font-medium text-text-secondary">{row.label}</span>
+                <span className={`text-xs font-semibold ${row.highlight || "text-brand-text"}`}>{row.value}</span>
               </div>
             ))}
-            <div className="pt-2 border-t border-dashed border-gray-200 flex items-center justify-between">
-              <span className="text-sm font-black text-brand-text">Total</span>
-              <span className="text-base font-black text-primary-600">₹{order.totalAmount?.toLocaleString()}</span>
+            <div className="pt-2.5 border-t border-dashed border-border-strong flex items-center justify-between">
+              <span className="text-sm font-semibold text-brand-text">Total</span>
+              <span className="text-base font-semibold text-primary-700 tabular-nums">₹{order.totalAmount?.toLocaleString()}</span>
             </div>
           </div>
         </div>
@@ -182,18 +188,18 @@ export default function OrderDetails() {
         <div className="grid grid-cols-3 gap-3">
           <button
             onClick={handleDownloadInvoice}
-            className="col-span-1 flex flex-col items-center gap-1.5 py-3.5 bg-brand-bg rounded-2xl border border-gray-100 shadow-sm text-brand-text hover:border-primary-200 transition-all active:scale-95"
+            className="celora-card celora-card-interactive flex flex-col items-center gap-1.5 py-3.5 text-brand-text active:scale-[0.98]"
           >
-            <Download size={18} className="text-primary-500" />
-            <span className="text-[11px] font-black uppercase tracking-wide">Invoice</span>
+            <Download size={18} className="text-primary-600" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Invoice</span>
           </button>
           {(() => {
             const chat = whatsappLink(store.social.whatsapp, `Hi, I need help with my order ${order.orderID || order._id}`);
-            const cls = "col-span-1 flex flex-col items-center gap-1.5 py-3.5 bg-brand-bg rounded-2xl border border-gray-100 shadow-sm text-brand-text hover:border-emerald-200 transition-all active:scale-95";
+            const cls = "celora-card celora-card-interactive flex flex-col items-center gap-1.5 py-3.5 text-brand-text active:scale-[0.98]";
             const content = (
               <>
-                <MessageCircle size={18} className="text-emerald-500" />
-                <span className="text-[11px] font-black uppercase tracking-wide">Support</span>
+                <MessageCircle size={18} className="text-success-text" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider">Support</span>
               </>
             );
             return chat
@@ -202,10 +208,10 @@ export default function OrderDetails() {
           })()}
           <button
             onClick={() => navigate(`/`)}
-            className="col-span-1 flex flex-col items-center gap-1.5 py-3.5 bg-brand-bg rounded-2xl border border-gray-100 shadow-sm text-brand-text hover:border-blue-200 transition-all active:scale-95"
+            className="celora-card celora-card-interactive flex flex-col items-center gap-1.5 py-3.5 text-brand-text active:scale-[0.98]"
           >
-            <RefreshCcw size={18} className="text-blue-500" />
-            <span className="text-[11px] font-black uppercase tracking-wide">Reorder</span>
+            <RefreshCcw size={18} className="text-secondary-600" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Reorder</span>
           </button>
         </div>
 

@@ -69,17 +69,17 @@ const TrackingProgress = ({ orderStatus, shiprocketStatus }) => {
               )}
               <div className="flex flex-col items-center gap-1.5">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${isDone
-                    ? "bg-primary-500 text-white shadow-md shadow-primary-200"
+                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${isDone
+                    ? "bg-primary-600 text-white"
                     : isCurrent
-                      ? "bg-gray-900 text-white ring-4 ring-primary-200 shadow-lg shadow-gray-300"
-                      : "bg-gray-100 text-gray-300"
+                      ? "bg-surface-plum text-white ring-4 ring-primary-100"
+                      : "bg-surface-muted text-text-muted"
                     }`}
                 >
                   <Icon size={16} />
                 </div>
                 <span
-                  className={`text-[11px] font-bold text-center leading-tight max-w-[60px] ${isCurrent ? "text-brand-text" : isDone ? "text-primary-500" : "text-gray-300"
+                  className={`text-[11px] font-semibold text-center leading-tight max-w-[68px] ${isCurrent ? "text-brand-text" : isDone ? "text-primary-700" : "text-text-muted"
                     }`}
                 >
                   {step.label}
@@ -103,17 +103,17 @@ const TrackingProgress = ({ orderStatus, shiprocketStatus }) => {
               <div className="flex flex-col items-center">
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${isDone
-                    ? "bg-primary-500 text-white"
+                    ? "bg-primary-600 text-white"
                     : isCurrent
-                      ? "bg-gray-900 text-white ring-2 ring-primary-300"
-                      : "bg-gray-100 text-gray-300"
+                      ? "bg-surface-plum text-white ring-2 ring-primary-200"
+                      : "bg-surface-muted text-text-muted"
                     }`}
                 >
                   <Icon size={14} />
                 </div>
                 {idx < TRACKING_STEPS.length - 1 && (
                   <div
-                    className={`w-0.5 h-6 my-0.5 ${isDone ? "bg-primary-400" : "bg-gray-200"}`}
+                    className={`w-0.5 h-6 my-0.5 ${isDone ? "bg-primary-500" : "bg-border"}`}
                   />
                 )}
               </div>
@@ -121,13 +121,13 @@ const TrackingProgress = ({ orderStatus, shiprocketStatus }) => {
               {/* Right column: label */}
               <div className="pt-1.5 pb-4">
                 <p
-                  className={`text-xs font-bold ${isCurrent ? "text-brand-text" : isDone ? "text-primary-500" : "text-gray-300"
+                  className={`text-xs font-semibold ${isCurrent ? "text-brand-text" : isDone ? "text-primary-700" : "text-text-muted"
                     }`}
                 >
                   {step.label}
                 </p>
                 {isCurrent && (
-                  <p className="text-[11px] text-primary-500 font-medium mt-0.5">Current status</p>
+                  <p className="text-[11px] text-primary-600 font-medium mt-0.5">Current status</p>
                 )}
               </div>
             </div>
@@ -163,36 +163,33 @@ const OrderTrackingCard = ({ order }) => {
     : null;
 
   return (
-    <div className="bg-brand-bg rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+    <div className="celora-card overflow-hidden">
 
       {/* ── Header ─────────────────────────────────────────── */}
-      <div className="relative overflow-hidden bg-gray-900 px-4 py-5 sm:px-8 sm:py-8">
-        {/* Decorative blob */}
-        <div className="absolute top-0 right-0 w-48 h-48 sm:w-80 sm:h-80 bg-gradient-to-br from-primary-500/20 to-red-500/20 rounded-full blur-[60px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-
+      <div className="relative overflow-hidden bg-surface-plum px-5 py-6 sm:px-8 sm:py-7">
         <div className="relative z-10 flex flex-col gap-4">
           {/* Live tag */}
-          <div className="self-start inline-flex items-center gap-1.5 px-3 py-1 bg-brand-bg/10 backdrop-blur-xl rounded-full text-[11px] font-bold uppercase tracking-widest text-primary-300 border border-white/10">
-            <Activity size={10} className="animate-pulse" />
+          <div className="self-start inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 rounded-full text-[11px] font-semibold uppercase tracking-wider text-secondary-300 border border-white/15">
+            <Activity size={11} />
             Live Tracking
           </div>
 
           {/* Title row */}
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-none">
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-white leading-tight">
                 Arriving{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-red-400">
+                <span className="italic text-secondary-300">
                   {estimatedDay}
                 </span>
               </h2>
               <div className="flex items-center gap-3 mt-2 flex-wrap">
                 {estimatedDate && (
-                  <span className="px-3 py-1 bg-primary-500 text-white rounded-lg text-[11px] font-black uppercase tracking-wider shadow-md shadow-primary-500/30">
+                  <span className="px-3 py-1 bg-primary-600 text-white rounded-lg text-[11px] font-semibold uppercase tracking-wider">
                     {estimatedDate}
                   </span>
                 )}
-                <p className="text-gray-400 text-xs font-semibold flex items-center gap-1.5">
+                <p className="text-white/75 text-xs font-medium flex items-center gap-1.5">
                   <Clock size={13} />
                   {typeof shiprocket.current_status === 'string' ? shiprocket.current_status : "Hub Processing"}
                 </p>
@@ -208,24 +205,24 @@ const OrderTrackingCard = ({ order }) => {
 
           {/* AWB / tracking code */}
           {shiprocket.awb_code && (
-            <div className="flex items-center justify-between bg-brand-bg/5 border border-white/10 rounded-xl px-4 py-3 gap-3">
+            <div className="flex items-center justify-between bg-black/25 border border-white/15 rounded-xl px-4 py-3 gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-black text-gray-500 uppercase tracking-widest mb-0.5">
+                <p className="text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-0.5">
                   AWB / Tracking No.
                 </p>
-                <p className="text-white font-mono text-sm sm:text-base font-bold truncate">
+                <p className="text-white font-mono text-sm sm:text-base font-semibold truncate">
                   {shiprocket.awb_code}
                 </p>
               </div>
               <button
                 onClick={copyToClipboard}
-                className={`flex-shrink-0 p-2.5 rounded-lg transition-all text-sm font-bold flex items-center gap-1.5 ${copied
-                  ? "bg-emerald-500 text-white"
-                  : "bg-brand-bg/10 text-white hover:bg-brand-bg/20 active:scale-95"
+                className={`shrink-0 px-3 py-2 rounded-lg transition-colors text-xs font-semibold flex items-center gap-1.5 ${copied
+                  ? "bg-success-bg text-success-text"
+                  : "bg-white/10 text-white hover:bg-white/20"
                   }`}
               >
-                {copied ? <CheckCircle size={15} /> : <Copy size={15} />}
-                <span className="text-[11px]">{copied ? "Copied!" : "Copy"}</span>
+                {copied ? <CheckCircle size={14} /> : <Copy size={14} />}
+                <span>{copied ? "Copied!" : "Copy"}</span>
               </button>
             </div>
           )}
@@ -233,7 +230,7 @@ const OrderTrackingCard = ({ order }) => {
       </div>
 
       {/* ── Progress stepper ───────────────────────────────── */}
-      <div className="px-4 py-5 sm:px-8 sm:py-6 border-b border-gray-100 bg-gray-50/50">
+      <div className="px-5 py-5 sm:px-8 sm:py-6 border-b border-border bg-surface-muted/40">
         <TrackingProgress
           orderStatus={order.orderStatus}
           shiprocketStatus={shiprocket.current_status}
@@ -241,15 +238,15 @@ const OrderTrackingCard = ({ order }) => {
       </div>
 
       {/* ── Body ───────────────────────────────────────────── */}
-      <div className="px-4 py-5 sm:px-8 sm:py-6 space-y-6">
+      <div className="px-5 py-5 sm:px-8 sm:py-6 space-y-6">
 
         {/* Shipment contents */}
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-black text-brand-text uppercase tracking-wide">
+            <h3 className="font-sans text-xs font-semibold text-brand-text uppercase tracking-wider">
               Shipment Contents
             </h3>
-            <span className="text-[11px] font-black text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-text-secondary bg-surface-muted px-2.5 py-0.5 rounded-full">
               {order.items?.length || 0} item{order.items?.length !== 1 ? "s" : ""}
             </span>
           </div>
@@ -258,15 +255,17 @@ const OrderTrackingCard = ({ order }) => {
               const productData = item.product || item.productId || {};
               const imageUrl = productData.pimages?.[0] || productData.image || "/placeholder-product.png";
               return (
-                <div key={idx} className="flex-shrink-0 relative group">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-100 overflow-hidden group-hover:border-primary-200 transition-all">
+                <div key={idx} className="shrink-0 relative group">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-surface-muted/45 rounded-xl border border-border overflow-hidden p-1">
                     <img
                       src={imageUrl}
                       alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy" decoding="async" />
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-brand-bg rounded-full shadow border border-gray-100 flex items-center justify-center text-[11px] font-black text-brand-text">
+                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-surface rounded-full shadow-xs border border-border flex items-center justify-center text-[10px] font-semibold text-brand-text">
                     ×{item.quantity}
                   </div>
                 </div>
@@ -274,55 +273,55 @@ const OrderTrackingCard = ({ order }) => {
             })}
             {(!order.items || order.items.length === 0) && (
               <div className="flex items-center gap-3 p-4 bg-primary-50 rounded-xl border border-dashed border-primary-200 w-full">
-                <Package className="text-primary-300 flex-shrink-0" size={24} />
-                <p className="text-primary-500 font-bold text-xs">Item details loading from hub…</p>
+                <Package className="text-primary-600 shrink-0" size={20} />
+                <p className="text-primary-700 font-medium text-xs">Item details loading from hub…</p>
               </div>
             )}
           </div>
         </div>
 
         {/* Info cards: responsive grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-gray-100">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-border">
 
           {/* Delivery address */}
-          <div className="bg-gray-50 rounded-xl p-4 border border-transparent hover:border-primary-100 transition-colors">
-            <div className="flex items-center gap-2 text-primary-500 mb-2">
+          <div className="bg-surface-muted/45 rounded-xl p-4 border border-border">
+            <div className="flex items-center gap-2 text-primary-600 mb-2">
               <MapPin size={14} />
-              <span className="text-[11px] font-black uppercase tracking-widest">Delivering To</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider">Delivering To</span>
             </div>
-            <p className="font-black text-brand-text text-sm">{order.shippingAddress?.name}</p>
-            <p className="text-xs text-gray-500 font-medium leading-relaxed mt-0.5">
+            <p className="font-semibold text-brand-text text-sm">{order.shippingAddress?.name}</p>
+            <p className="text-xs text-text-secondary leading-relaxed mt-0.5">
               {order.shippingAddress?.street}, {order.shippingAddress?.city}<br />
               {order.shippingAddress?.state} – {order.shippingAddress?.postalCode}
             </p>
             {order.shippingAddress?.phoneNumber && (
               <div className="flex items-center gap-1.5 mt-2">
-                <Phone size={11} className="text-gray-400" />
-                <span className="text-[11px] font-bold text-gray-500">{order.shippingAddress.phoneNumber}</span>
+                <Phone size={11} className="text-text-muted" />
+                <span className="text-[11px] font-medium text-text-secondary">{order.shippingAddress.phoneNumber}</span>
               </div>
             )}
           </div>
 
           {/* Logistics info */}
-          <div className="bg-gray-50 rounded-xl p-4 border border-transparent hover:border-blue-100 transition-colors">
-            <div className="flex items-center gap-2 text-blue-500 mb-2">
+          <div className="bg-surface-muted/45 rounded-xl p-4 border border-border">
+            <div className="flex items-center gap-2 text-secondary-700 mb-2">
               <Truck size={14} />
-              <span className="text-[11px] font-black uppercase tracking-widest">Carrier</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider">Carrier</span>
             </div>
-            <p className="font-black text-brand-text text-sm">{shipping.courier?.name || "Courier partner"}</p>
-            <p className="text-xs text-gray-500 font-medium mt-1">Standard delivery</p>
+            <p className="font-semibold text-brand-text text-sm">{shipping.courier?.name || "Courier partner"}</p>
+            <p className="text-xs text-text-secondary mt-1">Standard delivery</p>
           </div>
 
           {/* Payment */}
-          <div className="bg-gray-50 rounded-xl p-4 border border-transparent hover:border-emerald-100 transition-colors">
-            <div className="flex items-center gap-2 text-emerald-500 mb-2">
+          <div className="bg-surface-muted/45 rounded-xl p-4 border border-border">
+            <div className="flex items-center gap-2 text-success-text mb-2">
               <CheckCircle size={14} />
-              <span className="text-[11px] font-black uppercase tracking-widest">Payment</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider">Payment</span>
             </div>
-            <p className="text-xl font-black text-brand-text">₹{order.totalAmount?.toLocaleString()}</p>
-            <span className={`inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider ${order.paymentStatus === "Paid"
-              ? "bg-emerald-100 text-emerald-700"
-              : "bg-primary-100 text-primary-700"
+            <p className="text-lg font-semibold text-brand-text tabular-nums">₹{order.totalAmount?.toLocaleString()}</p>
+            <span className={`inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider border ${order.paymentStatus === "Paid"
+              ? "bg-success-bg text-success-text border-success-border"
+              : "bg-primary-50 text-primary-700 border-primary-200"
               }`}>
               {order.paymentStatus === "Paid" ? "Paid" : "Cash on Delivery"}
             </span>
@@ -336,17 +335,17 @@ const OrderTrackingCard = ({ order }) => {
               href={supportChat}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-emerald-500 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-md shadow-emerald-100 active:scale-95"
+              className="flex-1 celora-btn-primary text-xs uppercase tracking-wider"
             >
-              <MessageCircle size={16} />
+              <MessageCircle size={15} />
               WhatsApp Support
             </a>
           ) : (
             <Link
               to="/contact-us"
-              className="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-emerald-500 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-md shadow-emerald-100 active:scale-95"
+              className="flex-1 celora-btn-primary text-xs uppercase tracking-wider"
             >
-              <MessageCircle size={16} />
+              <MessageCircle size={15} />
               Contact support
             </Link>
           )}
@@ -355,9 +354,9 @@ const OrderTrackingCard = ({ order }) => {
               href={`https://shiprocket.co/tracking/${shiprocket.awb_code}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-gray-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-black transition-all shadow-md active:scale-95"
+              className="flex-1 celora-btn-secondary text-xs uppercase tracking-wider"
             >
-              <ExternalLink size={16} />
+              <ExternalLink size={15} />
               Track on Shiprocket
               <ChevronRight size={14} />
             </a>

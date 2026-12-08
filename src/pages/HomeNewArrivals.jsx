@@ -46,26 +46,27 @@ export default function HomeNewArrivals() {
   return (
     <section
       id="new-arrivals"
-      className="scroll-mt-28 overflow-x-hidden bg-brand-bg px-3 py-6 sm:px-6 sm:py-8 lg:px-5"
+      className="scroll-mt-24 overflow-x-hidden bg-brand-bg px-4 py-6 sm:px-6 sm:py-8"
     >
       <div className="relative mx-auto min-w-0 max-w-full">
-        <div className="mb-4 flex items-start justify-between gap-2 sm:gap-4">
+        <div className="mb-5 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[26px] font-bold leading-tight text-brand-text sm:text-[36px]">
-              New <span className="text-primary-600">Arrivals</span>
+            <p className="celora-eyebrow mb-1">Fresh On The Shelf</p>
+            <h2 className="font-serif text-[26px] font-medium leading-tight text-brand-text sm:text-[34px]">
+              New <em className="font-normal text-primary-600">Arrivals</em>
             </h2>
-            <p className="mt-1 text-[13px] font-medium text-primary-600 sm:text-sm">
+            <p className="mt-1 text-xs text-text-secondary sm:text-sm">
               Just in on the Celora shelf
             </p>
           </div>
 
           <Link
             to="/new-products"
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-primary-500 px-3 text-[11px] font-semibold text-white transition hover:bg-secondary hover:text-brand-text sm:px-4 sm:text-[11px]"
+            className="celora-btn-primary shrink-0 rounded-full !px-4 !py-2 text-xs font-medium"
           >
             <span className="sm:hidden">View All</span>
             <span className="hidden sm:inline">View All New Arrivals</span>
-            <ArrowRight size={14} />
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
 
@@ -74,14 +75,14 @@ export default function HomeNewArrivals() {
             type="button"
             onClick={() => scroll("left")}
             aria-label="Previous new arrivals"
-            className="absolute left-0 top-[40%] z-20 hidden h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-primary-500/20 bg-brand-bg text-primary-600 shadow-md transition hover:bg-primary-500 hover:text-white sm:flex"
+            className="absolute left-1 top-[40%] z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/95 text-brand-text shadow-md backdrop-blur-sm transition hover:border-primary-600 hover:bg-primary-600 hover:text-white sm:flex"
           >
-            <ChevronLeft size={18} />
+            <ChevronLeft size={17} />
           </button>
 
           <div
             ref={carouselRef}
-            className="scrollbar-hide flex max-w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-1 pb-3 pt-1 sm:gap-5"
+            className="scrollbar-hide flex max-w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-0.5 pb-3 pt-1 sm:gap-4 lg:gap-5"
             onMouseEnter={() => {
               isCarouselPaused.current = true;
             }}
@@ -101,9 +102,9 @@ export default function HomeNewArrivals() {
                   key={index}
                   className="basis-[calc((100%_-_12px)/2)] shrink-0 animate-pulse snap-start sm:basis-[42%] md:basis-[30%] lg:basis-[calc((100%_-_80px)/5)]"
                 >
-                  <div className="aspect-[1.25/1] rounded-xl bg-black/5" />
-                  <div className="mt-3 h-3.5 w-3/4 rounded bg-black/5" />
-                  <div className="mt-2 h-3 w-1/2 rounded bg-black/5" />
+                  <div className="aspect-square rounded-2xl bg-surface-muted" />
+                  <div className="mt-3 h-3.5 w-3/4 rounded bg-surface-muted" />
+                  <div className="mt-2 h-3 w-1/2 rounded bg-surface-muted" />
                 </div>
               ))}
 
@@ -114,7 +115,7 @@ export default function HomeNewArrivals() {
             )}
 
             {!isLoading && !isError && products.length === 0 && (
-              <p className="w-full py-12 text-center text-sm text-brand-text/60">No new arrivals available.</p>
+              <p className="w-full py-12 text-center text-sm text-text-muted">No new arrivals available.</p>
             )}
 
             {!isLoading &&
@@ -133,9 +134,9 @@ export default function HomeNewArrivals() {
             type="button"
             onClick={() => scroll("right")}
             aria-label="Next new arrivals"
-            className="absolute right-0 top-[40%] z-20 hidden h-10 w-10 translate-x-1/2 items-center justify-center rounded-full border border-primary-500/20 bg-brand-bg text-primary-600 shadow-md transition hover:bg-primary-500 hover:text-white sm:flex"
+            className="absolute right-1 top-[40%] z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/95 text-brand-text shadow-md backdrop-blur-sm transition hover:border-primary-600 hover:bg-primary-600 hover:text-white sm:flex"
           >
-            <ChevronRight size={19} />
+            <ChevronRight size={17} />
           </button>
         </div>
       </div>

@@ -25,25 +25,26 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
   const render = (s) => (typeof s === "function" ? s(store) : s);
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-primary-50 to-white px-5 py-10 sm:px-8 md:py-14">
+    <main className="min-h-screen bg-brand-bg px-4 py-8 pb-24 sm:px-8 md:py-12 md:pb-16">
       <div className="mx-auto max-w-4xl">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-gray-500">
-          <Link to="/" className="hover:text-primary-600">Home</Link>
-          <ChevronRight size={12} aria-hidden="true" />
-          <span aria-current="page" className="text-brand-text">{title}</span>
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-text-muted">
+          <Link to="/" className="hover:text-primary-600 transition-colors">Home</Link>
+          <ChevronRight size={13} aria-hidden="true" />
+          <span aria-current="page" className="text-brand-text font-medium">{title}</span>
         </nav>
 
         <header className="mb-8">
-          <h1 className="font-serif text-3xl font-bold text-primary-600 md:text-5xl">{title}</h1>
-          <p className="mt-3 max-w-2xl text-gray-600">{summary}</p>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-gray-400">Last updated: {lastUpdated}</p>
+          <p className="celora-eyebrow mb-1.5">Legal &amp; Policies</p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-brand-text">{title}</h1>
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-text-secondary leading-relaxed">{summary}</p>
+          <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-text-muted">Last updated: {lastUpdated}</p>
         </header>
 
-        <div className="rounded-2xl border border-primary-100 bg-brand-bg p-6 shadow-sm sm:p-9">
+        <div className="celora-card p-6 sm:p-9">
           {sections && sections.length > 0 && (
-            <nav aria-label="On this page" className="mb-8 rounded-xl bg-primary-50/60 p-4 text-sm">
-              <p className="mb-2 font-semibold text-brand-text">On this page</p>
-              <ol className="list-decimal space-y-1 pl-5 text-primary-700">
+            <nav aria-label="On this page" className="mb-8 rounded-xl bg-surface-muted/65 border border-border p-4 sm:p-5 text-sm">
+              <p className="mb-2 font-semibold text-brand-text text-xs uppercase tracking-wider">On this page</p>
+              <ol className="list-decimal space-y-1.5 pl-5 text-primary-700 text-xs sm:text-sm">
                 {sections.map((s) => (
                   <li key={s.id}>
                     <a href={`#${s.id}`} className="hover:underline">{s.title}</a>
@@ -55,9 +56,9 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
 
           <div className="space-y-8">
             {(sections || []).map((s) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-24">
-                <h2 id={`${s.id}-h`} className="mb-3 font-serif text-xl font-bold text-brand-text">{s.title}</h2>
-                <div className="space-y-3 leading-relaxed text-gray-700">
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-28">
+                <h2 id={`${s.id}-h`} className="mb-2.5 font-serif text-2xl font-medium text-brand-text">{s.title}</h2>
+                <div className="space-y-3 text-sm leading-relaxed text-text-secondary">
                   {(s.body || []).map((block, i) => {
                     const b = render(block);
                     if (Array.isArray(b)) {
@@ -78,7 +79,7 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
           <ContactBlock store={store} />
         </div>
 
-        <nav aria-label="Other policies" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary-700">
+        <nav aria-label="Other policies" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-primary-700 font-medium">
           <Link to="/privacy-policy" className="hover:underline">Privacy Policy</Link>
           <Link to="/terms-and-conditions" className="hover:underline">Terms &amp; Conditions</Link>
           <Link to="/cancellation-refund-policy" className="hover:underline">Cancellation &amp; Refund Policy</Link>
@@ -93,7 +94,7 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
 export function ContactBlock({ store }) {
   const hasAny = store.supportEmail || store.supportPhone || store.address;
   return (
-    <aside className="mt-10 rounded-xl border border-primary-100 bg-primary-50/50 p-5 text-sm text-gray-700" aria-label="Contact details">
+    <aside className="mt-10 rounded-xl border border-border bg-surface-muted/55 p-5 text-sm text-text-secondary" aria-label="Contact details">
       <p className="mb-2 font-semibold text-brand-text">Questions about this policy?</p>
       {hasAny ? (
         <ul className="space-y-1.5">

@@ -5,8 +5,8 @@ import { addressKey } from "./addressKey";
 /** Saved-address cards plus a "use a new address" choice (fast checkout). Purely presentational. */
 export default function SavedAddressPicker({ addresses, selectedId, mode, onPick, onNew }) {
   const cardCls = (active) =>
-    `block border-2 rounded-xl p-3 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-400 ${
-      active ? "border-primary-500 bg-primary-50" : "border-secondary-200 hover:bg-secondary-50"
+    `block border rounded-xl p-3.5 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-300 ${
+      active ? "border-primary-600 bg-primary-50/60" : "border-border bg-surface hover:border-border-strong"
     }`;
   return (
     <fieldset className="space-y-3 mb-4">
@@ -17,13 +17,13 @@ export default function SavedAddressPicker({ addresses, selectedId, mode, onPick
         return (
           <label key={key} className={cardCls(active)}>
             <div className="flex items-start gap-3">
-              <input type="radio" name="address" checked={active} onChange={() => onPick(addr)} className="mt-1 text-primary-500" />
+              <input type="radio" name="address" checked={active} onChange={() => onPick(addr)} className="mt-1 accent-primary-600" />
               <div className="min-w-0">
-                <p className="font-semibold text-brand-text">
+                <p className="font-semibold text-sm text-brand-text">
                   {addr.label || addr.type || "Address"} ({addr.phoneNumber})
-                  {addr.isDefault && <span className="text-xs text-gray-500 ml-2">Default</span>}
+                  {addr.isDefault && <span className="text-[11px] font-medium text-primary-700 bg-primary-50 border border-primary-200 px-2 py-0.5 rounded-full ml-2">Default</span>}
                 </p>
-                <p className="text-sm text-gray-600 break-words">
+                <p className="text-xs sm:text-sm text-text-secondary break-words mt-0.5">
                   {addr.street || addr.flat}, {addr.city}, {addr.state} - {addr.pincode || addr.postalCode}
                 </p>
               </div>
@@ -33,8 +33,8 @@ export default function SavedAddressPicker({ addresses, selectedId, mode, onPick
       })}
       <label className={cardCls(mode === "new")}>
         <div className="flex items-center gap-3">
-          <input type="radio" name="address" checked={mode === "new"} onChange={onNew} className="text-primary-500" />
-          <p className="font-semibold text-brand-text">Use a new address</p>
+          <input type="radio" name="address" checked={mode === "new"} onChange={onNew} className="accent-primary-600" />
+          <p className="font-semibold text-sm text-brand-text">Use a new address</p>
         </div>
       </label>
     </fieldset>

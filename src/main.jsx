@@ -32,7 +32,22 @@ createRoot(document.getElementById('root')).render(
           <AuthProvider>
             <WindowContextProvider>
               <App />
-               <Toaster position="top-center" toastOptions={{ duration: 3000 }} containerStyle={{ zIndex: 99999 }} />
+              <Toaster
+                position="top-center"
+                toastOptions={{
+                  duration: 3000,
+                  style: {
+                    background: '#2B1C26',
+                    color: '#FFFDFC',
+                    border: '1px solid rgba(196, 155, 94, 0.35)',
+                    borderRadius: '14px',
+                    fontSize: '13px',
+                    fontFamily: 'Outfit, sans-serif',
+                    padding: '10px 16px',
+                  },
+                }}
+                containerStyle={{ zIndex: 99999 }}
+              />
             </WindowContextProvider>
           </AuthProvider>
         </PersistGate>

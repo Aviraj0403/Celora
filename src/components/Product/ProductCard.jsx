@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaStar, FaHeart, FaRegHeart } from "react-icons/fa";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Star, Heart, CheckCircle2, Minus, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useCartActions } from "../../hooks/useCartActions";
 import useCombosEnabled from "../../hooks/useCombosEnabled";
@@ -78,11 +77,11 @@ export default function ProductCard({ product, onProductClick }) {
     <motion.div
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      className="group relative bg-brand-bg/95 backdrop-blur-sm border border-primary-100 rounded-2xl shadow-[0_4px_20px_rgba(179,133,77,0.05)] hover:shadow-[0_8px_30px_rgba(179,133,77,0.15)] hover:-translate-y-1 transition-all duration-300 h-full flex flex-col overflow-hidden"
+      className="group relative celora-card celora-card-interactive hover:-translate-y-0.5 h-full flex flex-col overflow-hidden"
     >
-      {/* 🖼 Image Area */}
-      <div 
-        className="relative aspect-square overflow-hidden bg-secondary-50/40 cursor-pointer"
+      {/* Product Image Area */}
+      <div
+        className="relative aspect-square overflow-hidden bg-surface-muted/45 cursor-pointer"
         onClick={handleProductClick}
       >
         <motion.img
@@ -92,138 +91,149 @@ export default function ProductCard({ product, onProductClick }) {
           decoding="async"
           width="400"
           height="400"
-          animate={{ scale: isHovered ? 1.05 : 1 }}
-          transition={{ duration: 0.4 }}
-          className="w-full h-full object-contain p-2 sm:p-4"
+          animate={{ scale: isHovered ? 1.04 : 1 }}
+          transition={{ duration: 0.35 }}
+          className="w-full h-full object-contain p-2.5 sm:p-4"
         />
 
-        {/* 🏷 Discount Badge */}
+        {/* Discount Badge */}
         {discount > 0 && (
-          <div className="absolute top-3 left-3 z-10 bg-gradient-to-r from-accent to-primary-500 text-white text-[11px] font-bold px-2 py-1 rounded-md shadow-sm">
-            {discount}% OFF
+          <div className="absolute top-3 left-3 z-10 bg-primary-600 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-xs">
+            {discount}% Off
           </div>
         )}
 
         {soldOut && (
-          <div className="absolute inset-x-0 top-1/2 z-20 -translate-y-1/2 bg-brand-text/80 py-1.5 text-center text-xs font-bold uppercase tracking-widest text-white">
+          <div className="absolute inset-x-0 top-1/2 z-20 -translate-y-1/2 bg-surface-plum/85 py-1.5 text-center text-[11px] font-semibold uppercase tracking-widest text-white">
             Out of stock
           </div>
         )}
 
         {combosOn && product?.isCombo && (
-          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-primary-700 px-2 py-1 text-[11px] font-black uppercase tracking-widest text-white shadow-sm ring-1 ring-secondary/60">
+          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-surface-plum px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white ring-1 ring-secondary/50">
             Combo
           </div>
         )}
 
-        {/* ⭐️ Compact Rating Badge on Image */}
-        {/* Only real ratings: nothing is shown until customers have reviewed the product */}
+        {/* Rating Badge — shown only when verified reviews exist */}
         {product.reviewCount > 0 && product.rating > 0 && (
-        <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 bg-white/90 backdrop-blur-md px-1.5 py-0.5 rounded-lg text-amber-500 shadow-sm border border-gray-100/50">
-          <FaStar size={10} />
-          <span className="text-[11px] font-black text-brand-text leading-none">{product.rating}</span>
+        <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 bg-surface/95 backdrop-blur-sm px-2 py-0.5 rounded-full border border-border shadow-xs">
+          <Star size={11} className="fill-secondary-500 text-secondary-500" />
+          <span className="text-[11px] font-semibold text-brand-text leading-none">{product.rating}</span>
         </div>
         )}
 
-        {/* ❤️ Wishlist Icon */}
+        {/* Wishlist Icon */}
         <button
           onClick={handleToggleWishlist}
-          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all shadow-sm ${
-            wished ? 'bg-rose-50 text-rose-500 border border-rose-200' : 'bg-white/80 text-gray-400 hover:text-rose-500'
+          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors border ${
+            wished
+              ? "bg-primary-50 text-primary-600 border-primary-200"
+              : "bg-surface/90 text-text-muted border-border hover:text-primary-600 hover:border-primary-200"
           }`}
           title={wished ? "Remove from wishlist" : "Add to wishlist"}
           aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wished}
         >
-          {wished ? <FaHeart className="text-rose-500 text-sm" /> : <FaRegHeart className="text-sm" />}
+          <Heart size={14} className={wished ? "fill-primary-600 text-primary-600" : ""} strokeWidth={1.8} />
         </button>
-
 
         {/* Add to Bag Reveal Overlay */}
         <AnimatePresence>
           {isHovered && quantity === 0 && !soldOut && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/20 to-transparent"
+              exit={{ opacity: 0, y: 8 }}
+              className="hidden md:block absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-surface-plum/25 to-transparent"
             >
               <button
                 onClick={handleAddToCart}
-                className="w-full bg-white text-brand-text text-[11px] font-black py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-lg hover:bg-primary-500 hover:text-white transition-colors"
+                className="w-full bg-surface text-brand-text text-[11px] font-semibold tracking-wider uppercase py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-md border border-border hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-colors"
               >
-                <ShoppingBag size={14} strokeWidth={2} /> ADD TO BAG
+                <ShoppingBag size={14} strokeWidth={1.9} /> Add to Bag
               </button>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* 📝 Compact Info Section */}
-      <div className="p-3.5 flex flex-col flex-1 gap-1.5 cursor-pointer" onClick={handleProductClick}>
-        <h3 
-          className="text-[13px] font-bold text-brand-text line-clamp-2 leading-[1.4] h-[36px] hover:text-primary-600 transition-colors cursor-pointer tracking-tight"
+      {/* Product Info Section */}
+      <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-2 cursor-pointer" onClick={handleProductClick}>
+        <h3
+          className="font-sans text-[13.5px] font-medium text-brand-text line-clamp-2 leading-snug min-h-[38px] hover:text-primary-600 transition-colors cursor-pointer"
         >
           {product.name}
         </h3>
 
-        <div className="mt-auto pt-2 flex items-center justify-between">
+        <div className="mt-auto pt-2 border-t border-border/60 flex items-center justify-between gap-2">
           <div className="flex flex-col">
-            <span className="text-lg font-black text-brand-text leading-none">₹{activeVariant?.price}</span>
+            <span className="text-base sm:text-[17px] font-semibold text-brand-text leading-none tabular-nums">₹{activeVariant?.price}</span>
             {activeVariant?.realPrice > activeVariant?.price && (
-              <span className="text-xs text-gray-400 line-through mt-1 leading-none">₹{activeVariant?.realPrice}</span>
+              <span className="text-xs text-text-muted line-through mt-1 leading-none tabular-nums">₹{activeVariant?.realPrice}</span>
             )}
           </div>
 
           <div className="flex items-center gap-2">
             {quantity > 0 ? (
-              <div className="flex items-center bg-gray-50 rounded-lg border border-gray-100 h-9 px-1">
-                <button 
+              <div className="flex items-center bg-surface-muted/70 rounded-lg border border-border h-9 px-1">
+                <button
                   aria-label="Decrease quantity"
-                  onClick={(e) => { e.stopPropagation(); if(quantity <= 1) removeFromCart(product._id, size, color); else updateQuantity(product._id, size, color, quantity - 1); }} 
-                  className="w-7 h-full flex items-center justify-center text-gray-400 font-black hover:text-primary-600 transition-colors"
-                >-</button>
-                <span className="text-xs font-black px-2 tabular-nums">{quantity}</span>
-                <button 
+                  onClick={(e) => { e.stopPropagation(); if(quantity <= 1) removeFromCart(product._id, size, color); else updateQuantity(product._id, size, color, quantity - 1); }}
+                  className="w-7 h-full flex items-center justify-center text-text-secondary hover:text-primary-600 transition-colors"
+                >
+                  <Minus size={13} strokeWidth={2.2} />
+                </button>
+                <span className="text-xs font-semibold px-2 tabular-nums text-brand-text">{quantity}</span>
+                <button
                   aria-label="Increase quantity"
-                  onClick={(e) => { e.stopPropagation(); updateQuantity(product._id, size, color, quantity + 1); }} 
-                  className="w-7 h-full flex items-center justify-center text-gray-400 font-black hover:text-primary-600 transition-colors"
-                >+</button>
+                  onClick={(e) => { e.stopPropagation(); updateQuantity(product._id, size, color, quantity + 1); }}
+                  className="w-7 h-full flex items-center justify-center text-text-secondary hover:text-primary-600 transition-colors"
+                >
+                  <Plus size={13} strokeWidth={2.2} />
+                </button>
               </div>
             ) : soldOut ? (
-              <span className="rounded-lg bg-gray-100 px-2.5 py-2 text-[11px] font-bold uppercase tracking-wide text-gray-500">Out of stock</span>
+              <span className="rounded-lg bg-surface-muted px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider text-text-muted">Out of stock</span>
             ) : (
               <button
                 onClick={handleAddToCart}
                 title="Add to bag"
                 aria-label="Add to bag"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-primary-200 bg-white text-primary-700 transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-95"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-strong bg-surface text-primary-700 transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-95"
               >
-                <ShoppingBag size={18} strokeWidth={1.8} />
+                <ShoppingBag size={16} strokeWidth={1.8} />
               </button>
             )}
           </div>
         </div>
       </div>
 
-      {/* Popups */}
+      {/* Added to Bag Modal */}
       <AnimatePresence>
         {showPopup && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 backdrop-blur-sm bg-black/40"
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 backdrop-blur-sm bg-surface-plum/45"
           >
-            <div className="bg-brand-bg rounded-[2rem] p-8 shadow-2xl max-w-sm w-full text-center border border-primary-50">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-5">✓</div>
-              <h4 className="text-xl font-bold text-brand-text mb-1 leading-none">Added to Bag</h4>
-              <p className="text-sm text-gray-500 mb-6 px-4">"{product.name}" is now in your bag.</p>
-              <div className="flex gap-3 px-4 w-full">
-                <button onClick={() => navigate("/cart")} className="flex-1 bg-primary-600 text-white h-12 rounded-xl font-bold uppercase text-[11px] tracking-widest">Bag</button>
-                <button onClick={() => setShowPopup(false)} className="flex-1 border border-gray-100 text-brand-text h-12 rounded-xl font-bold uppercase text-[11px] tracking-widest">Later</button>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 8 }}
+              className="bg-surface rounded-2xl p-6 sm:p-7 shadow-2xl max-w-sm w-full text-center border border-border"
+            >
+              <div className="w-14 h-14 rounded-full bg-success-bg text-success-text border border-success-border flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 size={26} strokeWidth={1.8} />
               </div>
-            </div>
+              <h4 className="font-serif text-2xl font-medium text-brand-text mb-1.5 leading-tight">Added to Bag</h4>
+              <p className="text-sm text-text-secondary mb-6 px-2 line-clamp-2">"{product.name}" is now in your bag.</p>
+              <div className="flex gap-3 w-full">
+                <button onClick={() => navigate("/cart")} className="flex-1 celora-btn-primary h-11 text-xs uppercase tracking-wider">View Bag</button>
+                <button onClick={() => setShowPopup(false)} className="flex-1 celora-btn-secondary h-11 text-xs uppercase tracking-wider">Continue</button>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -9,8 +9,8 @@ const mapOpts = (opts = {}) => {
   return rest;
 };
 
-const info = (msg, opts) => hotToast(msg, { icon: 'ℹ️', ...mapOpts(opts) });
-const warn = (msg, opts) => hotToast(msg, { icon: '⚠️', ...mapOpts(opts) });
+const info = (msg, opts) => hotToast(msg, mapOpts(opts));
+const warn = (msg, opts) => hotToast(msg, mapOpts(opts));
 
 export const toast = Object.assign(
   (msg, opts) => hotToast(msg, mapOpts(opts)),

@@ -74,71 +74,73 @@ const TrackOrder = () => {
   const steps = trackingData?.tracking_data?.track_status || [];
 
   return (
-    <div className="min-h-[70vh] bg-brand-bg px-4 pb-14 pt-6 md:pt-14">
+    <div className="min-h-[75vh] bg-brand-bg px-4 pb-24 md:pb-16 pt-6 sm:pt-10">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-3xl font-semibold md:text-4xl">Track your order</h1>
-        <p className="mt-2 text-sm leading-6 text-brand-text/65">Enter your order ID, or the tracking number sent by the courier.</p>
+        <p className="celora-eyebrow mb-1.5">Order Status</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-brand-text">Track your order</h1>
+        <p className="mt-2 text-sm leading-relaxed text-text-secondary">Enter your order ID, or the tracking number sent by the courier.</p>
 
-        <form onSubmit={handleSearch} className="mt-5 rounded-2xl border border-primary-100 bg-white p-4 sm:p-6">
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-primary-50 p-1" role="group" aria-label="Search by">
+        <form onSubmit={handleSearch} className="mt-6 celora-card p-5 sm:p-6">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface-muted p-1" role="group" aria-label="Search by">
             {OPTIONS.map((option) => (
               <button
                 key={option.value}
                 type="button"
                 aria-pressed={searchType === option.value}
                 onClick={() => setSearchType(option.value)}
-                className={`min-h-10 rounded-lg text-sm font-medium transition-colors ${searchType === option.value ? "bg-white text-primary-700 shadow-sm" : "text-brand-text/60"}`}
+                className={`min-h-10 rounded-lg text-sm font-medium transition-colors ${searchType === option.value ? "bg-surface text-primary-700 shadow-xs" : "text-text-secondary"}`}
               >
                 {option.label}
               </button>
             ))}
           </div>
 
-          <label htmlFor="track-input" className="mt-4 block text-sm font-medium">{label}</label>
+          <label htmlFor="track-input" className="mt-4 block text-xs font-semibold uppercase tracking-wider text-text-secondary">{label}</label>
           <input
             id="track-input"
             type="text"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             autoComplete="off"
-            className="mt-1.5 h-12 w-full rounded-xl border border-primary-200 bg-white px-4 text-base outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+            placeholder={searchType === "orderId" ? "e.g. ORD-10248" : "Enter courier tracking number"}
+            className="mt-1.5 celora-input text-sm"
           />
           <button
             type="submit"
             disabled={loading || !searchValue.trim()}
-            className="mt-3 h-12 w-full rounded-xl bg-primary-600 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-50"
+            className="mt-3 w-full celora-btn-primary py-3 text-xs uppercase tracking-wider"
           >
             {loading ? "Checking…" : "Track order"}
           </button>
 
           {searchHistory.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-primary-100 pt-3 text-xs">
-              <span className="text-brand-text/60">Recent</span>
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs">
+              <span className="text-text-muted">Recent</span>
               {searchHistory.map((entry) => (
-                <button key={entry.id} type="button" onClick={() => { setSearchValue(entry.id); setSearchType(entry.type); }} className="min-h-9 rounded-full border border-primary-200 px-3 font-medium">
+                <button key={entry.id} type="button" onClick={() => { setSearchValue(entry.id); setSearchType(entry.type); }} className="min-h-8 rounded-full border border-border-strong bg-surface px-3 font-medium text-brand-text hover:border-primary-400">
                   {entry.id.slice(-8)}
                 </button>
               ))}
-              <button type="button" onClick={clearHistory} className="ml-auto min-h-9 px-2 text-primary-700">Clear</button>
+              <button type="button" onClick={clearHistory} className="ml-auto min-h-8 px-2 text-primary-700 hover:underline">Clear</button>
             </div>
           )}
         </form>
 
-        {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</p>}
+        {error && <p role="alert" className="mt-4 rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger-text">{error}</p>}
 
         {order && <div className="mt-6"><OrderTrackingCard order={order} /></div>}
 
         {trackingData && !order && (
-          <section className="mt-6 rounded-2xl border border-primary-100 bg-white p-4 sm:p-6" aria-label="Delivery updates">
-            <h2 className="text-xl font-semibold">Delivery updates</h2>
+          <section className="mt-6 celora-card p-5 sm:p-6" aria-label="Delivery updates">
+            <h2 className="font-serif text-xl font-medium text-brand-text">Delivery updates</h2>
             {steps.length === 0 ? (
-              <p className="mt-2 text-sm text-brand-text/65">The courier has not shared any updates yet. Please check again later.</p>
+              <p className="mt-2 text-sm text-text-secondary">The courier has not shared any updates yet. Please check again later.</p>
             ) : (
-              <ol className="mt-2 divide-y divide-primary-100">
+              <ol className="mt-3 divide-y divide-border">
                 {steps.map((step, index) => (
                   <li key={index} className="py-3">
-                    <p className="text-sm font-medium">{step.activity || step.current_status}</p>
-                    <p className="mt-1 text-xs text-brand-text/60">{[step.location, step.date && new Date(step.date).toLocaleString("en-IN")].filter(Boolean).join(" · ")}</p>
+                    <p className="text-sm font-medium text-brand-text">{step.activity || step.current_status}</p>
+                    <p className="mt-1 text-xs text-text-muted">{[step.location, step.date && new Date(step.date).toLocaleString("en-IN")].filter(Boolean).join(" · ")}</p>
                   </li>
                 ))}
               </ol>
@@ -149,9 +151,9 @@ const TrackOrder = () => {
         <div className="mt-8 flex items-start gap-3">
           <PackageSearch size={20} strokeWidth={1.6} className="mt-0.5 shrink-0 text-primary-600" aria-hidden="true" />
           <div>
-            <h2 className="text-lg font-semibold">Where is my order ID?</h2>
-            <p className="mt-1 text-sm leading-6 text-brand-text/65">It is in your order confirmation and under My orders in your account.</p>
-            <Link to="/contact-us" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary-700">
+            <h2 className="font-sans text-base font-semibold text-brand-text">Where is my order ID?</h2>
+            <p className="mt-1 text-sm leading-relaxed text-text-secondary">It is in your order confirmation and under My orders in your account.</p>
+            <Link to="/contact-us" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary-700 hover:text-primary-600 mt-1">
               Contact us <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>

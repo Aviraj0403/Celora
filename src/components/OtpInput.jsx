@@ -53,10 +53,10 @@ const handleChange = (e, index) => {
           onKeyDown={(e) => handleKeyDown(e, i)}
           onPaste={handlePaste}
           className="
-            w-9 h-9 sm:w-11 sm:h-11 
-            text-center text-lg sm:text-xl 
-            font-bold border rounded-lg
-            focus:ring-2 focus:ring-primary-400
+            w-10 h-11 sm:w-11 sm:h-12
+            text-center text-lg sm:text-xl
+            font-semibold border border-border-strong bg-surface text-brand-text rounded-xl
+            outline-none transition focus:border-primary-600 focus:ring-2 focus:ring-primary-200
           "
         />
       ))}

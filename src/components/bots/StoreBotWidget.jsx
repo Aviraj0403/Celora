@@ -116,7 +116,7 @@ const StoreBotWidget = () => {
 
   if (!cfg) return null;
 
-  const color = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(cfg.brandColor || "") ? cfg.brandColor : "#b3854d";
+  const color = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(cfg.brandColor || "") ? cfg.brandColor : "#A63557";
   const side = cfg.position === "left" ? "left" : "right";
   const name = cfg.name || "Assistant";
   const avatar = typeof cfg.avatarUrl === "string" && cfg.avatarUrl.startsWith("https://") ? cfg.avatarUrl : "";
@@ -146,7 +146,7 @@ const StoreBotWidget = () => {
         <div
           role="dialog"
           aria-label={`${name} chat`}
-          className="fixed inset-0 z-[120] flex h-dvh flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:h-[600px] sm:max-h-[calc(100dvh-2rem)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-gray-200"
+          className="fixed inset-0 z-[120] flex h-dvh flex-col overflow-hidden bg-surface shadow-2xl sm:inset-auto sm:h-[600px] sm:max-h-[calc(100dvh-2rem)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-border"
           style={{ ...(window.innerWidth >= 640 ? { [side]: "1.25rem", bottom: "1.25rem" } : {}), paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           <header className="flex items-center gap-3 px-4 py-3 text-white" style={{ backgroundColor: color }}>
@@ -158,7 +158,7 @@ const StoreBotWidget = () => {
             <button type="button" onClick={() => { setOpen(false); launcherRef.current?.focus(); }} aria-label="Close chat" className="rounded-lg p-2 text-xl leading-none hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">×</button>
           </header>
 
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-gray-50 px-4 py-4" aria-live="polite">
+          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-brand-bg px-4 py-4" aria-live="polite">
             <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800">{cfg.greeting || "Hi! How can I help you today?"}</div>
 
             {msgs.length === 0 && (

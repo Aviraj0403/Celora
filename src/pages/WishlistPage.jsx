@@ -81,9 +81,9 @@ export default function WishlistPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-28 pb-12 flex justify-center items-center bg-brand-bg">
-        <div className="flex items-center gap-3 text-primary-600 font-semibold">
-          <RefreshCw className="animate-spin text-primary-500" size={24} />
+      <div className="min-h-[65vh] py-12 flex justify-center items-center bg-brand-bg">
+        <div className="flex items-center gap-2.5 text-primary-700 text-sm font-medium">
+          <RefreshCw className="animate-spin text-primary-600" size={18} />
           Loading Wishlist...
         </div>
       </div>
@@ -91,38 +91,39 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="min-h-[70vh] pt-6 md:pt-28 pb-16 bg-brand-bg">
-      <div className="max-w-6xl mx-auto px-4">
+    <div className="min-h-[75vh] py-6 sm:py-10 pb-24 md:pb-14 bg-brand-bg">
+      <div className="celora-container">
         
         {/* Header */}
-        <div className="flex justify-between items-end gap-3 mb-5 md:mb-8 border-b pb-4 border-secondary-200/60">
+        <div className="flex justify-between items-end gap-3 mb-6 md:mb-8 border-b pb-4 border-border">
           <div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-brand-text flex items-center gap-2.5">
-              <Heart className="text-accent fill-accent" size={26} /> My Wishlist
+            <p className="celora-eyebrow mb-1">Saved Collection</p>
+            <h1 className="text-2xl sm:text-3xl font-serif font-medium text-brand-text flex items-center gap-2.5">
+              <Heart className="text-primary-600 fill-primary-600" size={22} /> My Wishlist
             </h1>
-            <p className="text-brand-text/70 text-sm mt-1">Your saved shades and favourites, ready when you are.</p>
+            <p className="text-text-secondary text-sm mt-1">Your saved shades and favourites, ready when you are.</p>
           </div>
-          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-brand-text/60">
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-text-muted bg-surface border border-border px-3 py-1 rounded-full">
             {wishlist.length} saved
           </span>
         </div>
 
         {wishlist.length === 0 ? (
-          <div className="bg-brand-bg/90 rounded-2xl px-5 py-10 sm:p-12 text-center shadow-sm border border-secondary-200/70 max-w-xl mx-auto">
-            <div className="w-16 h-16 bg-secondary-50 text-accent rounded-full flex items-center justify-center mx-auto mb-4 border border-secondary-200 shadow-inner">
-              <Heart size={32} />
+          <div className="celora-card px-5 py-12 sm:p-14 text-center max-w-lg mx-auto">
+            <div className="w-14 h-14 bg-primary-50 border border-primary-100 text-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Heart size={24} strokeWidth={1.6} />
             </div>
-            <h2 className="text-2xl font-serif font-bold text-brand-text">Your Wishlist is Empty</h2>
-            <p className="text-brand-text/70 text-sm max-w-md mx-auto mt-2 mb-6">Explore makeup, skincare, haircare and fragrance, and save what you love for later.</p>
+            <h2 className="text-2xl font-serif font-medium text-brand-text">Your Wishlist is Empty</h2>
+            <p className="text-text-secondary text-sm max-w-md mx-auto mt-2 mb-6">Explore makeup, skincare, haircare and fragrance, and save what you love for later.</p>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:scale-105 transition-all"
+              className="celora-btn-primary px-6 text-xs uppercase tracking-wider"
             >
-              Explore Celora <ArrowRight size={18} />
+              Explore Celora <ArrowRight size={15} />
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {wishlist.map((item) => {
               if (!item || typeof item !== 'object') return null;
               const variant = item.variants;
@@ -131,38 +132,41 @@ export default function WishlistPage() {
               const imageUrl = item.pimage || item.image?.[0] || item.thumbnail || 'https://via.placeholder.com/200';
 
               return (
-                <div key={item._id} className="bg-brand-bg rounded-2xl border border-secondary-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                <div key={item._id} className="celora-card celora-card-interactive overflow-hidden flex flex-col justify-between group">
                   <div>
-                    <div className="relative aspect-square bg-secondary-50/30 p-2 sm:p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
+                    <div className="relative aspect-square bg-surface-muted/45 p-3 sm:p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
                       <img
                         src={imageUrl}
                         alt={item.name}
                         className="max-h-full object-contain group-hover:scale-105 transition duration-300"
-                      loading="lazy" decoding="async" />
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <button
                         onClick={(e) => { e.stopPropagation(); handleRemove(item); }}
-                        className="absolute top-3 right-3 p-2 bg-brand-bg/90 text-brand-text/40 hover:text-accent rounded-full shadow-sm border border-secondary-100 transition"
+                        aria-label="Remove from wishlist"
+                        className="absolute top-3 right-3 p-2 bg-surface/90 text-text-muted hover:text-danger-text rounded-full border border-border transition-colors"
                         title="Remove from wishlist"
                       >
-                        <Trash2 size={16} />
+                        <Trash2 size={15} />
                       </button>
                     </div>
 
-                    <div className="p-3 sm:p-4">
-                      <h3 className="font-bold text-brand-text text-sm line-clamp-2 mb-2 cursor-pointer" onClick={() => navigate(productPath(item))}>{item.name || item.title}</h3>
-                      <div className="flex items-baseline gap-2 mb-1">
-                        <span className="text-lg font-black text-brand-text">₹{price}</span>
-                        {realPrice > price && <span className="text-xs text-brand-text/40 line-through">₹{realPrice}</span>}
+                    <div className="p-3.5 sm:p-4">
+                      <h3 className="font-sans font-medium text-brand-text text-sm line-clamp-2 mb-2 cursor-pointer hover:text-primary-600 transition-colors" onClick={() => navigate(productPath(item))}>{item.name || item.title}</h3>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-base sm:text-lg font-semibold text-brand-text tabular-nums">₹{price}</span>
+                        {realPrice > price && <span className="text-xs text-text-muted line-through tabular-nums">₹{realPrice}</span>}
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-3 pt-0 sm:p-4 sm:pt-0">
+                  <div className="p-3.5 pt-0 sm:p-4 sm:pt-0">
                     <button
                       onClick={() => handleAddToCart(item)}
-                      className="w-full min-h-11 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"
+                      className="w-full celora-btn-primary py-2.5 text-xs uppercase tracking-wider"
                     >
-                      <ShoppingBag size={14} /> Add to Cart
+                      <ShoppingBag size={14} /> Add to Bag
                     </button>
                   </div>
                 </div>

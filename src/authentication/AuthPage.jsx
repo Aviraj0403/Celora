@@ -6,7 +6,7 @@ export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-brand-bg flex flex-col items-center justify-center p-4 pb-24 md:pb-8">
       {/* Toggle between Login and Signup */}
       <div className="w-full">
         {isLogin ? <Login /> : <Signup />}

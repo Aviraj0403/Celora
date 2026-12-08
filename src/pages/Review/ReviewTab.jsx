@@ -49,7 +49,7 @@ const ReviewTab = ({ productId, reviews, setReviews }) => {
 
       {/* If the user has reviewed, you could show a message */}
       {userHasReviewed && (
-        <div className="text-center text-gray-500 mt-6 bg-brand-bg p-4 rounded-xl border border-secondary-200">
+        <div className="text-center text-text-secondary mt-6 bg-surface-muted/60 p-4 rounded-xl border border-border text-sm">
           <p className="font-medium">You have already submitted a review for this product.</p>
         </div>
       )}

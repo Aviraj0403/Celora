@@ -3,18 +3,20 @@ import { Trash2 } from "lucide-react";
 
 export default function DeleteAccount() {
   return (
-    <div>
-      <h1 className="text-3xl font-bold text-primary-600 mb-6">Delete Account</h1>
-      <p className="text-brand-text mb-6">
+    <div className="max-w-xl">
+      <h1 className="font-serif text-2xl sm:text-3xl font-medium text-brand-text mb-2">Delete Account</h1>
+      <p className="text-text-secondary text-sm mb-6">
         Permanently delete your account and all related data. This action cannot be undone.
       </p>
 
-      <div className="p-6 border border-primary-100 rounded-xl shadow hover:shadow-lg transition duration-300 bg-primary-50 flex flex-col items-center">
-        <Trash2 className="text-primary-500 mb-4" size={36} />
-        <p className="text-brand-text mb-4 text-center">
+      <div className="celora-card p-6 sm:p-8 bg-danger-bg/45 border-danger-border flex flex-col items-center text-center">
+        <div className="w-12 h-12 rounded-full bg-danger-bg border border-danger-border flex items-center justify-center text-danger-text mb-4">
+          <Trash2 size={22} />
+        </div>
+        <p className="text-brand-text text-sm font-medium mb-5">
           Are you sure you want to delete your account?
         </p>
-        <button className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-xl transition">
+        <button className="bg-danger-text hover:opacity-90 text-white px-6 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition">
           Delete Account
         </button>
       </div>

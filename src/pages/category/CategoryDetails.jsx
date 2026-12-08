@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { productPath } from "../../utils/productPath";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { ChevronRight, PackageOpen } from "lucide-react";
 import { getProductsByCategorySlug } from "../../services/productApi"; // Import the new API function
 import ProductCard from "../../components/Product/ProductCard";
 import NotFoundPage from "../PNF/NotFoundPage";
@@ -52,7 +53,28 @@ export default function CategoryDetails() {
   });
 
   if (loading) {
-    return <div role="status" aria-live="polite">Loading products...</div>;
+    return (
+      <section role="status" aria-live="polite" aria-label="Loading products" className="py-8 md:py-12 bg-brand-bg min-h-[70vh]">
+        <div className="celora-container">
+          <div className="h-4 w-36 rounded bg-surface-muted animate-pulse mb-6" />
+          <div className="flex flex-col items-center mb-10">
+            <div className="h-3 w-24 rounded bg-surface-muted animate-pulse mb-2" />
+            <div className="h-9 w-56 rounded bg-surface-muted animate-pulse" />
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <div key={i} className="celora-card overflow-hidden">
+                <div className="aspect-square bg-surface-muted/70 animate-pulse" />
+                <div className="p-3.5 space-y-2">
+                  <div className="h-3.5 w-3/4 rounded bg-surface-muted animate-pulse" />
+                  <div className="h-4 w-1/3 rounded bg-surface-muted animate-pulse" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
   }
 
   // An unknown / mistyped slug (the API returns no category) shows the 404 page instead of an empty shell.
@@ -65,46 +87,61 @@ export default function CategoryDetails() {
   };
 
   return (
-    <section className="py-6 md:py-12 bg-brand-bg min-h-[60vh]">
+    <section className="py-6 md:py-10 bg-brand-bg min-h-[70vh]">
       <GrowthSlot name="categoryPage.seo" categorySlug={categorySlug} />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="celora-container">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-medium text-text-muted">
+          <Link to="/" className="hover:text-primary-600 transition-colors">Home</Link>
+          <ChevronRight size={13} className="text-border-strong shrink-0" />
+          <span className="text-brand-text truncate">{categoryName || categorySlug}</span>
+        </nav>
+
         {/* Heading */}
-        <div className="flex justify-center mb-5 md:mb-10">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary-500 pb-2 border-b-2 border-secondary-200 inline-block text-center">
+        <div className="text-center mb-8 md:mb-10">
+          <p className="celora-eyebrow mb-1.5">Collection</p>
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-brand-text">
             {categoryName || categorySlug}
-          </h2>
+          </h1>
+          <div className="mt-3 mx-auto h-px w-16 bg-border-strong" aria-hidden="true" />
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {products.length === 0 ? (
-            <div>No products found in this category.</div>
-          ) : (
-            products.map((product) => (
+        {products.length === 0 ? (
+          <div className="celora-card py-14 px-6 text-center max-w-md mx-auto">
+            <PackageOpen size={36} strokeWidth={1.5} className="mx-auto text-text-muted mb-3" />
+            <h2 className="font-serif text-2xl font-medium text-brand-text mb-1">No products found</h2>
+            <p className="text-sm text-text-secondary mb-6">There are no items in this category right now.</p>
+            <Link to="/" className="celora-btn-primary text-xs uppercase tracking-wider">Explore Home</Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-5">
+            {products.map((product) => (
               <ProductCard
                 key={product._id}
                 product={product}
                 onProductClick={handleProductClick}
               />
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Pagination */}
         {pagination.totalPages > 1 && (
-          <div className="mt-12 flex justify-center items-center gap-4">
+          <div className="mt-10 flex justify-center items-center gap-3">
             <button
               onClick={() => fetchProducts(currentPage - 1)}
               disabled={currentPage <= 1}
-              className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-md hover:from-primary-600 hover:to-primary-700 disabled:opacity-50 transition-all active:scale-95"
+              className="celora-btn-secondary px-5 py-2.5 text-xs uppercase tracking-wider"
             >
               Previous
             </button>
-            <span className="px-4 py-2 bg-secondary-50 text-brand-text rounded-lg font-semibold shadow-inner">{currentPage} / {pagination.totalPages}</span>
+            <span className="px-4 py-2 bg-surface border border-border text-brand-text rounded-xl text-xs font-semibold tabular-nums">
+              {currentPage} / {pagination.totalPages}
+            </span>
             <button
               onClick={() => fetchProducts(currentPage + 1)}
               disabled={currentPage >= pagination.totalPages}
-              className="px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-md hover:from-primary-600 hover:to-primary-700 disabled:opacity-50 transition-all active:scale-95"
+              className="celora-btn-secondary px-5 py-2.5 text-xs uppercase tracking-wider"
             >
               Next
             </button>

@@ -1,44 +1,82 @@
 import React, { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getProductsByCategorySlug } from "../../services/productApi"; // Adjust path if necessary
-import ProductCard from "../../components/Product/ProductCard"; // Assuming ProductCard is a reusable component
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getProductsByCategorySlug } from "../../services/productApi";
+import ProductCard from "../../components/Product/ProductCard";
 
 export default function RelatedProduct({ categorySlug }) {
   const scrollRef = useRef(null);
 
-  // Fetch related products by category using React Query
   const { data, isLoading, error } = useQuery({
     queryKey: ["relatedProducts", categorySlug],
     queryFn: () => getProductsByCategorySlug(categorySlug, 1, 12),
-    enabled: !!categorySlug, // Ensure query is triggered if categorySlug is available
+    enabled: !!categorySlug,
   });
 
-  // Handle loading and error states
+  const scroll = (dir) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({
+      left: dir === "left" ? -320 : 320,
+      behavior: "smooth",
+    });
+  };
+
   if (isLoading) {
-    return <div>Loading related products...</div>;
+    return (
+      <section className="py-4 w-full">
+        <div className="h-7 w-48 rounded bg-surface-muted animate-pulse mb-6" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="aspect-[4/5] rounded-2xl bg-surface-muted/70 animate-pulse" />
+          ))}
+        </div>
+      </section>
+    );
   }
 
-  if (error) {
-    return <div>Error loading related products</div>;
+  if (error || !data?.products?.length) {
+    return null;
   }
 
   return (
-    <section className="py-10 bg-brand-bg w-full overflow-hidden">
-      <div className="w-full max-w-[100vw]">
-        <h2 className="text-2xl md:text-3xl font-bold text-primary-500 mb-6 text-center">
-          Related Products
-        </h2>
-
-        <div
-          ref={scrollRef}
-          className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth cursor-grab active:cursor-grabbing select-none snap-x snap-mandatory pb-4"
-        >
-          {data?.products?.map((product) => (
-            <div key={product._id} className="snap-start flex-shrink-0 w-[47.5%] md:w-[18%]">
-              <ProductCard product={product} />
-            </div>
-          ))}
+    <section className="py-2 w-full">
+      <div className="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <p className="celora-eyebrow mb-1">Curated Pairing</p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-brand-text leading-tight">
+            You May Also <span className="italic text-primary-600">Like</span>
+          </h2>
         </div>
+
+        <div className="hidden sm:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scroll("left")}
+            aria-label="Scroll left"
+            className="w-9 h-9 rounded-full celora-card flex items-center justify-center text-brand-text hover:text-primary-600"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll("right")}
+            aria-label="Scroll right"
+            className="w-9 h-9 rounded-full celora-card flex items-center justify-center text-brand-text hover:text-primary-600"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-hide scroll-smooth snap-x snap-mandatory pb-2"
+      >
+        {data.products.map((product) => (
+          <div key={product._id} className="snap-start shrink-0 w-[46%] sm:w-[30%] md:w-[22%] lg:w-[19%]">
+            <ProductCard product={product} />
+          </div>
+        ))}
       </div>
     </section>
   );

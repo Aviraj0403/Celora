@@ -68,24 +68,19 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center px-4 py-6 bg-brand-bg font-sans">
-      {/* Soft Theme Background */}
-      <div className="absolute top-0 left-0 w-full h-full z-0 pointer-events-none">
-        <div className="absolute top-[-5%] left-[-5%] w-[30%] h-[30%] bg-primary-100/50 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-secondary-100/50 rounded-full blur-[100px]" />
-      </div>
-
+    <div className="min-h-screen relative flex items-center justify-center px-4 py-8 pb-24 md:pb-10 bg-brand-bg font-sans">
       <div className="relative z-10 w-full max-w-2xl">
         {/* Branding */}
-        <div className="hidden md:block text-center mb-8">
+        <div className="text-center mb-6">
           <BrandMark size="lg" className="inline-flex" />
         </div>
 
-        {/* Elegant Card */}
-        <div className="bg-brand-bg rounded-2xl md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(125,44,95,0.10)] border border-primary-100 px-4 py-6 md:p-12 relative overflow-hidden">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-serif font-bold text-brand-text tracking-tight">Create Account</h1>
-            <p className="mt-1 text-brand-text/60 text-sm">Join Celora and find your own shade</p>
+        {/* Editorial Card */}
+        <div className="celora-card px-5 py-7 sm:p-10 relative overflow-hidden">
+          <div className="text-center mb-7">
+            <p className="celora-eyebrow mb-1.5">Join Celora</p>
+            <h1 className="text-3xl sm:text-4xl font-serif font-medium text-brand-text">Create Account</h1>
+            <p className="mt-1.5 text-text-secondary text-sm">Discover shades tailored to you</p>
           </div>
 
           <div className="space-y-5">
@@ -93,37 +88,37 @@ const SignupPage = () => {
             <button
               onClick={handleGoogle}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-4 bg-brand-bg border border-gray-200 py-3.5 rounded-2xl hover:bg-gray-50 transition-all disabled:opacity-50"
+              className="w-full celora-btn-secondary py-3 text-sm"
             >
               <FcGoogle size={20} />
-              <span className="text-sm font-semibold text-brand-text">Sign up with Google</span>
+              <span>Sign up with Google</span>
             </button>
 
             <div className="flex items-center gap-4">
-              <div className="flex-1 h-px bg-primary-100"></div>
-              <span className="text-xs text-brand-text/55">or sign up with email</span>
-              <div className="flex-1 h-px bg-primary-100"></div>
+              <div className="flex-1 h-px bg-border"></div>
+              <span className="text-xs text-text-muted uppercase tracking-wider">or sign up with email</span>
+              <div className="flex-1 h-px bg-border"></div>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4">
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary-600" size={18} />
                   <input
                     name="userName"
                     type="text"
-                    placeholder="Username"
+                    placeholder="Username *"
                     value={form.userName}
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="celora-input !pl-10 text-sm"
                   />
                 </div>
 
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary-600" size={18} />
                   <input
                     name="firstName"
                     type="text"
@@ -131,12 +126,12 @@ const SignupPage = () => {
                     value={form.firstName}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="celora-input !pl-10 text-sm"
                   />
                 </div>
 
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary-600" size={18} />
                   <input
                     name="lastName"
                     type="text"
@@ -144,74 +139,74 @@ const SignupPage = () => {
                     value={form.lastName}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="celora-input !pl-10 text-sm"
                   />
                 </div>
 
                 <div className="relative group">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary-600" size={18} />
                   <input
                     name="email"
                     type="email"
-                    placeholder="Email Address"
+                    placeholder="Email Address *"
                     value={form.email}
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="celora-input !pl-10 text-sm"
                   />
                 </div>
 
                 <div className="relative group">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary-600" size={18} />
                   <input
                     name="password"
                     type="password"
-                    placeholder="Password"
+                    placeholder="Password *"
                     value={form.password}
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="celora-input !pl-10 text-sm"
                   />
                 </div>
 
                 <div className="relative group">
-                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-300 transition-colors group-focus-within:text-accent" size={20} />
+                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted transition-colors group-focus-within:text-primary-600" size={18} />
                   <input
                     name="phoneNumber"
                     type="tel"
-                    placeholder="Phone No"
+                    placeholder="Phone Number"
                     value={form.phoneNumber}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full h-12 pl-12 pr-4 bg-white border border-primary-200 rounded-xl text-base text-brand-text focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-brand-text/55"
+                    className="celora-input !pl-10 text-sm"
                   />
                 </div>
               </div>
 
-              <p className="text-center text-xs text-gray-500">
+              <p className="text-center text-xs text-text-muted pt-1">
                 By creating an account you agree to our{" "}
-                <Link to="/terms-and-conditions" className="font-semibold text-accent underline">Terms &amp; Conditions</Link>{" "}
+                <Link to="/terms-and-conditions" className="font-medium text-primary-700 underline">Terms &amp; Conditions</Link>{" "}
                 and{" "}
-                <Link to="/privacy-policy" className="font-semibold text-accent underline">Privacy Policy</Link>.
+                <Link to="/privacy-policy" className="font-medium text-primary-700 underline">Privacy Policy</Link>.
               </p>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-accent text-white h-12 rounded-xl font-semibold shadow-lg shadow-primary-100 hover:bg-accent-600 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+                className="w-full celora-btn-primary py-3.5 text-xs uppercase tracking-wider"
               >
-                <span className="text-sm">{isSubmitting ? "Creating account..." : "Create account"}</span>
-                {!isSubmitting && <ChevronRight size={18} />}
+                <span>{isSubmitting ? "Creating account..." : "Create Account"}</span>
+                {!isSubmitting && <ChevronRight size={16} />}
               </button>
             </form>
 
-            <div className="text-center">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-                Already part of the family?{" "}
-                <Link to="/signin" className="text-accent font-black hover:underline underline-offset-4 decoration-2 ml-2 tracking-normal">
-                  Log In
+            <div className="text-center pt-1">
+              <p className="text-xs text-text-secondary">
+                Already have an account?{" "}
+                <Link to="/signin" className="text-primary-700 font-semibold hover:underline ml-1">
+                  Sign In
                 </Link>
               </p>
             </div>
@@ -219,9 +214,9 @@ const SignupPage = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-10 flex flex-col items-center gap-4 opacity-30">
-           <Fingerprint size={20} className="text-primary-400" />
-           <p className="text-[11px] font-black uppercase tracking-[0.5em] text-gray-400">Secure Registration</p>
+        <div className="mt-6 flex items-center justify-center gap-2 text-text-muted">
+          <Fingerprint size={16} className="text-primary-600/60" />
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em]">Secure Registration</p>
         </div>
       </div>
 
