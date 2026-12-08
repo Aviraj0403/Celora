@@ -55,11 +55,11 @@ export default function BestSellPC({ product, onProductClick }) {
     >
       {/* Image Area */}
       <div
-        className="relative aspect-square overflow-hidden bg-surface-muted/45 cursor-pointer"
+        className="relative aspect-square overflow-hidden bg-[#FBF6F4] cursor-pointer"
         onClick={handleProductClick}
       >
         <motion.img
-          src={product.pimage}
+          src={product.pimage || product.image?.[0] || product.thumbnail}
           alt={product.name}
           loading="lazy"
           decoding="async"
@@ -67,115 +67,97 @@ export default function BestSellPC({ product, onProductClick }) {
           height="400"
           animate={{ scale: isHovered ? 1.04 : 1 }}
           transition={{ duration: 0.35 }}
-          className="w-full h-full object-contain p-2.5 sm:p-4"
+          className="w-full h-full object-contain p-2 sm:p-3"
         />
 
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+        <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1 z-10">
           {product.isBestSeller && (
-            <div className="bg-secondary-600 text-white text-[10px] font-semibold px-2.5 py-1 rounded-md shadow-xs uppercase tracking-wider">
+            <div className="bg-secondary-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-xs tracking-wide">
               Bestseller
             </div>
           )}
           {discount > 0 && (
-            <div className="bg-primary-600 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-xs">
+            <div className="bg-primary-600/95 text-white text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-full shadow-xs">
               {discount}% Off
             </div>
           )}
         </div>
 
         {combosOn && product?.isCombo && (
-          <div className="absolute bottom-3 right-3 z-20 rounded-md bg-surface-plum px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white ring-1 ring-secondary/50">
+          <div className="absolute bottom-2.5 right-2.5 z-10 rounded-full bg-surface-plum px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white ring-1 ring-secondary/50">
             Combo
           </div>
         )}
 
         {/* Compact Rating Badge */}
         {product.reviewCount > 0 && product.rating > 0 && (
-        <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 bg-surface/95 backdrop-blur-sm px-2 py-0.5 rounded-full border border-border shadow-xs">
-          <Star size={11} className="fill-secondary-500 text-secondary-500" />
-          <span className="text-[11px] font-semibold text-brand-text leading-none">{product.rating}</span>
-        </div>
+          <div className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-1 bg-surface/95 backdrop-blur-sm px-2 py-0.5 rounded-full border border-border/80 shadow-xs">
+            <Star size={11} className="fill-secondary-500 text-secondary-500" />
+            <span className="text-[11px] font-semibold text-brand-text leading-none">{product.rating}</span>
+          </div>
         )}
 
         {/* Wishlist Icon */}
         <button
           onClick={(e) => { e.stopPropagation(); setWished(!wished); }}
           aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
-          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors border ${
+          className={`absolute top-2.5 right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors border ${
             wished
               ? "bg-primary-50 text-primary-600 border-primary-200"
-              : "bg-surface/90 text-text-muted border-border hover:text-primary-600 hover:border-primary-200"
+              : "bg-surface/90 text-text-muted border-border/80 hover:text-primary-600 hover:border-primary-200"
           }`}
         >
-          <Heart size={14} className={wished ? "fill-primary-600 text-primary-600" : ""} strokeWidth={1.8} />
+          <Heart size={13} className={wished ? "fill-primary-600 text-primary-600" : ""} strokeWidth={1.8} />
         </button>
-
-        {/* Quick Add Overlay */}
-        <AnimatePresence>
-          {isHovered && quantity === 0 && !soldOut && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              className="hidden md:block absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-surface-plum/25 to-transparent"
-            >
-              <button
-                onClick={handleAddToCart}
-                className="w-full bg-surface text-brand-text text-[11px] font-semibold tracking-wider uppercase py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-md border border-border hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-colors"
-              >
-                <ShoppingBag size={14} strokeWidth={1.9} /> Quick Add
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       {/* Info Section */}
-      <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-2 cursor-pointer" onClick={handleProductClick}>
+      <div className="p-2.5 sm:p-3.5 flex flex-col flex-1 cursor-pointer" onClick={handleProductClick}>
         <h3
-          className="font-sans text-[13.5px] font-medium text-brand-text line-clamp-2 leading-snug min-h-[38px] hover:text-primary-600 transition-colors cursor-pointer"
+          className="font-sans text-[13px] sm:text-[13.5px] font-medium text-brand-text line-clamp-2 leading-[1.35] min-h-[36px] group-hover:text-primary-600 transition-colors cursor-pointer"
         >
           {product.name}
         </h3>
 
-        <div className="mt-auto pt-2 border-t border-border/60 flex items-center justify-between gap-2">
-          <div className="flex flex-col">
-            <span className="text-base sm:text-[17px] font-semibold text-brand-text leading-none tabular-nums">₹{activeVariant?.price}</span>
+        <div className="mt-auto pt-2.5 mt-2 border-t border-border/60 flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-1.5 flex-wrap min-w-0">
+            <span className="text-[15px] sm:text-base font-semibold text-brand-text leading-none tabular-nums">₹{activeVariant?.price}</span>
             {activeVariant?.realPrice > activeVariant?.price && (
-              <span className="text-xs text-text-muted line-through mt-1 leading-none tabular-nums">₹{activeVariant?.realPrice}</span>
+              <span className="text-[11px] sm:text-xs text-text-muted line-through leading-none tabular-nums">₹{activeVariant?.realPrice}</span>
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center shrink-0">
             {quantity > 0 ? (
-              <div className="flex items-center bg-surface-muted/70 rounded-lg border border-border h-9 px-1">
+              <div className="flex items-center bg-primary-50/70 rounded-full border border-primary-200 h-8 px-1">
                 <button
                   aria-label="Decrease quantity"
                   onClick={(e) => { e.stopPropagation(); if(quantity <= 1) removeFromCart(product._id, size, color); else updateQuantity(product._id, size, color, quantity - 1); }}
-                  className="w-7 h-full flex items-center justify-center text-text-secondary hover:text-primary-600 transition-colors"
+                  className="w-6 h-full flex items-center justify-center text-primary-700 hover:text-primary-900 transition-colors"
                 >
-                  <Minus size={13} strokeWidth={2.2} />
+                  <Minus size={12} strokeWidth={2.2} />
                 </button>
-                <span className="text-xs font-semibold px-2 tabular-nums text-brand-text">{quantity}</span>
+                <span className="text-xs font-semibold px-1.5 tabular-nums text-brand-text">{quantity}</span>
                 <button
                   aria-label="Increase quantity"
                   onClick={(e) => { e.stopPropagation(); updateQuantity(product._id, size, color, quantity + 1); }}
-                  className="w-7 h-full flex items-center justify-center text-text-secondary hover:text-primary-600 transition-colors"
+                  className="w-6 h-full flex items-center justify-center text-primary-700 hover:text-primary-900 transition-colors"
                 >
-                  <Plus size={13} strokeWidth={2.2} />
+                  <Plus size={12} strokeWidth={2.2} />
                 </button>
               </div>
             ) : soldOut ? (
-              <span className="rounded-lg bg-surface-muted px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider text-text-muted">Out of stock</span>
+              <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-text-muted">Sold out</span>
             ) : (
               <button
                 onClick={handleAddToCart}
                 title="Add to bag"
                 aria-label="Add to bag"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-strong bg-surface text-primary-700 transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-95"
+                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border-strong bg-surface px-2.5 sm:px-3 text-xs font-semibold text-primary-700 transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-95"
               >
-                <ShoppingBag size={16} strokeWidth={1.8} />
+                <ShoppingBag size={13} strokeWidth={1.9} />
+                <span className="hidden sm:inline">Add</span>
               </button>
             )}
           </div>

@@ -29,7 +29,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="px-3 pb-10 sm:px-6 lg:px-5" aria-labelledby="why-celora-heading">
+    <section aria-labelledby="why-celora-heading">
       <div className="relative mx-auto overflow-hidden rounded-[24px] border border-[#e2d3dc] bg-[#f5eae7] px-5 py-7 sm:rounded-[32px] sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
         <div className="mb-7 flex items-center gap-4 sm:mb-10">
           <span className="size-1.5 shrink-0 rounded-full bg-[#a73557]" aria-hidden="true" />

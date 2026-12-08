@@ -56,21 +56,21 @@ export default function CategorySlider() {
   return (
     <section
       id="categories"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-brand-bg px-4 py-8 sm:px-6 sm:py-10"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-brand-bg"
     >
       <div className="mx-auto">
-        <div className="mb-7 text-center sm:mb-9">
+        <div className="mb-4 text-center sm:mb-6">
           <p className="celora-eyebrow inline-flex items-center gap-2 text-secondary-700">
             <Sparkles size={12} strokeWidth={1.8} aria-hidden="true" />
             Shop by Category
           </p>
-          <h2 className="mt-1.5 font-serif text-[28px] font-medium leading-tight text-brand-text sm:text-[38px]">
+          <h2 className="mt-1 font-serif text-[26px] font-medium leading-tight text-brand-text sm:text-[34px]">
             Find What <em className="font-normal text-primary-600">Suits You</em>
           </h2>
-          <div className="mt-3 flex items-center justify-center gap-2.5 text-secondary-500" aria-hidden="true">
-            <span className="h-px w-10 bg-border-strong" />
+          <div className="mt-2.5 flex items-center justify-center gap-2.5 text-secondary-500" aria-hidden="true">
+            <span className="h-px w-8 bg-border-strong" />
             <span className="h-1.5 w-1.5 rounded-full bg-secondary-500" />
-            <span className="h-px w-10 bg-border-strong" />
+            <span className="h-px w-8 bg-border-strong" />
           </div>
         </div>
 
@@ -86,7 +86,7 @@ export default function CategorySlider() {
 
           <div
             ref={scrollRef}
-            className="scrollbar-hide flex cursor-grab select-none gap-3 overflow-x-auto scroll-smooth px-1 pb-2 sm:gap-4 lg:gap-5"
+            className="scrollbar-hide flex cursor-grab select-none gap-3 overflow-x-auto scroll-smooth pb-1 sm:gap-4"
             onMouseDown={handleMouseDown}
             onMouseLeave={handleMouseLeave}
             onMouseUp={handleMouseUp}
@@ -96,8 +96,11 @@ export default function CategorySlider() {
               Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-[158px] w-[130px] shrink-0 animate-pulse rounded-2xl border border-border bg-surface-muted sm:h-[182px] sm:w-[164px]"
-                />
+                  className="w-[126px] shrink-0 animate-pulse overflow-hidden rounded-2xl border border-border bg-surface sm:w-[156px]"
+                >
+                  <div className="aspect-square w-full bg-surface-muted" />
+                  <div className="mx-auto my-2.5 h-3 w-2/3 rounded bg-surface-muted" />
+                </div>
               ))}
 
             {isError && (
@@ -113,20 +116,22 @@ export default function CategorySlider() {
                   type="button"
                   key={cat._id}
                   onClick={() => handleCategoryClick(cat.slug)}
-                  className="celora-card celora-card-interactive group flex h-[158px] w-[130px] shrink-0 flex-col items-center justify-between overflow-hidden px-3 pb-3.5 pt-4 text-center hover:-translate-y-1 sm:h-[182px] sm:w-[164px] sm:px-4 sm:pb-4 sm:pt-5"
+                  className="celora-card celora-card-interactive group flex w-[126px] shrink-0 flex-col overflow-hidden p-0 text-center hover:-translate-y-0.5 sm:w-[156px]"
                 >
-                  <div className="flex min-h-0 w-full flex-1 items-center justify-center rounded-xl bg-surface-muted/60 p-2">
+                  <div className="flex aspect-square w-full items-center justify-center overflow-hidden bg-[#FBF6F4] p-3 sm:p-4">
                     <img
                       src={cat.image?.[0]}
                       alt={cat.name}
-                      className="h-[88px] w-[96px] object-contain transition duration-300 group-hover:scale-105 sm:h-[106px] sm:w-[120px]"
+                      className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
                       loading="lazy"
                       draggable="false"
                     />
                   </div>
-                  <h3 className="mt-2.5 line-clamp-1 font-sans text-xs font-medium text-brand-text transition-colors group-hover:text-primary-600 sm:text-[13px]">
-                    {cat.name}
-                  </h3>
+                  <div className="w-full border-t border-border/60 bg-surface px-2.5 py-2 sm:py-2.5">
+                    <h3 className="line-clamp-1 font-sans text-xs font-medium text-brand-text transition-colors group-hover:text-primary-600 sm:text-[13px]">
+                      {cat.name}
+                    </h3>
+                  </div>
                 </button>
               ))}
           </div>
@@ -141,11 +146,11 @@ export default function CategorySlider() {
           </button>
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-5 text-center">
           <button
             type="button"
             onClick={() => navigate("/categories")}
-            className="celora-btn-secondary rounded-full px-6 py-3 text-xs font-semibold tracking-wide"
+            className="celora-btn-secondary rounded-full !px-5 !py-2.5 text-xs font-semibold tracking-wide"
           >
             <span>View All Categories</span>
             <ArrowRight size={14} aria-hidden="true" />

@@ -85,11 +85,11 @@ export default function BannerSlider() {
         </div>
       </div>
       <div className="hidden md:block border-t border-secondary-200 bg-brand-bg">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-y-6 px-5 py-6 sm:px-10 lg:grid-cols-4 lg:px-12 lg:py-5">
+        <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-y-4 px-6 py-4 lg:grid-cols-4 lg:px-8">
           {serviceBenefits.map(({ icon, title, subtitle }) => (
             <div key={title} className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left lg:border-r lg:border-secondary-200 lg:last:border-r-0">
-              {createElement(icon, { className: "h-7 w-7 sm:h-6 sm:w-6 shrink-0 text-accent", strokeWidth: 1.8 })}
-              <div><p className="text-[12px] sm:text-[11px] font-semibold leading-5 sm:leading-4 text-brand-text">{title}</p><p className="text-[11px] sm:text-[11px] text-brand-text/65 mt-0.5 sm:mt-0">{subtitle}</p></div>
+              {createElement(icon, { className: "h-6 w-6 shrink-0 text-accent", strokeWidth: 1.8 })}
+              <div><p className="text-[12px] sm:text-[11.5px] font-semibold leading-4 text-brand-text">{title}</p><p className="text-[11px] text-brand-text/65 mt-0.5">{subtitle}</p></div>
             </div>
           ))}
         </div>

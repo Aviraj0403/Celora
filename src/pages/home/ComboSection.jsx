@@ -49,13 +49,13 @@ export default function ComboSection({ categorySlug }) {
   return (
     <section
       id="combo-products"
-      className="scroll-mt-24 overflow-x-hidden bg-brand-bg px-4 py-6 sm:px-6 sm:py-8"
+      className="scroll-mt-24 overflow-x-hidden bg-brand-bg"
     >
       <div className="relative mx-auto min-w-0 max-w-full">
-        <div className="mb-5 flex items-end justify-between gap-3">
+        <div className="mb-4 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="celora-eyebrow mb-1">Curated Sets</p>
-            <h2 className="font-serif text-[26px] font-medium leading-tight text-brand-text sm:text-[34px]">
+            <h2 className="font-serif text-[24px] font-medium leading-tight text-brand-text sm:text-[32px]">
               Combo <em className="font-normal text-primary-600">Products</em>
             </h2>
             <p className="mt-1 text-xs text-text-secondary sm:text-sm">
@@ -65,7 +65,7 @@ export default function ComboSection({ categorySlug }) {
 
           <Link
             to="/combos"
-            className="celora-btn-secondary shrink-0 rounded-full !px-4 !py-2 text-xs font-medium"
+            className="celora-btn-secondary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-medium sm:!px-4"
           >
             <span className="sm:hidden">View All</span>
             <span className="hidden sm:inline">View All Combos</span>
@@ -85,7 +85,7 @@ export default function ComboSection({ categorySlug }) {
 
           <div
             ref={carouselRef}
-            className="scrollbar-hide flex max-w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-0.5 pb-3 pt-1 sm:gap-4 lg:gap-5"
+            className="scrollbar-hide flex max-w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-1 pt-0.5 sm:gap-4"
             onMouseEnter={() => {
               isCarouselPaused.current = true;
             }}
@@ -103,7 +103,7 @@ export default function ComboSection({ categorySlug }) {
               Array.from({ length: 5 }).map((_, index) => (
                 <div
                   key={index}
-                  className="basis-[calc((100%_-_12px)/2)] shrink-0 animate-pulse snap-start sm:basis-[42%] md:basis-[30%] lg:basis-[calc((100%_-_80px)/5)]"
+                  className="basis-[calc((100%_-_12px)/2)] shrink-0 animate-pulse snap-start sm:basis-[calc((100%_-_32px)/3)] md:basis-[calc((100%_-_48px)/4)] lg:basis-[calc((100%_-_64px)/5)]"
                 >
                   <div className="aspect-square rounded-2xl bg-surface-muted" />
                   <div className="mt-3 h-3.5 w-3/4 rounded bg-surface-muted" />
@@ -126,7 +126,7 @@ export default function ComboSection({ categorySlug }) {
               products.map((product) => (
                 <div
                   key={product._id}
-                  className="min-w-0 basis-[calc((100%_-_12px)/2)] shrink-0 snap-start sm:basis-[42%] md:basis-[30%] lg:basis-[calc((100%_-_80px)/5)]"
+                  className="min-w-0 basis-[calc((100%_-_12px)/2)] shrink-0 snap-start sm:basis-[calc((100%_-_32px)/3)] md:basis-[calc((100%_-_48px)/4)] lg:basis-[calc((100%_-_64px)/5)]"
                 >
                   <BestSellPC
                     product={product}

@@ -44,7 +44,7 @@ function PromoBannerInner() {
   const moveSlide = (direction) => setCurrent((previous) => (previous + direction + promoBanners.length) % promoBanners.length);
 
   return (
-    <section id="promo-banner" className="bg-brand-bg px-3 py-5 sm:px-6 lg:px-5" aria-label="Celora promotions">
+    <section id="promo-banner" className="bg-brand-bg" aria-label="Celora promotions">
       <div className="relative mx-auto w-full overflow-hidden rounded-xl border border-[#a4769133] bg-[#3a1430] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[#dac09b]"
         role="region" aria-roledescription="carousel" aria-label="Featured promotions"
         onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}

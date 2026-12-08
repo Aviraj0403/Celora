@@ -11,7 +11,7 @@ const routineSteps = [
 
 export default function BeautyHighlightSection() {
   return (
-    <section className="px-3 py-5 sm:px-6 lg:px-5" aria-labelledby="find-your-shade-heading">
+    <section aria-labelledby="find-your-shade-heading">
       <div className="relative isolate overflow-hidden rounded-[24px] bg-accent px-5 py-7 text-[#fff1ee] sm:rounded-[32px] sm:px-9 sm:py-10 lg:px-12 xl:px-16">
         <div className="mb-8 flex items-center justify-between gap-4 border-b border-white/15 pb-5 lg:mb-10">
           <span className="flex items-center gap-2.5 text-[11px] tracking-[.23em] text-[#f0cdd6] sm:text-[11px]"><Palette size={16} strokeWidth={1.3} aria-hidden="true" />THE SHADE EDIT</span>

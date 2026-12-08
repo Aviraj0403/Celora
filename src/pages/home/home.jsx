@@ -44,7 +44,7 @@ function Home() {
       <div className="mx-auto max-w-[1920px]">
         <BannerSlider />
       </div>
-      <div className="mx-auto max-w-[1440px] space-y-6 px-0 pb-14 sm:px-4 md:space-y-10 md:px-6 lg:px-8">
+      <div className="celora-container space-y-7 pb-10 pt-5 sm:space-y-9 sm:pb-12 sm:pt-7 lg:space-y-11">
         <CategorySlider />
         <ComboSection />
         <BestsellerSection />
