@@ -14,7 +14,13 @@ const ReviewTab = ({ productId, reviews, setReviews }) => {
   const mediaRef = useRef([]);
 
   // Check if the user has already submitted a review
-  const userHasReviewed = reviews.some(review => review.user._id === user?.id);
+  const safeReviews = Array.isArray(reviews) ? reviews : [];
+  const currentUserId = user?._id || user?.id;
+  const userHasReviewed =
+    !!currentUserId &&
+    safeReviews.some(
+      (review) => String(review?.user?._id || review?.user?.id || review?.user || "") === String(currentUserId)
+    );
 
   // Photo / video reviews add-on: when the shopper picked media, attach it to the review right after the review is created.
   const setReviewsWithMedia = (updater) => {
@@ -37,7 +43,7 @@ const ReviewTab = ({ productId, reviews, setReviews }) => {
   return (
     <div className="py-6">
       {/* Review List */}
-      <ReviewList reviews={reviews} />
+      <ReviewList reviews={safeReviews} />
 
       {/* Optional photo / video upload (only when the add-on is on) */}
       {ugcOn && user && !userHasReviewed && <MediaPicker onChange={(m) => { mediaRef.current = m; }} />}

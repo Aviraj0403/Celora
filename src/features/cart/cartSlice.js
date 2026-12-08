@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { sameCartLine } from "../../utils/cartVariant";
 
 const initialState = {
   items: [],
@@ -9,13 +10,13 @@ const initialState = {
 
 // Normalize cart item
 const normalizeItem = (item) => ({
-  id: item.id || item.productId,
+  id: String(item.id || item.productId || ""),
   name: item.name,
   image: item.image,
-  price: Number(item.price),
-  quantity: Number(item.quantity),
-  color: item.color,
-  size: item.size,
+  price: Number(item.price) || 0,
+  quantity: Number(item.quantity) || 1,
+  color: item.color || "default",
+  size: item.size || "default",
 });
 
 // Calculate totals for cart
@@ -43,18 +44,16 @@ const cartSlice = createSlice({
       //   }))
       // });
 
-      const existing = state.items.find(
-        (i) => i.id === newItem.id && i.size === newItem.size && i.color === newItem.color
+      const existing = state.items.find((i) =>
+        sameCartLine(i, newItem.id, newItem.size, newItem.color)
       );
 
       if (existing) {
-        // ✅ CRITICAL FIX: REPLACE quantity (don't add)
-        // This ensures consistency between local and backend cart
         existing.quantity = newItem.quantity;
-        // console.log(`✅ Updated: ${newItem.color} - Qty: ${existing.quantity}`);
+        if (newItem.color) existing.color = newItem.color;
+        if (newItem.size) existing.size = newItem.size;
       } else {
         state.items.push(newItem);
-        // console.log(`✅ Added NEW: ${newItem.color} - Qty: ${newItem.quantity}`);
       }
 
       const totals = calculateTotals(state.items);
@@ -65,18 +64,11 @@ const cartSlice = createSlice({
     // Update item quantity
     updateItemQuantity(state, action) {
       const { id, size, color, quantity } = action.payload;
-      
-      // console.log("📝 CartSlice updateItemQuantity:", { id, size, color, quantity });
-      
-      const item = state.items.find(
-        (i) => i.id === id && i.size === size && i.color === color
-      );
-      
+
+      const item = state.items.find((i) => sameCartLine(i, id, size, color));
+
       if (item) {
         item.quantity = quantity;
-        // console.log(`✅ Updated quantity: ${color} - Qty: ${quantity}`);
-      } else {
-        // item no longer in the cart: nothing to update
       }
 
       const totals = calculateTotals(state.items);
@@ -87,12 +79,8 @@ const cartSlice = createSlice({
     // Remove item
     removeItem(state, action) {
       const { id, size, color } = action.payload;
-      
-      // console.log("🗑️ CartSlice removeItem:", { id, size, color });
-      
-      state.items = state.items.filter(
-        (i) => !(i.id === id && i.size === size && i.color === color)
-      );
+
+      state.items = state.items.filter((i) => !sameCartLine(i, id, size, color));
 
       const totals = calculateTotals(state.items);
       state.totalQuantity = totals.totalQuantity;
@@ -115,8 +103,8 @@ const cartSlice = createSlice({
       const backendItems = (action.payload.items || []).map(normalizeItem);
 
       backendItems.forEach((backendItem) => {
-        const existing = state.items.find(
-          (i) => i.id === backendItem.id && i.size === backendItem.size && i.color === backendItem.color
+        const existing = state.items.find((i) =>
+          sameCartLine(i, backendItem.id, backendItem.size, backendItem.color)
         );
 
         if (existing) {

@@ -42,6 +42,15 @@ export const fill = (tpl, vars) => String(tpl || "").replace(/\{(\w+)\}/g, (_, k
 
 /** Card from the API -> the product shape useCartActions().addToCart expects (same as ProductCard: a single `variants` object). */
 export const cardToCartProduct = (c) => ({
-  _id: c._id, name: c.name, slug: c.slug, pimage: c.image, discount: c.discount || 0,
-  variants: { size: c.variant?.size, color: c.variant?.color, price: c.variant?.price, stockQty: c.variant?.stockQty },
+  _id: c._id,
+  name: c.name,
+  slug: c.slug,
+  pimage: c.image,
+  discount: c.discount || 0,
+  variants: {
+    size: c.variant?.size || "default",
+    color: Array.isArray(c.variant?.color) ? (c.variant.color[0] || "default") : (c.variant?.color || "default"),
+    price: c.variant?.price ?? c.price ?? 0,
+    stockQty: c.variant?.stockQty ?? c.stockQty,
+  },
 });

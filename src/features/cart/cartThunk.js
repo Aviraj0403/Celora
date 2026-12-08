@@ -1,6 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { getUserCart, addToCart, updateCartItem, removeCartItem, clearCart as clearCartApi } from "../../services/cartApi";
 import { setCart, mergeCart, clearCart } from "./cartSlice";
+import { sameCartLine } from "../../utils/cartVariant";
 
 // Sync cart after login (Only push missing guest items to the backend)
 export const syncCartOnLogin = createAsyncThunk(
@@ -23,8 +24,8 @@ export const syncCartOnLogin = createAsyncThunk(
       for (const item of localCart) {
         const { id: productId, size, color, quantity } = item;
 
-        const exists = backendItems.find(
-          (i) => i.productId === productId && i.size === size && i.color === color
+        const exists = backendItems.find((i) =>
+          sameCartLine(i, productId, size, color)
         );
 
         if (!exists) {
@@ -33,7 +34,7 @@ export const syncCartOnLogin = createAsyncThunk(
               productId,
               size,
               color,
-              quantity: item.quantity,
+              quantity,
             })
           );
         }

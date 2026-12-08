@@ -31,15 +31,15 @@ const ReviewList = ({ reviews }) => {
           >
             <div className="flex items-start gap-3 mb-3">
               <img
-                src={review.user.avatar || "/favicon.svg"}
-                alt={review.user.userName}
+                src={review?.user?.avatar || "/favicon.svg"}
+                alt={review?.user?.userName || "Customer"}
                 className="w-11 h-11 rounded-full object-cover border border-border-strong bg-surface-muted"
                 loading="lazy"
                 decoding="async"
               />
               <div className="flex-1 min-w-0">
                 <h5 className="font-sans text-sm font-semibold text-brand-text truncate">
-                  {review.user.userName}
+                  {review?.user?.userName || "Customer"}
                 </h5>
                 <div className="flex items-center gap-2 mt-1">
                   <div className="flex items-center gap-0.5">

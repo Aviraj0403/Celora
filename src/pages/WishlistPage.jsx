@@ -1,82 +1,106 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { productPath } from "../utils/productPath";
 import { Heart, Trash2, ShoppingBag, ArrowRight, RefreshCw } from 'lucide-react';
 import { getWishlist } from '../services/walletWishlistApi';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { addToCartThunk } from '../features/cart/cartThunk';
-import { getLocalWishlist, toggleWishlistHelper } from '../utils/wishlistHelper';
+import { useCartActions } from '../hooks/useCartActions';
+import { toast } from '../utils/toast';
+import { getActiveVariant, getProductImage, getVariantColor, getVariantSize } from '../utils/cartVariant';
+import { getLocalWishlist, normalizeWishlistProduct, removeFromWishlistHelper, setLocalWishlist } from '../utils/wishlistHelper';
 
 export default function WishlistPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const { addToCart } = useCartActions();
   const [wishlist, setWishlist] = useState([]);
   const [loading, setLoading] = useState(true);
+  const serverIdsRef = useRef(new Set());
 
-  const fetchWishlistData = async () => {
+  const fetchWishlistData = useCallback(async (showSpinner = false) => {
     try {
-      setLoading(true);
+      if (showSpinner) setLoading(true);
       let apiItems = [];
+      const nextServerIds = new Set();
+
       if (user) {
         try {
           const res = await getWishlist();
           if (res?.success && Array.isArray(res.data?.products)) {
             apiItems = res.data.products;
+            apiItems.forEach((p) => {
+              if (p?._id) nextServerIds.add(String(p._id));
+            });
           }
         } catch (e) {
           console.warn("API Wishlist fetch failed:", e);
         }
       }
-      
+      serverIdsRef.current = nextServerIds;
+
       const localItems = getLocalWishlist();
-      
-      // Merge and deduplicate by _id
+
+      // Merge and deduplicate by _id (preferring fresh server data when available)
       const itemMap = new Map();
-      [...localItems, ...apiItems].forEach((item) => {
-        if (item && typeof item === 'object' && item._id) {
+      [...localItems, ...apiItems].forEach((raw) => {
+        const item = normalizeWishlistProduct(raw);
+        if (item?._id) {
           itemMap.set(item._id, item);
         }
       });
 
-      setWishlist(Array.from(itemMap.values()));
+      const merged = Array.from(itemMap.values());
+      setWishlist(merged);
+      if (user && apiItems.length > 0 && localItems.length === 0) {
+        setLocalWishlist(merged);
+      }
     } catch (err) {
       console.error("Error fetching wishlist:", err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
 
   useEffect(() => {
-    fetchWishlistData();
+    fetchWishlistData(true);
 
     const handleSync = () => {
-      fetchWishlistData();
+      const localItems = getLocalWishlist()
+        .map(normalizeWishlistProduct)
+        .filter(Boolean);
+      setWishlist(localItems);
     };
 
     window.addEventListener('wishlistUpdated', handleSync);
     return () => window.removeEventListener('wishlistUpdated', handleSync);
-  }, [user]);
+  }, [fetchWishlistData]);
 
   const handleRemove = async (product) => {
     try {
-      await toggleWishlistHelper(product, !!user);
-      fetchWishlistData();
+      const onServer = serverIdsRef.current.has(String(product?._id));
+      await removeFromWishlistHelper(product, !!user, onServer);
+      serverIdsRef.current.delete(String(product?._id));
+      setWishlist((prev) => prev.filter((item) => String(item._id) !== String(product._id)));
     } catch (err) {
       console.error("Error removing wishlist item:", err);
     }
   };
 
-  const handleAddToCart = (product) => {
-    const variant = product.variants;
-    dispatch(addToCartThunk({
-      productId: product._id,
-      size: variant?.size || 'Standard',
-      color: Array.isArray(variant?.color) ? variant.color[0] : (variant?.color || 'Standard'),
-      quantity: 1,
-      product
-    }));
+  const handleAddToCart = async (product) => {
+    const activeVariant = getActiveVariant(product);
+    const size = getVariantSize(activeVariant);
+    const color = getVariantColor(activeVariant);
+    const normalizedProduct = {
+      ...product,
+      pimage: getProductImage(product),
+      variants: activeVariant,
+    };
+    const res = await addToCart(normalizedProduct, size, color, 1);
+    if (res?.success) {
+      toast.success(`${product.name || "Item"} added to bag`);
+    } else {
+      toast.error(res?.error || "Could not add item to bag");
+    }
   };
 
   if (loading) {
@@ -126,10 +150,10 @@ export default function WishlistPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {wishlist.map((item) => {
               if (!item || typeof item !== 'object') return null;
-              const variant = item.variants;
+              const variant = getActiveVariant(item);
               const price = variant?.price || item.wholesalePrice || item.price || 0;
               const realPrice = variant?.realPrice || item.mrp;
-              const imageUrl = item.pimage || item.image?.[0] || item.thumbnail || 'https://via.placeholder.com/200';
+              const imageUrl = getProductImage(item);
 
               return (
                 <div key={item._id} className="celora-card celora-card-interactive overflow-hidden flex flex-col justify-between group">

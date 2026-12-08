@@ -99,16 +99,16 @@ export default function AddressSidebar({ isOpen, onClose, refreshAddresses, user
             }));
           } catch (err) {
             console.error(err);
-            alert("Failed to fetch address from location.");
+            toast.error("Failed to fetch address from location.");
           }
         },
         (error) => {
-          alert("Unable to fetch location. Please enable GPS.");
+          toast.error("Unable to fetch location. Please enable GPS.");
           console.error(error);
         }
       );
     } else {
-      alert("Geolocation not supported by your browser.");
+      toast.error("Geolocation not supported by your browser.");
     }
   };
 

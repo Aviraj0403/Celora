@@ -20,6 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { toggleWishlistHelper, isProductInWishlist } from "../../utils/wishlistHelper";
+import { toast } from "../../utils/toast";
 import { useAuth } from "../../context/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { getProductBySlug } from "../../services/productApi";
@@ -92,6 +93,7 @@ export default function ProductDetails() {
   const [mainImg,     setMainImg]     = useState(null);
   const [variant,     setVariant]     = useState(null);
   const [color,       setColor]       = useState(null);
+  const [reviewsList, setReviewsList] = useState([]);
   const [qty]                         = useState(1);
   const [wished,      setWished]      = useState(false);
   const [section,     setSection]     = useState("desc");
@@ -109,7 +111,12 @@ export default function ProductDetails() {
   const product = data?.product;
 
   useEffect(() => {
-    setWished(product?._id ? isProductInWishlist(product._id) : false);
+    const syncWishlist = () => {
+      setWished(product?._id ? isProductInWishlist(product._id) : false);
+    };
+    syncWishlist();
+    window.addEventListener("wishlistUpdated", syncWishlist);
+    return () => window.removeEventListener("wishlistUpdated", syncWishlist);
   }, [product?._id]);
 
   /* auto-hide toast */
@@ -151,12 +158,25 @@ export default function ProductDetails() {
 
   /* init state on product load */
   useEffect(() => {
-    if (product?.pimages?.length && product?.variants?.length) {
-      setVariant(product.variants[0]);
-      setColor(product.variants[0]?.color?.[0] ?? null);
-      const initialImg = product.variants[0]?.images?.length ? product.variants[0].images[0] : product.pimages[0];
-      setMainImg(initialImg);
+    if (!product) {
+      setVariant(null);
+      setColor(null);
+      setMainImg(null);
+      setReviewsList([]);
+      return;
     }
+    const firstVariant = Array.isArray(product.variants) ? (product.variants[0] || null) : (product.variants || null);
+    setVariant(firstVariant);
+    const firstColor = Array.isArray(firstVariant?.color) ? (firstVariant.color[0] ?? null) : (firstVariant?.color || null);
+    setColor(firstColor);
+    const initialImg =
+      (Array.isArray(firstVariant?.images) && firstVariant.images[0]) ||
+      (Array.isArray(product.pimages) && product.pimages[0]) ||
+      (Array.isArray(product.image) && product.image[0]) ||
+      product.pimage ||
+      null;
+    setMainImg(initialImg);
+    setReviewsList(Array.isArray(product.reviews) ? product.reviews : []);
   }, [product]);
 
   /* Meta Pixel ViewContent (no-op unless marketing is enabled) */
@@ -215,7 +235,8 @@ export default function ProductDetails() {
     </div>
   );
 
-  const { name, category, description, variants, pimages, rating, reviewCount, productCode, tags, additionalInfo, reviews } = product;
+  const { name, category, description, variants, pimages, rating, reviewCount, productCode, tags, additionalInfo } = product;
+  const displayReviewCount = reviewsList.length || reviewCount || 0;
 
   const price = variant?.price    ?? 0;
   const mrp   = variant?.realPrice ?? 0;
@@ -231,29 +252,43 @@ export default function ProductDetails() {
   const soldOut = isOutOfStock(product, variant);
   const stockLeft = getStockQty(product, variant);
 
+  const resolvedCardImage =
+    mainImg ||
+    (Array.isArray(pimages) && pimages[0]) ||
+    (Array.isArray(product.image) && product.image[0]) ||
+    product.pimage ||
+    "";
+
   const doAdd = async () => {
     if (soldOut) return;
     // Shade is only required when the variant has shades (perfume, skincare and similar have none)
-    if (!variant || (variant.color?.length > 0 && !color)) return alert("Please select a shade.");
+    if (!variant || (variant.color?.length > 0 && !color)) {
+      toast.error("Please select a shade.");
+      return;
+    }
     const shade = color || "default";
     const r = await addToCart(
-      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color: shade } },
+      { _id: product._id, name, pimage: resolvedCardImage, variants: { price, size: variant.size, color: shade } },
       variant.size, shade, qty
     );
-    if (r.success) setToastMsg("Added to cart!");
-    else alert("Could not add to cart.");
+    if (r?.success) setToastMsg("Added to cart!");
+    else toast.error(r?.error || "Could not add to cart.");
   };
 
   const doBuy = async () => {
     if (soldOut) return;
     // Shade is only required when the variant has shades (perfume, skincare and similar have none)
-    if (!variant || (variant.color?.length > 0 && !color)) return alert("Please select a shade.");
+    if (!variant || (variant.color?.length > 0 && !color)) {
+      toast.error("Please select a shade.");
+      return;
+    }
     const shade = color || "default";
     const r = await addToCart(
-      { _id: product._id, name, pimage: pimages[0], variants: { price, size: variant.size, color: shade } },
+      { _id: product._id, name, pimage: resolvedCardImage, variants: { price, size: variant.size, color: shade } },
       variant.size, shade, qty
     );
-    if (r.success) navigate("/cart");
+    if (r?.success) navigate("/cart");
+    else toast.error(r?.error || "Could not add to cart.");
   };
 
   /* ═══════════════ RENDER ═══════════════ */
@@ -632,14 +667,14 @@ export default function ProductDetails() {
           <GrowthSlot name="productPage.beforeReviews" product={product} />
           {reviewsEnabled && (
             <Collapse
-              title={`Customer Reviews ${reviewCount ? `(${reviewCount})` : ""}`}
+              title={`Customer Reviews ${displayReviewCount ? `(${displayReviewCount})` : ""}`}
               open={section === "reviews"}
               onToggle={() => setSection((s) => (s === "reviews" ? null : "reviews"))}
             >
               <ReviewTab
                 productId={product._id}
-                reviews={reviews}
-                setReviews={(r) => { product.reviews = r; }}
+                reviews={reviewsList}
+                setReviews={setReviewsList}
               />
             </Collapse>
           )}

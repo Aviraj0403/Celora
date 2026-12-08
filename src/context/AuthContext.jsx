@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { clearCart } from "../features/cart/cartSlice";
 import { fetchBackendCart, syncCartOnLogin } from "../features/cart/cartThunk";
 import Axios, { storeToken, clearStoredToken, clearLocalSession } from "../utils/Axios";
+import { syncWishlistOnLogin } from "../utils/wishlistHelper";
 
 // The cached profile (name / email / phone) is PII: keep it only for the lifetime of the tab.
 const USER_CACHE_KEY = 'user_data';
@@ -47,6 +48,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setCartSyncing(false);
     }
+    syncWishlistOnLogin();
   };
 
   useEffect(() => {
@@ -56,6 +58,7 @@ export const AuthProvider = ({ children }) => {
         if (res.data?.data) {
           handleSetUser(res.data.data);
           dispatch(fetchBackendCart()).catch(() => {});
+          syncWishlistOnLogin();
         }
       } catch (error) {
         if (error.response?.status === 401 || error.response?.status === 403) {

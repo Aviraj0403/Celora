@@ -1,51 +1,31 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, Star, Heart, CheckCircle2, Minus, Plus } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { useCartActions } from "../../hooks/useCartActions";
+import React from "react";
+import { motion } from "framer-motion";
+import { ShoppingBag, Star, Heart, Minus, Plus } from "lucide-react";
 import useCombosEnabled from "../../hooks/useCombosEnabled";
-import { isOutOfStock } from "../../utils/stock";
-import { productIdentifier, productPath } from "../../utils/productPath";
+import { useProductCardState } from "../../hooks/useProductCardState";
+import AddedToBagModal from "./AddedToBagModal";
 
 export default function BestSellPC({ product, onProductClick }) {
-  const navigate = useNavigate();
   const combosOn = useCombosEnabled();
-  const { cartItems, addToCart, updateQuantity, removeFromCart } = useCartActions();
-  const [isHovered, setIsHovered] = useState(false);
-  const [wished, setWished] = useState(false);
-
-  const activeVariant = product?.variants;
-  const soldOut = isOutOfStock(product, activeVariant);
-  const size = activeVariant?.size || "default";
-  const color = Array.isArray(activeVariant?.color) ? activeVariant.color[0] : (activeVariant?.color || "default");
-  
-  const [quantity, setQuantity] = useState(0);
-  const [showPopup, setShowPopup] = useState(false);
-
-  useEffect(() => {
-    const item = cartItems.find(
-      (i) => i.id === product._id && i.size === size && i.color === color
-    );
-    setQuantity(item?.quantity || 0);
-  }, [cartItems, size, color, product._id]);
+  const {
+    activeVariant,
+    soldOut,
+    productImage,
+    quantity,
+    wished,
+    isHovered,
+    setIsHovered,
+    showPopup,
+    closePopup,
+    viewBag,
+    handleProductClick,
+    handleToggleWishlist,
+    handleAddToCart,
+    handleDecrement,
+    handleIncrement,
+  } = useProductCardState(product, onProductClick);
 
   const discount = product?.discount || 0;
-
-  const handleProductClick = () => {
-    const identifier = productIdentifier(product);
-    if (onProductClick) onProductClick(identifier);
-    else navigate(productPath(product));
-  };
-
-  const handleAddToCart = async (e) => {
-    if (e) e.stopPropagation();
-    if (soldOut) return;
-    const result = await addToCart(product, size, color, 1);
-    if (result.success) {
-      setShowPopup(true);
-      setTimeout(() => setShowPopup(false), 5000);
-    }
-  };
 
   return (
     <motion.div
@@ -59,7 +39,7 @@ export default function BestSellPC({ product, onProductClick }) {
         onClick={handleProductClick}
       >
         <motion.img
-          src={product.pimage || product.image?.[0] || product.thumbnail}
+          src={productImage}
           alt={product.name}
           loading="lazy"
           decoding="async"
@@ -100,8 +80,10 @@ export default function BestSellPC({ product, onProductClick }) {
 
         {/* Wishlist Icon */}
         <button
-          onClick={(e) => { e.stopPropagation(); setWished(!wished); }}
+          onClick={handleToggleWishlist}
+          title={wished ? "Remove from wishlist" : "Add to wishlist"}
           aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
+          aria-pressed={wished}
           className={`absolute top-2.5 right-2.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors border ${
             wished
               ? "bg-primary-50 text-primary-600 border-primary-200"
@@ -133,7 +115,7 @@ export default function BestSellPC({ product, onProductClick }) {
               <div className="flex items-center bg-primary-50/70 rounded-full border border-primary-200 h-8 px-1">
                 <button
                   aria-label="Decrease quantity"
-                  onClick={(e) => { e.stopPropagation(); if(quantity <= 1) removeFromCart(product._id, size, color); else updateQuantity(product._id, size, color, quantity - 1); }}
+                  onClick={handleDecrement}
                   className="w-6 h-full flex items-center justify-center text-primary-700 hover:text-primary-900 transition-colors"
                 >
                   <Minus size={12} strokeWidth={2.2} />
@@ -141,7 +123,7 @@ export default function BestSellPC({ product, onProductClick }) {
                 <span className="text-xs font-semibold px-1.5 tabular-nums text-brand-text">{quantity}</span>
                 <button
                   aria-label="Increase quantity"
-                  onClick={(e) => { e.stopPropagation(); updateQuantity(product._id, size, color, quantity + 1); }}
+                  onClick={handleIncrement}
                   className="w-6 h-full flex items-center justify-center text-primary-700 hover:text-primary-900 transition-colors"
                 >
                   <Plus size={12} strokeWidth={2.2} />
@@ -165,33 +147,12 @@ export default function BestSellPC({ product, onProductClick }) {
       </div>
 
       {/* Added to Bag Modal */}
-      <AnimatePresence>
-        {showPopup && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 backdrop-blur-sm bg-surface-plum/45"
-          >
-            <motion.div
-              initial={{ scale: 0.94, y: 8 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.94, y: 8 }}
-              className="bg-surface rounded-2xl p-6 sm:p-7 shadow-2xl max-w-sm w-full text-center border border-border"
-            >
-              <div className="w-14 h-14 rounded-full bg-success-bg text-success-text border border-success-border flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 size={26} strokeWidth={1.8} />
-              </div>
-              <h4 className="font-serif text-2xl font-medium text-brand-text mb-1.5 leading-tight">Added to Bag</h4>
-              <p className="text-sm text-text-secondary mb-6 px-2 line-clamp-2">"{product.name}" has been added to your bag.</p>
-              <div className="flex gap-3 w-full">
-                <button onClick={() => navigate("/cart")} className="flex-1 celora-btn-primary h-11 text-xs uppercase tracking-wider">View Bag</button>
-                <button onClick={() => setShowPopup(false)} className="flex-1 celora-btn-secondary h-11 text-xs uppercase tracking-wider">Continue</button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AddedToBagModal
+        open={showPopup}
+        productName={product?.name}
+        onViewBag={viewBag}
+        onClose={closePopup}
+      />
     </motion.div>
   );
 }

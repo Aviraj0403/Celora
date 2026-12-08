@@ -19,6 +19,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { isOutOfStock } from "../utils/stock";
 import { track } from "../marketing/api";
+import { getActiveVariant, getProductImage, sameCartLine } from "../utils/cartVariant";
 
 export const useCartActions = () => {
   const dispatch = useDispatch();
@@ -29,14 +30,8 @@ export const useCartActions = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // 🔧 FIX: Include color parameter in findCartItem
   const findCartItem = (productId, size, color) =>
-    cartItems.find(
-      (item) =>
-        item.id === productId &&
-        item.size === size &&
-        item.color === color
-    );
+    cartItems.find((item) => sameCartLine(item, productId, size, color));
 
   const handleAction = async (actionCallback) => {
     setLoading(true);
@@ -45,8 +40,9 @@ export const useCartActions = () => {
       const result = await actionCallback();
       return result;
     } catch (err) {
-      setError(err.message || err);
-      return { success: false, error: err.message || err };
+      const msg = err?.response?.data?.message || err?.message || "Cart action failed";
+      setError(msg);
+      return { success: false, error: msg };
     } finally {
       setLoading(false);
     }
@@ -56,22 +52,18 @@ export const useCartActions = () => {
     await handleAction(() => dispatch(syncCartOnLogin()).unwrap());
   };
 
-  // ⭐ Add to Cart - FIXED
-  const addToCart = async (product, size, color, quantity = 1) => {
-    if (isOutOfStock(product, product?.variants)) {
+  const addToCart = async (product, size = "default", color = "default", quantity = 1) => {
+    const activeVariant = getActiveVariant(product);
+    if (isOutOfStock(product, activeVariant)) {
       return { success: false, error: "This item is out of stock." };
     }
-    const existingItem = findCartItem(product._id, size, color);
-    const newQty = (existingItem?.quantity || 0) + quantity;
-
-    // console.log("🛒 Add to Cart:", {
-    //   productId: product._id,
-    //   size,
-    //   color,
-    //   quantity,
-    //   existingQty: existingItem?.quantity,
-    //   newQty
-    // });
+    const resolvedSize = size || activeVariant?.size || "default";
+    const resolvedColor = Array.isArray(color) ? (color[0] || "default") : (color || "default");
+    const existingItem = findCartItem(product._id, resolvedSize, resolvedColor);
+    const prevQty = existingItem?.quantity || 0;
+    const newQty = prevQty + quantity;
+    const unitPrice = Number(activeVariant?.price ?? product?.price ?? 0);
+    const image = getProductImage(product);
 
     const addItemAction = async () => {
       // Optimistically update local cart
@@ -79,35 +71,43 @@ export const useCartActions = () => {
         addItem({
           id: product._id,
           name: product.name,
-          image: product.pimage,
-          size,
-          color,
-          price: product.variants?.price || 0,
+          image,
+          size: existingItem?.size || resolvedSize,
+          color: existingItem?.color || resolvedColor,
+          price: unitPrice,
           quantity: newQty,
         })
       );
 
-      // If authenticated, sync with backend
+      // If authenticated, sync delta quantity with backend (backend $inc adds `quantity`, not `newQty`)
       if (isAuthenticated) {
-        await dispatch(
-          addToCartThunk({
-            productId: product._id,
-            size,
-            color,
-            quantity: newQty
-          })
-        ).unwrap();
+        try {
+          await dispatch(
+            addToCartThunk({
+              productId: product._id,
+              size: existingItem?.size || resolvedSize,
+              color: existingItem?.color || resolvedColor,
+              quantity,
+            })
+          ).unwrap();
+        } catch (err) {
+          if (prevQty > 0) {
+            dispatch(updateItemQuantity({ id: product._id, size: existingItem?.size || resolvedSize, color: existingItem?.color || resolvedColor, quantity: prevQty }));
+          } else {
+            dispatch(removeItem({ id: product._id, size: resolvedSize, color: resolvedColor }));
+          }
+          throw err;
+        }
       }
 
       try {
-        const unit = Number(product.variants?.price) || 0;
         track("AddToCart", {
-          value: unit * quantity,
+          value: unitPrice * quantity,
           currency: "INR",
           content_ids: [String(product._id)],
           content_type: "product_group",
           content_name: product.name,
-          contents: [{ id: String(product._id), quantity, item_price: unit }],
+          contents: [{ id: String(product._id), quantity, item_price: unitPrice }],
           num_items: quantity,
         });
       } catch { /* marketing must never block the cart */ }
@@ -118,19 +118,29 @@ export const useCartActions = () => {
     return handleAction(addItemAction);
   };
 
-  // ⭐ Update Quantity - FIXED
   const updateQuantity = async (productId, size, color, quantity) => {
     if (quantity < 1) return;
+    const existingItem = findCartItem(productId, size, color);
+    const prevQty = existingItem?.quantity;
+    const resolvedSize = existingItem?.size || size || "default";
+    const resolvedColor = existingItem?.color || color || "default";
 
     const updateQtyAction = async () => {
       // Optimistically update local cart
-      dispatch(updateItemQuantity({ id: productId, size, color, quantity }));
+      dispatch(updateItemQuantity({ id: productId, size: resolvedSize, color: resolvedColor, quantity }));
 
       // If authenticated, sync with backend
       if (isAuthenticated) {
-        await dispatch(
-          updateCartItemThunk({ productId, size, color, quantity })
-        ).unwrap();
+        try {
+          await dispatch(
+            updateCartItemThunk({ productId, size: resolvedSize, color: resolvedColor, quantity })
+          ).unwrap();
+        } catch (err) {
+          if (prevQty != null) {
+            dispatch(updateItemQuantity({ id: productId, size: resolvedSize, color: resolvedColor, quantity: prevQty }));
+          }
+          throw err;
+        }
       }
 
       return { success: true };
@@ -148,17 +158,27 @@ export const useCartActions = () => {
     []
   );
 
-  // ⭐ Remove Item - FIXED
   const removeFromCart = async (productId, size, color) => {
+    const existingItem = findCartItem(productId, size, color);
+    const resolvedSize = existingItem?.size || size || "default";
+    const resolvedColor = existingItem?.color || color || "default";
+
     const removeItemAction = async () => {
       // Optimistically remove item from local cart
-      dispatch(removeItem({ id: productId, size, color }));
+      dispatch(removeItem({ id: productId, size: resolvedSize, color: resolvedColor }));
 
       // If authenticated, remove from backend
       if (isAuthenticated) {
-        await dispatch(
-          removeFromCartThunk({ productId, size, color })
-        ).unwrap();
+        try {
+          await dispatch(
+            removeFromCartThunk({ productId, size: resolvedSize, color: resolvedColor })
+          ).unwrap();
+        } catch (err) {
+          if (existingItem) {
+            dispatch(addItem(existingItem));
+          }
+          throw err;
+        }
       }
 
       return { success: true };
