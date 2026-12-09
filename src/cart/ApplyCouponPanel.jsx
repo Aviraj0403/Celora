@@ -1,154 +1,165 @@
-import React, { useState, useEffect } from "react";
-import { X, Check, AlertCircle } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { X, Check, AlertCircle, Tag } from "lucide-react";
 import { getActiveOffers, applyDiscount } from "../services/offerApi";
+import { formatINR } from "../utils/money";
 
+// Coupon drawer used by the cart and the checkout page.
+// Rendered in a portal above the header / bottom nav / chat widgets, with a backdrop, Esc-to-close and
+// body scroll lock. Bottom sheet on phones, right-hand drawer from `sm` up.
 export default function ApplyCouponPanel({ isOpen, onClose, onApply, appliedCoupon, totalAmount }) {
-  const [coupon, setCoupon] = useState("");    
-  const [error, setError] = useState(null); // Error handling
-  const [offers, setOffers] = useState([]); // List of active offers
-  const [loading, setLoading] = useState(true); // Loading state for fetching offers
-  useEffect(() => {
-    const fetchOffers = async () => {
-      try {
-        const activeOffers = await getActiveOffers(); // Fetch active offers
-        setOffers(activeOffers);
-      } catch (error) {
-        console.error("Failed to fetch offers", error);
-        setError("Failed to load offers.");
-      } finally {
-        setLoading(false);
-      }
-    };
+  const [code, setCode] = useState("");
+  const [error, setError] = useState(null);
+  const [offers, setOffers] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const closeRef = useRef(null);
 
-    if (isOpen) {
-      fetchOffers();
-      setError(null); // Clear any previous errors when panel opens
-    }
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    let cancelled = false;
+    setError(null);
+    setLoading(true);
+    getActiveOffers()
+      .then((list) => { if (!cancelled) setOffers(Array.isArray(list) ? list : []); })
+      .catch(() => { if (!cancelled) { setOffers([]); setError("Could not load offers. You can still enter a code."); } })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
   }, [isOpen]);
 
-  const handleApply = async (code, offerName = "") => {
-    if (code.trim() !== "") {
-      setLoading(true);  // Show loading state
+  // Esc closes; page behind does not scroll while the drawer is open.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") onClose?.(); };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen, onClose]);
 
-      try {
-        const discountResult = await applyDiscount(totalAmount, code);
-        // console.log("Discount Result:", discountResult); // Debugging the result
-        if (discountResult) {
-          onApply(discountResult, code, offerName || code);
-        } else {
-          setError("Invalid coupon code or error applying discount.");
-        }
-      } catch (error) {
-        console.error("Error applying discount:", error);
-        setError("An error occurred while applying the coupon.");
-      } finally {
-        setLoading(false);  // Hide loading state after the request
-      }
-    } else {
-      setError("Please enter a coupon code.");
+  if (!isOpen || typeof document === "undefined") return null;
+
+  const handleApply = async (rawCode, offer = null) => {
+    const value = String(rawCode || "").trim();
+    if (!value) { setError("Please enter a coupon code."); return; }
+    setApplying(true);
+    setError(null);
+    try {
+      const result = await applyDiscount(Number(totalAmount) || 0, value);
+      if (!result) { setError("This coupon is not valid right now."); return; }
+      onApply?.(result, value, offer);
+    } catch (err) {
+      setError(err?.response?.data?.message || "This coupon is not valid for your order.");
+    } finally {
+      setApplying(false);
     }
   };
 
-  return (
-    <div
-      className={`fixed right-0 top-0 z-[200] h-full w-full bg-surface border-l border-border shadow-[-15px_0_45px_rgba(42,26,36,0.18)] sm:w-96 transform transition-transform duration-300 flex flex-col ${
-        isOpen ? "translate-x-0" : "translate-x-full"
-      }`}
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between bg-surface-plum p-5 text-white shrink-0">
-        <div>
-          <h2 className="font-serif text-xl font-medium text-white">Coupons &amp; Offers</h2>
-          <p className="mt-0.5 text-[11px] text-white/70">Save more on your order</p>
-        </div>
-        <button
-          onClick={onClose}
-          aria-label="Close offers drawer"
-          className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
-        >
-          <X size={18} />
-        </button>
-      </div>
+  const minOk = (o) => !(Number(o.minOrderAmount) > 0) || Number(totalAmount) >= Number(o.minOrderAmount);
 
-      {/* Content */}
-      <div className="flex flex-col gap-4 overflow-y-auto p-5 flex-1">
-        {appliedCoupon ? (
-          <div className="flex flex-col items-center gap-3 py-8 text-center">
-            <div className="w-12 h-12 rounded-full bg-success-bg border border-success-border text-success-text flex items-center justify-center">
-              <Check size={24} />
-            </div>
-            <p className="text-sm text-success-text font-semibold">
-              Coupon "{appliedCoupon}" Applied Successfully!
-            </p>
-            <button
-              onClick={onClose}
-              className="mt-2 celora-btn-primary px-6 text-xs uppercase tracking-wider"
-            >
-              Done
-            </button>
+  return createPortal(
+    <div className="fixed inset-0 z-[400]" role="dialog" aria-modal="true" aria-label="Coupons and offers">
+      <button
+        type="button"
+        aria-label="Close coupons"
+        tabIndex={-1}
+        onClick={onClose}
+        className="absolute inset-0 h-full w-full cursor-default bg-[#2A1A24]/55"
+      />
+      <div className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col overflow-hidden rounded-t-2xl border border-border bg-surface shadow-[0_-12px_40px_rgba(42,26,36,0.22)] sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-96 sm:rounded-none sm:border-y-0 sm:border-r-0">
+        <div className="flex shrink-0 items-center justify-between bg-surface-plum p-5 text-white">
+          <div>
+            <h2 className="font-serif text-xl font-medium text-white">Coupons &amp; Offers</h2>
+            <p className="mt-0.5 text-[11px] text-white/70">Save more on your order</p>
           </div>
-        ) : (
-          <>
-            {error && (
-              <div className="flex items-center gap-2 rounded-xl border border-danger-border bg-danger-bg p-3 text-xs font-medium text-danger-text">
-                <AlertCircle size={17} className="shrink-0" />
-                <span>{error}</span>
-              </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close coupons"
+            className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-5 pb-8">
+          {appliedCoupon && (
+            <div className="flex items-center gap-3 rounded-xl border border-success-border bg-success-bg p-3.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-success-text"><Check size={16} /></span>
+              <p className="text-sm font-semibold text-success-text">"{appliedCoupon}" is applied</p>
+            </div>
+          )}
+
+          {error && (
+            <div className="flex items-center gap-2 rounded-xl border border-danger-border bg-danger-bg p-3 text-xs font-medium text-danger-text" role="alert">
+              <AlertCircle size={17} className="shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => { e.preventDefault(); handleApply(code); }}
+          >
+            <input
+              type="text"
+              value={code}
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              placeholder="Enter coupon code"
+              aria-label="Coupon code"
+              autoCapitalize="characters"
+              className="celora-input min-w-0 flex-1 text-sm"
+            />
+            <button type="submit" disabled={applying} className="celora-btn-primary shrink-0 px-4 text-xs uppercase tracking-wider disabled:opacity-60">
+              {applying ? "..." : "Apply"}
+            </button>
+          </form>
+
+          <div className="flex flex-col gap-3">
+            <p className="celora-eyebrow">Available offers</p>
+            {loading && <p className="text-sm text-text-muted">Loading offers...</p>}
+            {!loading && offers.length === 0 && (
+              <p className="text-sm text-text-secondary">No offers are running right now.</p>
             )}
-
-            <p className="text-xs leading-relaxed text-text-secondary">
-              Enter your coupon code or choose one of our active offers:
-            </p>
-
-            {/* Custom Coupon Input */}
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={coupon}
-                onChange={(e) => setCoupon(e.target.value)}
-                placeholder="Enter coupon code"
-                className="celora-input flex-1 text-sm"
-              />
-              <button
-                onClick={() => handleApply(coupon)}
-                className="celora-btn-primary px-4 text-xs uppercase tracking-wider shrink-0"
-              >
-                Apply
-              </button>
-            </div>
-
-            {/* Loading State */}
-            {loading && <p className="text-text-muted text-sm mt-2">Loading offers...</p>}
-
-            {/* Active Offers Section */}
-            <div className="mt-2 flex flex-col gap-3">
-              {!loading && offers.length === 0 ? (
-                <p className="text-text-secondary text-sm">No active offers available.</p>
-              ) : (
-                offers.map((offer) => (
-                  <div
-                    key={offer._id}
-                    className="relative flex cursor-pointer items-center justify-between gap-3 celora-card celora-card-interactive p-4"
-                    onClick={() => handleApply(offer.code, offer.name)}
-                  >
-                    <div className="flex flex-col min-w-0">
-                      <span className="text-sm font-semibold tracking-wider text-primary-700 uppercase">
-                        {offer.code}
+            {offers.map((offer) => {
+              const ok = minOk(offer);
+              const isApplied = appliedCoupon && appliedCoupon === offer.code;
+              return (
+                <div key={offer._id || offer.code} className={`celora-card flex items-center justify-between gap-3 p-4 ${ok ? "" : "opacity-70"}`}>
+                  <div className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-primary-700">
+                      <Tag size={14} className="shrink-0" /> {offer.code}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-text-secondary">
+                      {offer.name ? `${offer.name} — ` : ""}{offer.discountPercentage}% off
+                      {Number(offer.maxDiscountAmount) > 0 ? ` (up to ${formatINR(offer.maxDiscountAmount, { whole: true })})` : ""}
+                    </span>
+                    {Number(offer.minOrderAmount) > 0 && (
+                      <span className={`mt-0.5 block text-[11px] ${ok ? "text-text-muted" : "text-danger-text"}`}>
+                        {ok ? "" : "Add more items — "}Min order {formatINR(offer.minOrderAmount, { whole: true })}
                       </span>
-                      <span className="text-text-secondary text-xs mt-0.5 line-clamp-2">
-                        {offer.name} — {offer.discountPercentage}% off
-                      </span>
-                    </div>
-                    <button className="rounded-lg bg-primary-50 border border-primary-200 px-3 py-1.5 text-xs font-semibold text-primary-700 transition hover:bg-primary-600 hover:text-white shrink-0">
-                      Apply
-                    </button>
+                    )}
                   </div>
-                ))
-              )}
-            </div>
-          </>
-        )}
+                  <button
+                    type="button"
+                    disabled={!ok || applying || isApplied}
+                    onClick={() => handleApply(offer.code, offer)}
+                    className="shrink-0 rounded-lg border border-primary-200 bg-primary-50 px-3.5 py-2 text-xs font-semibold text-primary-700 transition hover:bg-primary-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {isApplied ? "Applied" : "Apply"}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

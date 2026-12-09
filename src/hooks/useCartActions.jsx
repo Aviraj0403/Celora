@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import debounce from "lodash.debounce";
 
 import {
@@ -23,7 +23,12 @@ import { getActiveVariant, getProductImage, sameCartLine } from "../utils/cartVa
 
 export const useCartActions = () => {
   const dispatch = useDispatch();
-  const { items: cartItems } = useSelector((state) => state.cart);
+  const rawItems = useSelector((state) => state.cart?.items);
+  // A stale/malformed persisted cart must never crash the cart page.
+  const cartItems = useMemo(
+    () => (Array.isArray(rawItems) ? rawItems.filter((i) => i && typeof i === "object") : []),
+    [rawItems]
+  );
   const { user } = useAuth();
   const isAuthenticated = !!user;
 

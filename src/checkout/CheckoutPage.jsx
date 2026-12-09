@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation, useNavigate, Link, Navigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { AlertTriangle, Info } from "lucide-react";
+import { AlertTriangle, Info, Tag, X as XIcon } from "lucide-react";
+import ApplyCouponPanel from "../cart/ApplyCouponPanel";
+import useStoreModule from "../hooks/useStoreModule";
 import { useAuth } from "../context/AuthContext";
 import { toast } from "../utils/toast";
 import axios from "../utils/Axios";
@@ -80,7 +82,10 @@ export default function CheckoutPage() {
   // come through router state (both are advisory - the server re-prices everything).
   const cartItems = useSelector((state) => state.cart.items);
   const cartEstimate = Number(location.state?.grandTotal);
-  const discountCode = location.state?.appliedCoupon?.code || null;
+  // Coupon can be carried over from the cart or picked here; the server validates and prices it in the quote.
+  const [discountCode, setDiscountCode] = useState(location.state?.appliedCoupon?.code || null);
+  const [couponOpen, setCouponOpen] = useState(false);
+  const { enabled: offersEnabled } = useStoreModule("offers");
 
   // Flag to stop recovery from firing while the payment handler is already running
   const isHandlingPayment = useRef(false);
@@ -1069,6 +1074,28 @@ export default function CheckoutPage() {
             )}
           </div>
 
+          {offersEnabled && (
+            <div className="mb-4">
+              {discountCode ? (
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg p-3">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-success-text">Coupon applied</p>
+                    <p className="truncate text-sm font-semibold text-brand-text">{discountCode}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button type="button" onClick={() => setCouponOpen(true)} className="rounded-lg px-2.5 py-2 text-xs font-semibold text-primary-700 hover:bg-white/60">Change</button>
+                    <button type="button" aria-label="Remove coupon" onClick={() => setDiscountCode(null)} className="grid h-9 w-9 place-items-center rounded-full text-text-muted hover:bg-white/60 hover:text-danger-text"><XIcon size={16} /></button>
+                  </div>
+                </div>
+              ) : (
+                <button type="button" onClick={() => setCouponOpen(true)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-dashed border-primary-300 bg-primary-50/60 px-4 py-3 text-left transition hover:bg-primary-50">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-primary-700"><Tag size={16} /> Apply coupon / view offers</span>
+                  <span className="text-xs font-semibold text-primary-700">View</span>
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="space-y-3 text-sm">
             {summaryLines.map((line, idx) => (
               <div key={`${line.productId}-${line.size}-${idx}`} className="flex justify-between gap-3 text-brand-text">
@@ -1118,6 +1145,15 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
+      {offersEnabled && (
+        <ApplyCouponPanel
+          isOpen={couponOpen}
+          onClose={() => setCouponOpen(false)}
+          onApply={(_res, code) => { setDiscountCode(code); setCouponOpen(false); }}
+          appliedCoupon={discountCode}
+          totalAmount={Number(quote?.subtotal) || orderItems.reduce((a, i) => a + (Number(i.price) || 0) * (Number(i.quantity) || 0), 0)}
+        />
+      )}
     </div>
   );
 }

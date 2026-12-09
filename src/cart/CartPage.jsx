@@ -87,19 +87,17 @@ export default function CartPage() {
   };
 
   // Handle applying a coupon
-  const handleCouponApply = (response, code) => {
-    const { offerDetails } = response;
-
-    // Update coupon state with the offer details
+  const handleCouponApply = (response, code, offer) => {
+    // Server reply shape can vary; fall back to the offer card the shopper picked.
+    const d = response?.offerDetails || response?.offer || {};
     setCoupon({
       applied: true,
       code,
-      name: offerDetails.name,
-      discountPercentage: offerDetails.discountPercentage,
-      maxDiscountAmount: offerDetails.maxDiscountAmount,
+      name: d.name || offer?.name || '',
+      discountPercentage: Number(d.discountPercentage ?? offer?.discountPercentage) || null,
+      maxDiscountAmount: Number(d.maxDiscountAmount ?? offer?.maxDiscountAmount) || null,
     });
-
-    setCouponOpen(false); // Close panel after successful application
+    setCouponOpen(false);
   };
 
   // Handle removing the applied coupon
@@ -196,8 +194,8 @@ export default function CartPage() {
                       {item.name}
                     </h2>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {item.size && <span className="rounded-md bg-surface-muted px-2 py-0.5 text-[11px] text-text-secondary">Size: {item.size}</span>}
-                      {item.color && !/^(default|standard)$/i.test(item.color) && <span className="rounded-md bg-surface-muted px-2 py-0.5 text-[11px] text-text-secondary">Shade: {item.color}</span>}
+                      {typeof item.size === "string" && item.size && <span className="rounded-md bg-surface-muted px-2 py-0.5 text-[11px] text-text-secondary">Size: {item.size}</span>}
+                      {typeof item.color === "string" && item.color && !/^(default|standard)$/i.test(item.color) && <span className="rounded-md bg-surface-muted px-2 py-0.5 text-[11px] text-text-secondary">Shade: {item.color}</span>}
                     </div>
                     <p className="mt-2 font-semibold text-sm text-primary-700 tabular-nums">
                       {formatINR(item.price)}

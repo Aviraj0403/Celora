@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { rememberViewed } from "../../utils/recentlyViewed";
 import { productPath } from "../../utils/productPath";
 import GrowthSlot from "../../growth/GrowthSlot";
 import useStoreModule from "../../hooks/useStoreModule";
@@ -118,6 +119,11 @@ export default function ProductDetails() {
     window.addEventListener("wishlistUpdated", syncWishlist);
     return () => window.removeEventListener("wishlistUpdated", syncWishlist);
   }, [product?._id]);
+
+  /* remember it for the "Recently viewed" rail on the home page */
+  useEffect(() => {
+    if (product?._id) rememberViewed(product);
+  }, [product]);
 
   /* auto-hide toast */
   useEffect(() => {

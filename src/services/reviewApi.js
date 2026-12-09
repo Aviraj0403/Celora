@@ -18,12 +18,10 @@ export const updateReview = (reviewId, reviewData) => {
 };
 
 // Delete a review
-export const deleteReview = (reviewId) => {
-  return Axios.delete(`/reviews/deleteReview/${reviewId}`);
+export const deleteReview = (productId, reviewId) => {
+  return Axios.delete(`/reviews/${productId}/deleteReview/${reviewId}`);
 };
-// Get all reviews made by the logged-in user (paginated)
-export const getUserReviews = (page = 1, limit = 10) => {
-  return Axios.get('/reviews/getUserReviews', {
-    params: { page, limit },
-  });
+// All reviews written by the signed-in customer, newest first (includes ones still awaiting approval)
+export const getUserReviews = () => {
+  return Axios.get('/reviews/my');
 };

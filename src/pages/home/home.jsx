@@ -10,6 +10,9 @@ import ComboSection from "./ComboSection";
 import BeautyHighlightSection from "./BeautyHighlightSection";
 import FloatingNewArrival from "./FloatingNewArrival";
 import WhyChooseUs from "./WhyChooseUs";
+import Reveal from "../../components/Reveal";
+import OffersStrip from "./OffersStrip";
+import RecentlyViewed from "./RecentlyViewed";
 import usePageMeta from "../../hooks/usePageMeta";
 
 function Home() {
@@ -54,12 +57,14 @@ function Home() {
       {/* Category & Merchandising Rails */}
       <div className="celora-container space-y-8 pb-10 pt-6 sm:space-y-10 sm:pb-12 sm:pt-8 lg:space-y-12">
         <CategorySlider />
-        <BestsellerSection />
-        <PromoBanner />
-        <HomeNewArrivals />
-        <ComboSection />
-        <WhyChooseUs />
-        <BeautyHighlightSection />
+        <Reveal><OffersStrip /></Reveal>
+        <Reveal><BestsellerSection /></Reveal>
+        <Reveal><PromoBanner /></Reveal>
+        <Reveal><HomeNewArrivals /></Reveal>
+        <Reveal><RecentlyViewed /></Reveal>
+        <Reveal><ComboSection /></Reveal>
+        <Reveal><WhyChooseUs /></Reveal>
+        <Reveal><BeautyHighlightSection /></Reveal>
       </div>
     </div>
   );
