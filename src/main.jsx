@@ -14,6 +14,12 @@ import { Toaster } from 'react-hot-toast';
 import { cleanupStalePaymentData } from './utils/paymentStorage';
 import { queryClient } from './utils/ReactQueryClient';
 import BrandLoader from './components/BrandLoader.jsx';
+import { reloadOnce } from './utils/chunkReload';
+
+// Vite fires this when a lazy page file is gone (a new deploy replaced it): fetch the new build once.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadOnce()) event.preventDefault();
+});
 
 // Drop any payment/shipping-address data left over from an abandoned checkout (>15 min old).
 cleanupStalePaymentData();

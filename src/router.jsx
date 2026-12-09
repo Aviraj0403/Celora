@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
+import RouteError from "./pages/PNF/RouteError";
 import Layout from "./Layout.jsx";
 import BrandLoader from "./components/BrandLoader.jsx";
 import Home from "./pages/home/home.jsx";
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
       { path: "/signin", element: <SignInPage /> },
