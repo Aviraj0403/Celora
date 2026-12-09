@@ -12,6 +12,7 @@ const OPTIONS = [
 const TrackOrder = () => {
   const [searchType, setSearchType] = useState("orderId"); // orderId or awb
   const [searchValue, setSearchValue] = useState("");
+  const [phone, setPhone] = useState("");
   const [order, setOrder] = useState(null);
   const [trackingData, setTrackingData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -36,6 +37,11 @@ const TrackOrder = () => {
     if (e) e.preventDefault();
     const value = searchValue.trim();
     if (!value) return;
+    const digits = phone.replace(/\D/g, "").slice(-10);
+    if (searchType === "orderId" && digits.length < 10) {
+      setError("Enter the 10-digit phone number used on the order.");
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -43,9 +49,9 @@ const TrackOrder = () => {
     setTrackingData(null);
 
     try {
-      const response = await Axios.get(
-        searchType === "orderId" ? `/shipping/order/${encodeURIComponent(value)}` : `/shipping/track/${encodeURIComponent(value)}`,
-      );
+      const response = searchType === "orderId"
+        ? await Axios.post("/orders/track-public", { orderId: value, phone: digits })
+        : await Axios.get(`/shipping/track/${encodeURIComponent(value)}`);
 
       if (response.data) {
         setOrder(response.data.order);
@@ -102,12 +108,27 @@ const TrackOrder = () => {
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             autoComplete="off"
-            placeholder={searchType === "orderId" ? "e.g. ORD-10248" : "Enter courier tracking number"}
+            placeholder={searchType === "orderId" ? "e.g. ORD-00005-20260101-0001" : "Enter courier tracking number"}
             className="mt-1.5 celora-input text-sm"
           />
+          {searchType === "orderId" && (
+            <>
+              <label htmlFor="track-phone" className="mt-4 block text-xs font-semibold uppercase tracking-wider text-text-secondary">Phone number on the order</label>
+              <input
+                id="track-phone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/[^\d+\s-]/g, "").slice(0, 16))}
+                placeholder="10-digit mobile number"
+                className="mt-1.5 celora-input text-sm"
+              />
+            </>
+          )}
           <button
             type="submit"
-            disabled={loading || !searchValue.trim()}
+            disabled={loading || !searchValue.trim() || (searchType === "orderId" && phone.replace(/\D/g, "").length < 10)}
             className="mt-3 w-full celora-btn-primary py-3 text-xs uppercase tracking-wider"
           >
             {loading ? "Checking…" : "Track order"}

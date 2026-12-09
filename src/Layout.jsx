@@ -21,7 +21,7 @@ const Layout = () => {
       <Header />
 
       {/* Main content area */}
-      <div ref={divRef} className="flex-1 overflow-auto bg-brand-bg">
+      <div ref={divRef} className="flex-1 overflow-x-clip bg-brand-bg">
         {/* Progress Bar (conditionally displayed based on the loading state or some condition) */}
         <ProgressBar progressWidth={progressWidth} />
 

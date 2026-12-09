@@ -73,7 +73,7 @@ export default function OrderDetails() {
     <div className="bg-brand-bg min-h-screen pb-24 md:pb-14">
 
       {/* ── Sticky top bar ── */}
-      <div className="sticky top-16 md:top-[112px] z-30 bg-surface/95 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between gap-3">
+      <div className="sticky top-[57px] md:top-[var(--celora-header-h,141px)] z-30 bg-surface/95 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between gap-3">
         <button
           onClick={() => navigate(-1)}
           className="flex items-center gap-2 text-primary-700 font-medium text-sm hover:text-primary-600 transition-colors"

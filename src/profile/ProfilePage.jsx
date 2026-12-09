@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import { ShoppingBag, Smile, Star, MapPin, Trash2, LogOut } from "lucide-react";
+import { ShoppingBag, Smile, Star, MapPin, Trash2, LogOut, User } from "lucide-react";
+import Details from "./Details";
 import Orders from "./Orders";
 import Support from "./Support";
 import Reviews from "./Reviews";
@@ -10,6 +11,7 @@ import SignInPage from "../pages/auth/SignInPage";
 import { useProfileTabs } from "../growth/GrowthSlot";
 
 const TABS = [
+  { key: "details", label: "My details", short: "Details", icon: User },
   { key: "orders", label: "Orders", short: "Orders", icon: ShoppingBag },
   { key: "addresses", label: "Addresses", short: "Addresses", icon: MapPin },
   { key: "support", label: "Help & support", short: "Help", icon: Smile },
@@ -21,6 +23,7 @@ function tabComponent(key, extraTabs = []) {
   const extra = extraTabs.find((t) => t.key === key);
   if (extra) { const C = extra.Component; return <C />; }
   switch (key) {
+    case "details": return <Details />;
     case "orders": return <Orders />;
     case "support": return <Support />;
     case "reviews": return <Reviews />;
@@ -47,8 +50,8 @@ export default function ProfilePage() {
   if (!user) return <SignInPage />;
 
   const activeTab = allTabs.find((t) => t.key === activeKey);
-  const name = user.name || user.username || "Your account";
-  const contact = user.email || user.phone || "";
+  const name = user.name || "Your account";
+  const contact = [user.phoneNumber, user.email].filter(Boolean).join(" · ");
   const navTabs = allTabs.filter((t) => t.key !== "delete");
 
   return (
@@ -101,7 +104,7 @@ export default function ProfilePage() {
       <div className="celora-container grid gap-8 py-6 pb-28 md:grid-cols-[220px_minmax(0,1fr)] md:py-10 md:pb-16">
         {/* Desktop: section list beside the content */}
         <aside className="hidden md:block">
-          <nav aria-label="Account sections" className="sticky top-28 space-y-1">
+          <nav aria-label="Account sections" className="sticky top-[158px] space-y-1">
             {navTabs.map((tab) => {
               const Icon = tab.icon;
               const on = activeKey === tab.key;

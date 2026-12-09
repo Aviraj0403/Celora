@@ -38,6 +38,16 @@ export const AuthProvider = ({ children }) => {
     } catch { /* storage unavailable */ }
   };
 
+  // Merge freshly saved profile fields (name / email) into the signed-in user and the tab cache.
+  const updateProfile = (fields) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...fields };
+      try { sessionStorage.setItem(USER_CACHE_KEY, JSON.stringify(next)); } catch { /* storage unavailable */ }
+      return next;
+    });
+  };
+
   const syncCart = async () => {
     try {
       setCartSyncing(true);
@@ -168,6 +178,7 @@ export const AuthProvider = ({ children }) => {
         sendPhoneOTP,
         verifyPhoneOTP,
         phoneDirectLogin,
+        updateProfile,
       }}
     >
       {children}

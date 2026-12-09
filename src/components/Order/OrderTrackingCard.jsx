@@ -162,6 +162,21 @@ const OrderTrackingCard = ({ order }) => {
     ? new Date(shipping.estimated_delivery).toLocaleDateString("en-IN", { month: "short", day: "numeric" })
     : null;
 
+  // Headline follows the real order status instead of always promising an arrival.
+  const status = String(order.orderStatus || "");
+  const courierStatus = typeof shiprocket.current_status === "string" ? shiprocket.current_status : "";
+  const HEADLINES = {
+    Delivered: ["Delivered", "", "Your order has been delivered"],
+    Cancelled: ["Order", "cancelled", "This order was cancelled"],
+    Returned: ["Order", "returned", "This order was returned"],
+    "Refund Initiated": ["Refund", "initiated", "Your refund is on its way"],
+    Refunded: ["Order", "refunded", "Your refund has been processed"],
+    Pending: ["Order", "received", "We are confirming your order"],
+    Processing: ["Getting", "packed", "We are preparing your order"],
+  };
+  const fixed = HEADLINES[status];
+  const subLine = courierStatus || (fixed ? fixed[2] : status === "Shipped" ? "Handed to the courier" : "Hub Processing");
+
   return (
     <div className="celora-card overflow-hidden">
 
@@ -178,20 +193,20 @@ const OrderTrackingCard = ({ order }) => {
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl font-medium text-white leading-tight">
-                Arriving{" "}
+                {fixed ? fixed[0] : "Arriving"}{" "}
                 <span className="italic text-secondary-300">
-                  {estimatedDay}
+                  {fixed ? fixed[1] : estimatedDay}
                 </span>
               </h2>
               <div className="flex items-center gap-3 mt-2 flex-wrap">
-                {estimatedDate && (
+                {estimatedDate && !fixed && (
                   <span className="px-3 py-1 bg-primary-600 text-white rounded-lg text-[11px] font-semibold uppercase tracking-wider">
                     {estimatedDate}
                   </span>
                 )}
                 <p className="text-white/75 text-xs font-medium flex items-center gap-1.5">
                   <Clock size={13} />
-                  {typeof shiprocket.current_status === 'string' ? shiprocket.current_status : "Hub Processing"}
+                  {subLine}
                 </p>
               </div>
             </div>
