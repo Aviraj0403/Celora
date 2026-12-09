@@ -24,12 +24,9 @@ function PromoBannerInner() {
         const data = await getPromoBanners();
         const banners = data?.promoBanners || data;
         if (active && Array.isArray(banners)) {
-          setPromoBanners([
-            featuredBanner,
-            ...banners.filter(
-              (banner) => banner?.bannerImage && banner._id !== featuredBanner._id
-            ),
-          ]);
+          // Banners the store owner uploads in the admin replace the built-in fragrance slide; it only shows while none exist.
+          const uploaded = banners.filter((banner) => banner?.bannerImage && banner._id !== featuredBanner._id);
+          setPromoBanners(uploaded.length ? uploaded : [featuredBanner]);
         }
       } catch {
         // The featured collection remains available when promotions cannot load.

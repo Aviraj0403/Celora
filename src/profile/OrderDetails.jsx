@@ -6,6 +6,7 @@ import TrackingTimeline from "../components/Shiprocket/TrackingTimeline";
 import OrderTrackingCard from "../components/Order/OrderTrackingCard";
 import OrderStatusBadge from "../components/Order/OrderStatusBadge";
 import useOrderTracking from "../hooks/useOrderTracking";
+import ReturnRequestCard from "../components/Order/ReturnRequestCard";
 
 export default function OrderDetails() {
   const { orderId } = useParams();
@@ -214,6 +215,8 @@ export default function OrderDetails() {
             <span className="text-[11px] font-semibold uppercase tracking-wider">Reorder</span>
           </button>
         </div>
+
+        <ReturnRequestCard orderId={order._id || orderId} orderStatus={order.orderStatus || order.status} />
 
       </div>
     </div>

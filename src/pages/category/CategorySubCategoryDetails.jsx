@@ -6,6 +6,7 @@ import { getProductsByCategoryAndSubCategorySlug } from "../../services/productA
 import ProductCard from "../../components/Product/ProductCard";
 import NotFoundPage from "../PNF/NotFoundPage";
 import usePageMeta from "../../hooks/usePageMeta";
+import CategoryHero from "./CategoryHero";
 
 export default function CategorySubCategoryDetails() {
   const { categorySlug, subCategorySlug } = useParams();
@@ -18,6 +19,7 @@ export default function CategorySubCategoryDetails() {
   const [currentPage, setCurrentPage] = useState(1);
   const [categoryName, setCategoryName] = useState("");
   const [subCategoryName, setSubCategoryName] = useState("");
+  const [categoryImages, setCategoryImages] = useState([]);
 
   const fetchProducts = async (page = 1) => {
     setLoading(true);
@@ -30,6 +32,7 @@ export default function CategorySubCategoryDetails() {
         setPagination(data.pagination);
         setCurrentPage(page);
         setCategoryName(data.categoryName || categorySlug); // Assuming the API returns categoryName
+        setCategoryImages(Array.isArray(data.categoryImage) ? data.categoryImage : []);
         setSubCategoryName(data.subCategoryName || subCategorySlug); // Assuming the API returns subCategoryName
       } else {
         setError("Failed to load products");
@@ -96,15 +99,12 @@ export default function CategorySubCategoryDetails() {
           <span className="text-brand-text truncate">{subCategoryName || subCategorySlug}</span>
         </nav>
 
-        <div className="mb-7 rounded-2xl border border-border bg-surface px-5 py-6 text-center shadow-xs sm:mb-9 sm:py-7">
-          <p className="celora-eyebrow mb-1.5">{categoryName}</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-brand-text">
-            {subCategoryName}
-          </h1>
-          <p className="mt-2 text-xs font-medium text-text-muted">
-            {products.length} {products.length === 1 ? "product" : "products"} available
-          </p>
-        </div>
+        <CategoryHero
+          eyebrow={categoryName}
+          title={subCategoryName}
+          subtitle={`${products.length} ${products.length === 1 ? "product" : "products"} available`}
+          images={categoryImages}
+        />
 
         {products.length === 0 ? (
           <div className="celora-card py-14 px-6 text-center max-w-md mx-auto">

@@ -7,6 +7,7 @@ import ProductCard from "../../components/Product/ProductCard";
 import NotFoundPage from "../PNF/NotFoundPage";
 import usePageMeta from "../../hooks/usePageMeta"; // Import ProductCard component
 import GrowthSlot from "../../growth/GrowthSlot";
+import CategoryHero from "./CategoryHero";
 // on catgory slug fetch products and show them with pagination by aviraj
 export default function CategoryDetails() {
   const { categorySlug } = useParams();
@@ -18,6 +19,7 @@ export default function CategoryDetails() {
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [categoryName, setCategoryName] = useState("");
+  const [categoryImages, setCategoryImages] = useState([]);
 
   // Fetch products by category and set the category name
   const fetchProducts = async (page = 1) => {
@@ -32,6 +34,7 @@ export default function CategoryDetails() {
         setCurrentPage(page);
         // console.log("Fetched Products:", data.products);
         setCategoryName(data.categoryName || categorySlug); // Assuming API returns categoryName
+        setCategoryImages(Array.isArray(data.categoryImage) ? data.categoryImage : []);
       } else {
         setError("Failed to load products");
       }
@@ -96,16 +99,12 @@ export default function CategoryDetails() {
           <span className="text-brand-text truncate">{categoryName || categorySlug}</span>
         </nav>
 
-        {/* Heading */}
-        <div className="mb-7 rounded-2xl border border-border bg-surface px-5 py-6 text-center shadow-xs sm:mb-9 sm:py-7">
-          <p className="celora-eyebrow mb-1.5">Collection</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-brand-text">
-            {categoryName || categorySlug}
-          </h1>
-          <p className="mt-2 text-xs font-medium text-text-muted">
-            {products.length} {products.length === 1 ? "product" : "products"} available
-          </p>
-        </div>
+        <CategoryHero
+          eyebrow="Collection"
+          title={categoryName || categorySlug}
+          subtitle={`${products.length} ${products.length === 1 ? "product" : "products"} available`}
+          images={categoryImages}
+        />
 
         {/* Product Grid */}
         {products.length === 0 ? (

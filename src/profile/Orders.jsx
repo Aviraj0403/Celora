@@ -1,22 +1,114 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Download, ChevronRight, Package } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Axios from "../utils/Axios";
 import { useAuth } from "../context/AuthContext";
 
-const STATUS_STYLE = {
-  Pending: "bg-amber-50 text-amber-600 border-amber-200",
-  Processing: "bg-blue-50 text-blue-600 border-blue-200",
-  Shipped: "bg-emerald-50 text-emerald-600 border-emerald-200",
-  Delivered: "bg-green-50 text-green-600 border-green-200",
-  Cancelled: "bg-red-50 text-red-600 border-red-200",
+// Dot colour + label colour for each order stage. Anything unknown falls back to neutral.
+const STATUS = {
+  Pending: { dot: "bg-amber-500", text: "text-amber-700" },
+  Processing: { dot: "bg-sky-500", text: "text-sky-700" },
+  Shipped: { dot: "bg-indigo-500", text: "text-indigo-700" },
+  Delivered: { dot: "bg-emerald-500", text: "text-emerald-700" },
+  Cancelled: { dot: "bg-rose-500", text: "text-rose-700" },
+  Returned: { dot: "bg-rose-500", text: "text-rose-700" },
+  "Refund Initiated": { dot: "bg-amber-500", text: "text-amber-700" },
+  Refunded: { dot: "bg-slate-400", text: "text-slate-600" },
 };
+const NEUTRAL = { dot: "bg-slate-400", text: "text-text-secondary" };
+
+const FILTERS = [
+  { key: "all", label: "All", test: () => true },
+  { key: "active", label: "On the way", test: (o) => ["Pending", "Processing", "Shipped"].includes(o.orderStatus) },
+  { key: "delivered", label: "Delivered", test: (o) => o.orderStatus === "Delivered" },
+  { key: "closed", label: "Cancelled & returns", test: (o) => ["Cancelled", "Returned", "Refund Initiated", "Refunded"].includes(o.orderStatus) },
+];
+
+const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
+const day = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+const hidePlaceholderShade = (c) => (c && !/^(default|standard)$/i.test(c) ? c : "");
+
+function itemOf(line) {
+  const product = line?.product || line?.productId || {};
+  return {
+    name: product.name || line?.name || "Product",
+    image: product.pimages?.[0] || product.image || "/placeholder-product.png",
+    size: line?.selectedVariant?.size,
+    shade: hidePlaceholderShade(line?.selectedVariant?.color),
+    qty: line?.quantity || 1,
+  };
+}
+
+function OrderCard({ order, onTrack, onInvoice }) {
+  const lines = (order.items || []).map(itemOf);
+  const first = lines[0];
+  const more = lines.length - 1;
+  const status = STATUS[order.orderStatus] || NEUTRAL;
+  const detail = [first?.size, first?.shade].filter(Boolean).join(" · ");
+
+  return (
+    <article className="overflow-hidden rounded-2xl border border-border bg-surface">
+      <header className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-5">
+        <div className="min-w-0">
+          <p className="break-all text-sm font-semibold leading-snug text-brand-text">Order #{order.orderID || String(order._id).slice(-8).toUpperCase()}</p>
+          <p className="mt-0.5 text-xs text-text-muted">Placed {day(order.placedAt)}</p>
+        </div>
+        <span className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold ${status.text}`}>
+          <span className={`h-2 w-2 rounded-full ${status.dot}`} aria-hidden="true" />
+          {order.orderStatus}
+        </span>
+      </header>
+
+      <div className="flex gap-3.5 px-4 py-4 sm:px-5">
+        <div className="flex shrink-0 -space-x-3">
+          {lines.slice(0, 3).map((l, i) => (
+            <img
+              key={i}
+              src={l.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-16 w-16 rounded-xl border-2 border-surface bg-surface-muted object-cover sm:h-[72px] sm:w-[72px]"
+            />
+          ))}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-2 text-sm font-medium leading-snug text-brand-text">{first?.name}</p>
+          {detail && <p className="mt-0.5 text-xs text-text-muted">{detail}</p>}
+          {more > 0 && <p className="mt-0.5 text-xs text-text-muted">and {more} more {more === 1 ? "item" : "items"}</p>}
+        </div>
+        <p className="shrink-0 text-sm font-semibold tabular-nums text-brand-text">{inr(order.totalAmount)}</p>
+      </div>
+
+      <footer className="flex items-center gap-2 border-t border-border px-4 py-3 sm:px-5">
+        <button
+          type="button"
+          onClick={onInvoice}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-text-secondary transition-colors hover:text-primary-600"
+        >
+          <Download size={14} aria-hidden="true" />
+          Invoice
+        </button>
+        <button
+          type="button"
+          onClick={onTrack}
+          className="ml-auto inline-flex min-h-10 items-center gap-1 rounded-lg bg-surface-plum px-4 text-xs font-semibold text-white transition-colors hover:bg-primary-700"
+        >
+          {["Delivered", "Cancelled", "Returned", "Refunded"].includes(order.orderStatus) ? "View order" : "Track order"}
+          <ChevronRight size={14} aria-hidden="true" />
+        </button>
+      </footer>
+    </article>
+  );
+}
 
 export default function Orders() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [filter, setFilter] = useState("all");
 
   useEffect(() => {
     if (!user) return;
@@ -26,132 +118,93 @@ export default function Orders() {
         setOrders(res.data.orders || []);
       } catch (err) {
         console.error("Error fetching orders:", err);
+        setFailed(true);
       } finally {
         setLoading(false);
       }
     })();
   }, [user]);
 
+  const shown = useMemo(() => orders.filter(FILTERS.find((f) => f.key === filter).test), [orders, filter]);
+
   if (loading) {
     return (
-      <div className="flex flex-col gap-4">
+      <div className="space-y-4" role="status" aria-label="Loading orders">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="celora-card p-4 animate-pulse h-28" />
+          <div key={i} className="h-40 animate-pulse rounded-2xl border border-border bg-surface" />
         ))}
+      </div>
+    );
+  }
+
+  if (failed) {
+    return (
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface px-6 py-14 text-center">
+        <h2 className="font-serif text-2xl font-medium text-brand-text">We could not load your orders</h2>
+        <p className="mt-2 text-sm text-text-secondary">Check your connection and try again.</p>
+        <button type="button" onClick={() => window.location.reload()} className="celora-btn-primary mt-5 px-6 text-xs uppercase tracking-wider">
+          Reload
+        </button>
       </div>
     );
   }
 
   if (!orders.length) {
     return (
-      <div className="celora-card flex flex-col items-center justify-center gap-3 py-16 px-6 text-center max-w-md mx-auto">
-        <div className="w-14 h-14 rounded-full bg-primary-50 border border-primary-100 flex items-center justify-center">
-          <Package size={24} className="text-primary-600" />
-        </div>
-        <h2 className="font-serif text-2xl font-medium text-brand-text">No orders yet</h2>
-        <p className="text-sm text-text-secondary">Your orders will appear here once you place them.</p>
-        <button
-          onClick={() => navigate("/")}
-          className="mt-2 celora-btn-primary px-6 text-xs uppercase tracking-wider"
-        >
-          Start Shopping
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface px-6 py-14 text-center">
+        <Package size={28} strokeWidth={1.5} className="mx-auto text-text-muted" aria-hidden="true" />
+        <h2 className="mt-3 font-serif text-2xl font-medium text-brand-text">No orders yet</h2>
+        <p className="mt-1 text-sm text-text-secondary">When you place an order, it will show up here with its tracking.</p>
+        <button type="button" onClick={() => navigate("/")} className="celora-btn-primary mt-5 px-6 text-xs uppercase tracking-wider">
+          Start shopping
         </button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4 max-w-4xl">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-2">
-        <h1 className="font-serif text-2xl sm:text-3xl font-medium text-brand-text">My Orders</h1>
-        <span className="text-xs font-medium text-text-muted bg-surface border border-border px-3 py-1 rounded-full">
-          {orders.length} order{orders.length !== 1 ? "s" : ""}
-        </span>
+    <section className="max-w-3xl">
+      <div className="mb-4 flex items-baseline justify-between gap-3">
+        <h1 className="font-serif text-2xl font-medium text-brand-text sm:text-3xl">Your orders</h1>
+        <p className="text-xs text-text-muted">{orders.length} in total</p>
       </div>
 
-      {orders.map((order) => {
-        const mainItem = order.items?.[0];
-        const extra = (order.items?.length || 1) - 1;
-        const product = mainItem?.product || mainItem?.productId || {};
-        const imgUrl = product.pimages?.[0] || product.image || "/placeholder-product.png";
-        const statusStyle = STATUS_STYLE[order.orderStatus] || "bg-surface-muted text-text-secondary border-border";
-        const awb = order.shipping?.shiprocket?.awb_code;
-        const courier = order.shipping?.courier?.name || order.shipping?.shiprocket?.courier_name;
+      <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-hide sm:mx-0 sm:px-0" role="tablist" aria-label="Filter orders">
+        {FILTERS.map((f) => {
+          const count = orders.filter(f.test).length;
+          const on = filter === f.key;
+          return (
+            <button
+              key={f.key}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setFilter(f.key)}
+              className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-medium transition-colors ${
+                on ? "border-surface-plum bg-surface-plum text-white" : "border-border bg-surface text-text-secondary hover:border-primary-300"
+              }`}
+            >
+              {f.label}
+              <span className={on ? "text-white/70" : "text-text-muted"}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
 
-        return (
-          <div
-            key={order._id}
-            className="celora-card celora-card-interactive overflow-hidden"
-          >
-            {/* Order header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-surface-muted/35">
-              <div className="min-w-0">
-                <p className="text-[10px] font-semibold text-text-muted uppercase tracking-wider">Order</p>
-                <p className="text-xs font-mono font-semibold text-brand-text truncate max-w-[180px]">
-                  #{order.orderID || order._id.slice(-10)}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className={`text-[11px] font-semibold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${statusStyle}`}>
-                  {order.orderStatus}
-                </span>
-              </div>
-            </div>
-
-            {/* Product row */}
-            <div className="flex items-center gap-3.5 p-4">
-              <div className="relative shrink-0">
-                <img
-                  src={imgUrl}
-                  alt={product.name || "Product"}
-                  className="w-16 h-16 object-contain rounded-xl border border-border bg-surface-muted/45 p-1"
-                  loading="lazy"
-                  decoding="async"
-                />
-                {extra > 0 && (
-                  <div className="absolute -bottom-1 -right-1 bg-primary-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-semibold shadow">
-                    +{extra}
-                  </div>
-                )}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-brand-text line-clamp-1">{product.name || "Product"}</p>
-                {mainItem?.selectedVariant?.size && (
-                  <p className="text-xs text-text-muted mt-0.5">
-                    {mainItem.selectedVariant.size}
-                    {mainItem.selectedVariant.color && !/^(default|standard)$/i.test(mainItem.selectedVariant.color) ? ` · ${mainItem.selectedVariant.color}` : ""}
-                  </p>
-                )}
-                <p className="text-xs text-text-secondary mt-0.5">
-                  {new Date(order.placedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
-                </p>
-                <p className="text-sm font-semibold text-primary-700 mt-1 tabular-nums">₹{order.totalAmount?.toLocaleString()}</p>
-              </div>
-            </div>
-
-            {/* Footer actions */}
-            <div className="flex items-center gap-2 px-4 py-3 border-t border-border">
-              <button
-                onClick={() => navigate(`/profile/invoice/${order._id}`)}
-                className="flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-primary-600 transition-colors px-3 py-2 rounded-xl hover:bg-surface-muted/70"
-              >
-                <Download size={13} />
-                Invoice
-              </button>
-              <div className="flex-1" />
-              <button
-                onClick={() => navigate(`/order/${order._id}`)}
-                className="celora-btn-primary py-2 px-4 text-xs"
-              >
-                Track Order
-                <ChevronRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+      {shown.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-border px-6 py-12 text-center text-sm text-text-muted">No orders in this view.</p>
+      ) : (
+        <div className="space-y-4">
+          {shown.map((order) => (
+            <OrderCard
+              key={order._id}
+              order={order}
+              onTrack={() => navigate(`/order/${order._id}`)}
+              onInvoice={() => navigate(`/profile/invoice/${order._id}`)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

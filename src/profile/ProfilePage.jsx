@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import {
-  ShoppingBag, Smile, Star, User, MapPin, Trash2, LogOut, ChevronRight,
-} from "lucide-react";
+import { ShoppingBag, Smile, Star, MapPin, Trash2, LogOut } from "lucide-react";
 import Orders from "./Orders";
 import Support from "./Support";
 import Reviews from "./Reviews";
@@ -13,8 +11,8 @@ import { useProfileTabs } from "../growth/GrowthSlot";
 
 const TABS = [
   { key: "orders", label: "Orders", short: "Orders", icon: ShoppingBag },
-  { key: "addresses", label: "Addresses", short: "Address", icon: MapPin },
-  { key: "support", label: "Support", short: "Support", icon: Smile },
+  { key: "addresses", label: "Addresses", short: "Addresses", icon: MapPin },
+  { key: "support", label: "Help & support", short: "Help", icon: Smile },
   { key: "reviews", label: "Reviews", short: "Reviews", icon: Star },
   { key: "delete", label: "Delete Account", short: "Delete", icon: Trash2 },
 ];
@@ -49,116 +47,96 @@ export default function ProfilePage() {
   if (!user) return <SignInPage />;
 
   const activeTab = allTabs.find((t) => t.key === activeKey);
+  const name = user.name || user.username || "Your account";
+  const contact = user.email || user.phone || "";
+  const navTabs = allTabs.filter((t) => t.key !== "delete");
 
   return (
-    <div className="min-h-screen bg-brand-bg flex flex-col md:flex-row">
-
-      {/* ── Desktop Sidebar ─────────────────────────────── */}
-      <aside className="hidden md:flex flex-col w-64 bg-surface border-r border-border sticky top-[112px] h-[calc(100vh-112px)] shrink-0">
-        {/* User info */}
-        <div className="p-5 border-b border-border">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-full bg-surface-plum flex items-center justify-center text-secondary-300 font-serif font-semibold text-lg shrink-0">
-              {(user.name || user.username || "U")[0].toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <p className="font-semibold text-sm text-brand-text truncate">{user.name || user.username}</p>
-              <p className="text-xs text-text-muted truncate">{user.email || user.phone}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Nav links */}
-        <nav className="flex-1 p-3.5 space-y-1 overflow-y-auto">
-          {allTabs.filter(t => t.key !== "delete").map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeKey === tab.key;
-            return (
-              <button
-                key={tab.key}
-                onClick={() => setActiveKey(tab.key)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive
-                    ? "bg-primary-50 text-primary-700 border border-primary-200 font-semibold"
-                    : "text-text-secondary hover:bg-surface-muted/60 hover:text-brand-text"
-                  }`}
-              >
-                <Icon size={17} className={isActive ? "text-primary-600" : "text-text-muted"} />
-                {tab.label}
-                {isActive && <ChevronRight size={14} className="ml-auto text-primary-600" />}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Bottom: logout + delete */}
-        <div className="p-3.5 border-t border-border space-y-2">
-          <button
-            onClick={() => setActiveKey("delete")}
-            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors ${activeKey === "delete"
-                ? "bg-danger-bg text-danger-text border border-danger-border"
-                : "text-text-muted hover:text-danger-text hover:bg-danger-bg/60"
-              }`}
+    <div className="min-h-screen bg-brand-bg">
+      {/* Who is signed in */}
+      <div className="border-b border-border bg-surface">
+        <div className="celora-container flex items-center gap-4 py-5 md:py-7">
+          <div
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface-plum font-serif text-xl font-semibold text-secondary-300 md:h-14 md:w-14"
+            aria-hidden="true"
           >
-            <Trash2 size={15} />
-            Delete Account
-          </button>
+            {name[0].toUpperCase()}
+          </div>
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate font-serif text-xl font-medium text-brand-text md:text-2xl">{name}</h1>
+            {contact && <p className="truncate text-xs text-text-muted md:text-sm">{contact}</p>}
+          </div>
           <button
+            type="button"
             onClick={logout}
-            className="w-full celora-btn-primary py-2.5 text-xs uppercase tracking-wider"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3.5 text-xs font-medium text-text-secondary transition-colors hover:border-primary-300 hover:text-primary-600"
           >
-            <LogOut size={15} />
-            Logout
+            <LogOut size={14} aria-hidden="true" />
+            Log out
           </button>
         </div>
-      </aside>
 
-      {/* ── Mobile Header ───────────────────────────────── */}
-      <div className="md:hidden bg-surface border-b border-border px-4 py-3 flex items-center justify-between sticky top-16 z-20">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-surface-plum flex items-center justify-center text-secondary-300 font-serif font-semibold text-sm">
-            {(user.name || user.username || "U")[0].toUpperCase()}
+        {/* Phones: sections as a scrolling row under the header */}
+        <nav aria-label="Account sections" className="md:hidden">
+          <div className="flex gap-1 overflow-x-auto px-3 scrollbar-hide">
+            {allTabs.map((tab) => {
+              const on = activeKey === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveKey(tab.key)}
+                  aria-current={on ? "page" : undefined}
+                  className={`relative shrink-0 px-3.5 py-3 text-sm font-medium transition-colors ${on ? "text-primary-700" : "text-text-muted"}`}
+                >
+                  {tab.short}
+                  {on && <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary-600" />}
+                </button>
+              );
+            })}
           </div>
-          <div className="min-w-0">
-            <p className="font-semibold text-brand-text text-sm truncate max-w-[180px]">{user.name || user.username}</p>
-            <p className="text-[11px] text-text-muted">{activeTab?.label}</p>
-          </div>
-        </div>
-        <button
-          onClick={logout}
-          aria-label="Logout"
-          className="flex items-center gap-1.5 text-xs font-medium text-text-muted hover:text-primary-600 transition-colors p-1.5"
-        >
-          <LogOut size={16} />
-        </button>
+        </nav>
       </div>
 
-      {/* ── Main content ────────────────────────────────── */}
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-36 md:pb-12 min-w-0">
-        {tabComponent(activeKey, extraTabs)}
-      </main>
-
-      {/* ── Mobile bottom tab bar ───────────────────────── */}
-      <nav aria-label="Account sections" className="md:hidden fixed bottom-[calc(60px+max(8px,env(safe-area-inset-bottom)))] left-0 right-0 z-[70] bg-surface/95 backdrop-blur-md border-t border-border flex items-stretch shadow-[0_-4px_20px_rgba(42,26,36,0.06)]">
-        {allTabs.filter(t => t.key !== "delete").map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeKey === tab.key;
-          return (
+      <div className="celora-container grid gap-8 py-6 pb-28 md:grid-cols-[220px_minmax(0,1fr)] md:py-10 md:pb-16">
+        {/* Desktop: section list beside the content */}
+        <aside className="hidden md:block">
+          <nav aria-label="Account sections" className="sticky top-28 space-y-1">
+            {navTabs.map((tab) => {
+              const Icon = tab.icon;
+              const on = activeKey === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveKey(tab.key)}
+                  aria-current={on ? "page" : undefined}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors ${
+                    on ? "bg-primary-50 font-semibold text-primary-700" : "text-text-secondary hover:bg-surface-muted/70 hover:text-brand-text"
+                  }`}
+                >
+                  <Icon size={17} className={on ? "text-primary-600" : "text-text-muted"} aria-hidden="true" />
+                  {tab.label}
+                </button>
+              );
+            })}
             <button
-              key={tab.key}
-              onClick={() => setActiveKey(tab.key)}
-              className={`relative flex-1 flex flex-col items-center justify-center py-2.5 gap-1 transition-colors ${isActive ? "text-primary-600" : "text-text-muted"
-                }`}
+              type="button"
+              onClick={() => setActiveKey("delete")}
+              className={`mt-4 flex w-full items-center gap-3 rounded-lg px-3.5 py-2 text-left text-xs transition-colors ${
+                activeKey === "delete" ? "font-semibold text-danger-text" : "text-text-muted hover:text-danger-text"
+              }`}
             >
-              <Icon size={18} strokeWidth={isActive ? 2.2 : 1.7} />
-              <span className="text-[10px] font-semibold leading-none">{tab.short}</span>
-              {isActive && (
-                <span className="absolute top-0 h-0.5 w-7 bg-primary-600 rounded-full" />
-              )}
+              <Trash2 size={14} aria-hidden="true" />
+              Delete account
             </button>
-          );
-        })}
-      </nav>
+          </nav>
+        </aside>
 
+        <main className="min-w-0" aria-label={activeTab?.label}>
+          {tabComponent(activeKey, extraTabs)}
+        </main>
+      </div>
     </div>
   );
 }

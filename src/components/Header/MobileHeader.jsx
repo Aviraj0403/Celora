@@ -126,18 +126,6 @@ export default function MobileHeader() {
           </div>
         </div>
 
-        {/* Tappable Search Pill Bar (Nykaa Mobile Header Style) */}
-        {location.pathname !== "/search" && (
-          <div className="px-3 pb-2.5">
-            <Link
-              to="/search"
-              className="flex h-9 w-full items-center gap-2.5 rounded-xl border border-border bg-surface-muted/80 px-3.5 text-xs font-medium text-text-muted transition-colors active:bg-primary-50/50"
-            >
-              <Search size={15} strokeWidth={2} className="text-primary-600 shrink-0" />
-              <span className="truncate">Search lipsticks, serums, scents &amp; more...</span>
-            </Link>
-          </div>
-        )}
       </header>
 
       <nav
