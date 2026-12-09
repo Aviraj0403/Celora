@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Bell, X } from "lucide-react";
 import Axios from "../../utils/Axios";
+import { pushSupported as supported, registerWorker as register, subscribeBrowser } from "./pushClient";
 import { useAuth } from "../../context/AuthContext";
 
 /**
@@ -13,27 +14,6 @@ import { useAuth } from "../../context/AuthContext";
 const DISMISS_KEY = "celora_push_dismissed";
 const DISMISS_MS = 14 * 24 * 3600 * 1000;
 const VIEWS_KEY = "celora_push_views";
-
-const supported = () => typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-const b64ToBytes = (s) => {
-  const pad = "=".repeat((4 - (s.length % 4)) % 4);
-  const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/"));
-  return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
-};
-
-async function register() {
-  const reg = await navigator.serviceWorker.register("/sw.js");
-  await navigator.serviceWorker.ready;
-  return reg;
-}
-
-async function subscribeBrowser(reg) {
-  const { data } = await Axios.get("/push/public-key", { timeout: 8000 });
-  if (!data?.publicKey) throw new Error("no key");
-  const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(data.publicKey) }));
-  await Axios.post("/push/subscribe", { subscription: sub.toJSON() }, { timeout: 8000 });
-  return sub;
-}
 
 export default function PushPrompt() {
   const { user } = useAuth() || {};
