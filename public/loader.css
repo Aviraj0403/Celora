@@ -1,1 +1,13 @@
-body { margin: 0; } .celora-loader {   display: grid; width: 100%; min-height: 320px; place-items: center;   box-sizing: border-box; overflow: hidden; padding: 32px 20px;   background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #FFF7F5 65%, #FCE1E9 100%);   color: #2b1c26; font-family: 'Outfit', sans-serif; } .celora-loader--screen { min-height: 100vh; min-height: 100dvh; } .celora-loader__content { display: flex; width: min(100%, 360px); flex-direction: column; align-items: center; text-align: center; } .celora-loader__art { display: block; width: clamp(180px, 48vw, 240px); height: auto; } .celora-loader__brand { margin-top: 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 7vw, 34px); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; } .celora-loader__caption { margin-top: 8px; color: #865a74; font-size: 16px; line-height: 1.6; } .celora-loader__status { margin-top: 28px; color: #926780; font-size: 14px; line-height: 1.6; }
+body { margin: 0; }
+.celora-loader {
+  display: grid; width: 100%; min-height: 320px; place-items: center;
+  box-sizing: border-box; overflow: hidden; padding: 32px 20px;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #FFF7FA 65%, #FFE3F0 100%);
+  color: #191118; font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+}
+.celora-loader--screen { min-height: 100vh; min-height: 100dvh; }
+.celora-loader__content { display: flex; width: min(100%, 360px); flex-direction: column; align-items: center; text-align: center; }
+.celora-loader__art { display: block; width: clamp(180px, 48vw, 240px); height: auto; }
+.celora-loader__brand { margin-top: 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 7vw, 34px); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: #191118; }
+.celora-loader__caption { margin-top: 8px; color: #E80071; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+.celora-loader__status { margin-top: 24px; color: #7C6D77; font-size: 13px; line-height: 1.6; }

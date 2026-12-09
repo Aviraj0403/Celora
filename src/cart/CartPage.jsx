@@ -185,7 +185,7 @@ export default function CartPage() {
                     height="104"
                     loading="lazy"
                     decoding="async"
-                    className="h-22 w-22 cursor-pointer rounded-xl border border-border bg-surface-muted/45 object-contain p-1.5 transition group-hover:scale-[1.02] sm:h-26 sm:w-26 shrink-0"
+                    className="h-22 w-22 cursor-pointer rounded-xl border border-border bg-[#FAF7F9] object-contain p-1.5 transition group-hover:scale-[1.02] sm:h-26 sm:w-26 shrink-0"
                     onClick={() => navigate(productPath(item))}
                   />
                   <div className="min-w-0">
@@ -242,7 +242,7 @@ export default function CartPage() {
         </div>
 
         {/* Right Section */}
-        <div className="w-full md:sticky md:top-28 md:w-[360px] md:shrink-0">
+        <div className="w-full md:sticky md:top-32 md:w-[360px] md:shrink-0">
           <GrowthSlot name="cart.beforeSummary" cartItems={cartItems} totalAmount={totalAmount} />
           <div className="flex flex-col overflow-hidden celora-card p-5 sm:p-6">
             <h2 className="font-serif text-2xl font-medium text-brand-text">

@@ -168,7 +168,7 @@ export default function RecoList({ productIds, source, layout = "strip" }) {
         <ul className="divide-y divide-border/70">
           {items.map((c) => (
             <li key={c._id} className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-1">
-              <Link to={productPath(c)} className="shrink-0 rounded-lg bg-[#FBF6F4] p-1 border border-border/60">
+              <Link to={productPath(c)} className="shrink-0 rounded-lg bg-[#FAF7F9] p-1 border border-border/60">
                 <img
                   src={getProductImage(c)}
                   alt={c.name}
@@ -204,7 +204,7 @@ export default function RecoList({ productIds, source, layout = "strip" }) {
             key={c._id}
             className="w-36 shrink-0 snap-start rounded-xl border border-border bg-surface p-2.5 flex flex-col sm:w-44"
           >
-            <Link to={productPath(c)} className="block rounded-lg bg-[#FBF6F4] overflow-hidden aspect-square">
+            <Link to={productPath(c)} className="block rounded-lg bg-[#FAF7F9] overflow-hidden aspect-square">
               <img
                 src={getProductImage(c)}
                 alt={c.name}

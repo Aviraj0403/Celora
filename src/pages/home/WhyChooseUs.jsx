@@ -1,5 +1,4 @@
-import React from "react";
-import { createElement } from "react";
+import React, { createElement } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Gift, Palette, Sparkles, Sun } from "lucide-react";
 import makeupImage from "../../image/celora/about-story.jpg";
@@ -8,77 +7,100 @@ const reasons = [
   {
     icon: Palette,
     title: "Your shade, your call",
-    text: "Beauty has no single look. Choose the colours and finishes that feel right on you.",
+    text: "Discover rich pigments, sheer tints and skin-loving finishes made for real Indian undertones.",
   },
   {
     icon: Sun,
     title: "Made for your everyday",
-    text: "Makeup, lips, skincare, haircare and fragrance, sorted by category so you can shop your routine.",
+    text: "Makeup, lips, skincare, haircare and fragrance organised cleanly so you build your routine fast.",
   },
   {
     icon: Sparkles,
-    title: "For every face",
-    text: "All skin tones and all genders are welcome here. Wear a little or wear a lot.",
+    title: "Curated for every tone",
+    text: "Thoughtful formulas tested for everyday wear—whether you go bare-faced or full glam.",
   },
   {
     icon: Gift,
-    title: "Nice to give",
-    text: "Mark a birthday, a celebration or just because with something picked for them.",
+    title: "Gift sets worth keeping",
+    text: "Pick curated beauty combos and gift sets ready for birthdays, festivals or self-care Sundays.",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
     <section aria-labelledby="why-celora-heading">
-      <div className="relative mx-auto overflow-hidden rounded-[24px] border border-[#e2d3dc] bg-[#f5eae7] px-5 py-7 sm:rounded-[32px] sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
-        <div className="mb-7 flex items-center gap-4 sm:mb-10">
-          <span className="size-1.5 shrink-0 rounded-full bg-[#a73557]" aria-hidden="true" />
-          <p className="text-[11px] font-medium tracking-[.2em] text-[#744e64] sm:text-[11px]">THE CELORA WAY</p>
-          <span className="h-px flex-1 bg-[#d5bfcc]" aria-hidden="true" />
-          <span className="hidden text-[11px] tracking-[.12em] text-[#946681] sm:block">GLOW, IN YOUR OWN SHADE</span>
+      <div className="relative mx-auto overflow-hidden rounded-3xl border border-border bg-surface px-5 py-8 shadow-[0_6px_24px_rgba(25,17,24,0.04)] sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+        <div className="mb-7 flex items-center gap-3 sm:mb-9">
+          <span className="size-2 shrink-0 rounded-full bg-primary-600" aria-hidden="true" />
+          <p className="celora-eyebrow">THE CELORA PROMISE</p>
+          <span className="h-px flex-1 bg-border" aria-hidden="true" />
+          <span className="hidden text-[11px] font-semibold tracking-[0.14em] text-text-muted sm:block">
+            GLOW, IN YOUR OWN SHADE
+          </span>
         </div>
 
-        <div className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[.85fr_1.15fr] md:gap-9 lg:gap-14 xl:gap-20">
-          <figure className="relative mx-auto min-w-0 w-full max-w-[460px] md:mx-0">
-            <div className="absolute -inset-2 rounded-t-[220px] rounded-b-[20px] border border-[#bb9aad]/60 sm:-inset-3" aria-hidden="true" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[210px] rounded-b-xl bg-[#e5aebe]">
-              <img src={makeupImage} alt="A makeup artist applying lip colour to a person wearing pink eyeshadow and winged eyeliner" className="h-full w-full object-cover object-[45%_center]" loading="lazy" width="1400" height="933" />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#35192b]/65 to-transparent" aria-hidden="true" />
-              <figcaption className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3 text-[#feebe6] sm:bottom-8 sm:left-8 sm:right-8">
-                <span className="font-serif text-2xl leading-tight sm:text-3xl">Your colour.<br /><em>Your way.</em></span>
-                <Sparkles className="size-8 shrink-0 opacity-80" strokeWidth={1} aria-hidden="true" />
+        <div className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10 lg:gap-14">
+          <figure className="relative mx-auto min-w-0 w-full max-w-[420px] md:mx-0">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-primary-100 bg-primary-50">
+              <img
+                src={makeupImage}
+                alt="A makeup artist applying lip colour to a person wearing pink eyeshadow and winged eyeliner"
+                className="h-full w-full object-cover object-[45%_center]"
+                loading="lazy"
+                width="1400"
+                height="933"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-surface-plum/85 via-surface-plum/30 to-transparent"
+                aria-hidden="true"
+              />
+              <figcaption className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 text-white sm:bottom-7 sm:left-7 sm:right-7">
+                <span className="font-serif text-2xl leading-tight text-white sm:text-3xl">
+                  Your colour.
+                  <br />
+                  <em className="text-primary-300">Your way.</em>
+                </span>
+                <Sparkles className="size-7 shrink-0 text-primary-200" strokeWidth={1.3} aria-hidden="true" />
               </figcaption>
             </div>
           </figure>
 
           <div className="min-w-0">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.2em] text-[#a63557]">Why choose Celora</p>
-            <h2 id="why-celora-heading" className="max-w-[600px] font-serif text-[34px] font-normal leading-[1.12] tracking-[-.035em] text-[#3f2736] sm:text-[42px] xl:text-[52px]">More you.<br /><em className="font-normal text-[#a63557]">In every shade.</em></h2>
-            <p className="mt-4 max-w-[490px] text-[13px] leading-7 text-[#7b5c6e] sm:text-sm">A swipe of colour. A favourite scent. A few minutes that are yours. We believe beauty should fit you, not the other way round.</p>
+            <p className="celora-eyebrow mb-2">Why Shop Celora</p>
+            <h2
+              id="why-celora-heading"
+              className="max-w-[560px] font-serif text-3xl font-semibold leading-[1.1] text-brand-text sm:text-4xl lg:text-[46px]"
+            >
+              Beauty essentials made{" "}
+              <em className="font-medium text-primary-600">for real routines.</em>
+            </h2>
+            <p className="mt-3 max-w-[490px] text-sm leading-relaxed text-text-secondary">
+              One swipe of velvet colour, one soothing serum step. Thoughtful essentials curated for daily confidence.
+            </p>
 
-            <div className="mt-7 grid gap-x-7 gap-y-6 sm:grid-cols-2 lg:mt-8 lg:gap-y-8">
+            <div className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:mt-8">
               {reasons.map(({ icon, title, text }, index) => (
-                <div key={title} className="group border-t border-[#d5c0cc] pt-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    {createElement(icon, { className: "size-5 text-[#a63557] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none", strokeWidth: 1.4, "aria-hidden": true })}
-                    <span className="font-serif text-sm italic text-[#ab829a]">0{index + 1}</span>
+                <div key={title} className="group rounded-2xl border border-border bg-brand-bg/70 p-4 transition-colors hover:border-primary-200 hover:bg-primary-50/40">
+                  <div className="mb-2.5 flex items-center justify-between">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-surface text-primary-600 border border-border">
+                      {createElement(icon, { size: 17, strokeWidth: 1.8, "aria-hidden": true })}
+                    </span>
+                    <span className="font-serif text-sm italic text-text-muted">0{index + 1}</span>
                   </div>
-                  <h3 className="font-sans text-sm font-semibold text-[#492d3f] lg:text-[15px]">{title}</h3>
-                  <p className="mt-1.5 text-xs leading-[1.8] text-[#816174] lg:text-[13px]">{text}</p>
+                  <h3 className="font-sans text-sm font-bold text-brand-text">{title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-text-secondary">{text}</p>
                 </div>
               ))}
             </div>
 
-            <Link to="/#categories" className="mt-7 inline-flex items-center gap-5 rounded-full bg-[#892b47] px-6 py-3.5 text-xs font-medium text-[#feede8] transition-colors hover:bg-[#66224d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#892b47] lg:mt-8">
-              Start exploring<ArrowUpRight size={16} aria-hidden="true" />
+            <Link
+              to="/#categories"
+              className="mt-7 celora-btn-primary rounded-full !px-6 !py-3 text-xs uppercase tracking-wider"
+            >
+              Start Exploring
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
-        </div>
-
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#d5c0cc] pt-5 text-[11px] tracking-[.16em] text-[#8b5c77] sm:mt-12 sm:gap-x-9 sm:text-[11px]">
-          <span>FOR YOUR FACE</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#c5466c]" />
-          <span>FOR YOUR ROUTINE</span><span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#c5466c]" />
-          <span>FOR YOUR LOVED ONES</span>
         </div>
       </div>
     </section>

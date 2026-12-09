@@ -97,12 +97,14 @@ export default function CategoryDetails() {
         </nav>
 
         {/* Heading */}
-        <div className="text-center mb-8 md:mb-10">
+        <div className="mb-7 rounded-2xl border border-border bg-surface px-5 py-6 text-center shadow-xs sm:mb-9 sm:py-7">
           <p className="celora-eyebrow mb-1.5">Collection</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-brand-text">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-brand-text">
             {categoryName || categorySlug}
           </h1>
-          <div className="mt-3 mx-auto h-px w-16 bg-border-strong" aria-hidden="true" />
+          <p className="mt-2 text-xs font-medium text-text-muted">
+            {products.length} {products.length === 1 ? "product" : "products"} available
+          </p>
         </div>
 
         {/* Product Grid */}

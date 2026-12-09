@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   getMenuCategories,
@@ -55,11 +55,21 @@ export default function MobileSearchPage() {
     staleTime: 10 * 60 * 1000,
   });
   const POPULAR_SEARCHES = (popularData?.products || []).map((p) => p?.name).filter(Boolean).slice(0, 5);
-  const [query, setQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
+  const [query, setQuery] = useState(initialQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQuery.trim());
   const [recentSearches, setRecentSearches] = useState(readRecentSearches);
   const navigate = useNavigate();
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    const paramQuery = searchParams.get("q") || "";
+    if (paramQuery) {
+      setQuery(paramQuery);
+      setDebouncedQuery(paramQuery.trim());
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     inputRef.current?.focus();

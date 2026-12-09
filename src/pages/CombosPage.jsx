@@ -29,14 +29,13 @@ export default function CombosPage() {
           <span className="text-brand-text">Combos</span>
         </nav>
 
-        <div className="mb-8 sm:mb-10 text-center">
+        <div className="mb-7 rounded-2xl border border-border bg-surface px-5 py-6 text-center shadow-xs sm:mb-9 sm:py-8">
           <p className="celora-eyebrow mb-1.5">Value Sets</p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-medium text-brand-text">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-brand-text">
             Combos &amp; <span className="italic text-primary-600">Bundles</span>
           </h1>
-          <div className="mt-3 mx-auto h-px w-16 bg-border-strong" aria-hidden="true" />
-          <p className="mx-auto mt-3 max-w-xl text-sm text-text-secondary">
-            Your favourites, bundled together
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-text-secondary">
+            Complete beauty routines bundled together with extra savings
           </p>
         </div>
 

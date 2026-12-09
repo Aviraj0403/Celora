@@ -1,75 +1,75 @@
 @import "tailwindcss";
 
 @theme {
-  /* Celora Editorial Beauty Palette:
-     - Rose (action & highlights)
-     - Champagne (warm luxury accent)
-     - Plum (deep contrast & dark surfaces)
-     - Warm Blush Ivory (canvas & pearl cards) */
-  --color-primary-50: #FFF4F7;
-  --color-primary-100: #FCE3EA;
-  --color-primary-200: #F5C3D2;
-  --color-primary-300: #EB99B2;
-  --color-primary-400: #DA6E90;
-  --color-primary-500: #C6486E;
-  --color-primary-600: #A63557;
-  --color-primary-700: #872845;
-  --color-primary-800: #691E36;
-  --color-primary-900: #491426;
+  /* Celora Beauty Commerce Palette (Nykaa-inspired crisp porcelain, beauty rose-magenta, midnight plum, champagne gold):
+     - Primary: Vivid Beauty Rose-Magenta (#E80071)
+     - Secondary: Warm Champagne Gold (#C59B5E)
+     - Accent / Dark Surface: Midnight Plum (#1D0F18)
+     - Brand Ground / Surface: Crisp Porcelain & Pure Studio White */
+  --color-primary-50: #FFF0F6;
+  --color-primary-100: #FFD9EA;
+  --color-primary-200: #FFB2D4;
+  --color-primary-300: #FF7DB7;
+  --color-primary-400: #FA3E92;
+  --color-primary-500: #F0167E;
+  --color-primary-600: #E80071;
+  --color-primary-700: #C2005D;
+  --color-primary-800: #990049;
+  --color-primary-900: #6E0035;
 
-  --color-secondary-50: #FCF8F2;
-  --color-secondary-100: #F5ECDC;
-  --color-secondary-200: #EBD8B7;
-  --color-secondary-300: #DEC294;
-  --color-secondary-400: #D1AE78;
-  --color-secondary-500: #C49B5E;
+  --color-secondary-50: #FDF9F3;
+  --color-secondary-100: #F8EFE1;
+  --color-secondary-200: #EEDBBF;
+  --color-secondary-300: #E2C496;
+  --color-secondary-400: #D4AC72;
+  --color-secondary-500: #C59B5E;
   --color-secondary-600: #A57F47;
   --color-secondary-700: #826236;
   --color-secondary-800: #604827;
   --color-secondary-900: #3F2F19;
 
-  --color-accent-50: #FBF1F8;
-  --color-accent-100: #F2DCEC;
-  --color-accent-200: #E2B7D5;
-  --color-accent-300: #CB89B6;
-  --color-accent-400: #A5548B;
-  --color-accent-500: #5B1F45;
-  --color-accent-600: #4B1939;
-  --color-accent-700: #3B132D;
-  --color-accent-800: #2B1C26;
-  --color-accent-900: #1E111A;
+  --color-accent-50: #FDF2F8;
+  --color-accent-100: #F7DFED;
+  --color-accent-200: #EBBAD8;
+  --color-accent-300: #D88AB9;
+  --color-accent-400: #AF4B87;
+  --color-accent-500: #3F142D;
+  --color-accent-600: #331024;
+  --color-accent-700: #270B1B;
+  --color-accent-800: #1D0F18;
+  --color-accent-900: #140810;
 
   /* Semantic Surface, Text & Border Tokens */
-  --color-brand-bg: #FAF4F2;
-  --color-surface: #FFFDFC;
-  --color-surface-muted: #F3E8E5;
-  --color-surface-plum: #2B1C26;
+  --color-brand-bg: #FAF8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4EFF2;
+  --color-surface-plum: #1D0F18;
 
-  --color-brand-text: #2A1A24;
-  --color-text-secondary: #5E4654;
-  --color-text-muted: #846A78;
+  --color-brand-text: #191118;
+  --color-text-secondary: #53454E;
+  --color-text-muted: #7C6D77;
 
-  --color-border: #E8D9D4;
-  --color-border-strong: #D6BFC7;
+  --color-border: #ECE3E8;
+  --color-border-strong: #DACAD2;
 
-  --color-secondary: #C49B5E;
-  --color-accent: #5B1F45;
+  --color-secondary: #C59B5E;
+  --color-accent: #3F142D;
 
   /* Semantic Status */
-  --color-success-bg: #EEF7F1;
-  --color-success-border: #C4E0CE;
-  --color-success-text: #276344;
-  --color-warning-bg: #FDF7EC;
-  --color-warning-border: #EDD7B2;
-  --color-warning-text: #8D5B16;
-  --color-danger-bg: #FDF0F3;
-  --color-danger-border: #F2C4CE;
-  --color-danger-text: #A82845;
+  --color-success-bg: #ECF8F2;
+  --color-success-border: #BFE6D1;
+  --color-success-text: #166534;
+  --color-warning-bg: #FEF7EC;
+  --color-warning-border: #F2D8AE;
+  --color-warning-text: #92540A;
+  --color-danger-bg: #FFF1F3;
+  --color-danger-border: #FBCAD3;
+  --color-danger-text: #BE123C;
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-cinzel: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -82,14 +82,13 @@
     background-color: var(--color-brand-bg);
     color: var(--color-brand-text);
     font-family: var(--font-sans);
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
     color: var(--color-brand-text);
     letter-spacing: -0.02em;
   }
@@ -104,11 +103,11 @@
 @layer components {
   .celora-container {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1360px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
   }
 
   @media (min-width: 640px) {
@@ -129,13 +128,13 @@
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 1rem;
-    box-shadow: 0 2px 12px rgba(42, 26, 36, 0.035);
+    box-shadow: 0 2px 10px rgba(25, 17, 24, 0.035);
     transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
 
   .celora-card-interactive:hover {
-    border-color: var(--color-border-strong);
-    box-shadow: 0 12px 28px -8px rgba(42, 26, 36, 0.09);
+    border-color: var(--color-primary-200);
+    box-shadow: 0 14px 30px -10px rgba(232, 0, 113, 0.14), 0 4px 12px rgba(25, 17, 24, 0.04);
   }
 
   .celora-btn-primary {
@@ -145,18 +144,18 @@
     gap: 0.5rem;
     background-color: var(--color-primary-600);
     color: #ffffff;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.875rem;
     line-height: 1;
     border-radius: 0.75rem;
     padding: 0.8125rem 1.375rem;
-    box-shadow: 0 2px 8px rgba(166, 53, 87, 0.18);
+    box-shadow: 0 4px 14px rgba(232, 0, 113, 0.22);
     transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   }
 
   .celora-btn-primary:hover:not(:disabled) {
     background-color: var(--color-primary-700);
-    box-shadow: 0 6px 16px rgba(166, 53, 87, 0.22);
+    box-shadow: 0 8px 20px rgba(232, 0, 113, 0.28);
   }
 
   .celora-btn-primary:active:not(:disabled) {
@@ -177,7 +176,7 @@
     background-color: var(--color-surface);
     color: var(--color-brand-text);
     border: 1px solid var(--color-border-strong);
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.875rem;
     line-height: 1;
     border-radius: 0.75rem;
@@ -188,7 +187,7 @@
   .celora-btn-secondary:hover:not(:disabled) {
     border-color: var(--color-primary-600);
     background-color: var(--color-primary-50);
-    color: var(--color-primary-700);
+    color: var(--color-primary-600);
   }
 
   .celora-btn-secondary:active:not(:disabled) {
@@ -222,15 +221,15 @@
 
   .celora-input:focus {
     border-color: var(--color-primary-600);
-    box-shadow: 0 0 0 3px rgba(166, 53, 87, 0.12);
+    box-shadow: 0 0 0 3px rgba(232, 0, 113, 0.12);
   }
 
   .celora-eyebrow {
     font-family: var(--font-sans);
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     color: var(--color-primary-600);
   }
 }
@@ -250,7 +249,7 @@
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.25s ease-out;
+  animation: fadeIn 0.2s ease-out;
 }
 
 /* Two-line clamp utility */
@@ -264,7 +263,7 @@
 
 /* Visible keyboard focus everywhere */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid #A63557;
+  outline: 2px solid #E80071;
   outline-offset: 2px;
 }
 

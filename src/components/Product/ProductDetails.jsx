@@ -301,7 +301,12 @@ export default function ProductDetails() {
           <nav className="flex items-center gap-2 text-xs font-medium text-text-muted">
             <span className="hover:text-primary-600 cursor-pointer transition-colors" onClick={() => navigate("/")}>Home</span>
             <ChevronRight size={13} className="text-border-strong shrink-0" />
-            <span className="hover:text-primary-600 cursor-pointer transition-colors">{category?.name}</span>
+            <span
+              className="hover:text-primary-600 cursor-pointer transition-colors"
+              onClick={() => category?.slug && navigate(`/${category.slug}`)}
+            >
+              {category?.name}
+            </span>
             <ChevronRight size={13} className="text-border-strong shrink-0" />
             <span className="text-brand-text truncate max-w-[170px] sm:max-w-none">{name}</span>
           </nav>
@@ -313,7 +318,7 @@ export default function ProductDetails() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16">
 
           {/* ══ LEFT — image panel & Trust Info ══ */}
-          <div className="flex flex-col gap-6 lg:sticky lg:top-28 h-max">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-32 h-max">
             
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               {/* Thumbnails column */}
@@ -429,15 +434,19 @@ export default function ProductDetails() {
             </div>
 
             {/* Price */}
-            <div className="flex flex-wrap items-baseline gap-3 pb-5 border-b border-border">
-              <span className="text-2xl sm:text-3xl font-semibold text-brand-text tabular-nums">₹{price.toLocaleString("en-IN")}</span>
-              {mrp > price && (
-                <>
-                  <span className="text-base text-text-muted line-through tabular-nums">₹{mrp.toLocaleString("en-IN")}</span>
-                  <span className="text-xs font-semibold uppercase tracking-wider bg-success-bg text-success-text border border-success-border px-2.5 py-0.5 rounded-full">{disc}% Off</span>
-                </>
-              )}
-              <span className="text-xs text-text-muted w-full">Inclusive of all taxes</span>
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50/40 p-4">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <span className="text-2xl sm:text-3xl font-bold text-brand-text tabular-nums">₹{price.toLocaleString("en-IN")}</span>
+                {mrp > price && (
+                  <>
+                    <span className="text-base text-text-muted line-through tabular-nums">₹{mrp.toLocaleString("en-IN")}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider bg-success-bg text-success-text border border-success-border px-2.5 py-0.5 rounded-full">{disc}% Off</span>
+                  </>
+                )}
+              </div>
+              <span className="text-xs text-text-muted w-full">
+                Inclusive of all taxes {mrp > price ? `· You save ₹${(mrp - price).toLocaleString("en-IN")}` : ""}
+              </span>
             </div>
 
             {/* Combo contents */}
@@ -568,16 +577,16 @@ export default function ProductDetails() {
               <button
                 onClick={doAdd}
                 disabled={soldOut}
-                className="flex-1 celora-btn-secondary py-3.5 text-sm font-semibold"
+                className="flex-1 celora-btn-primary py-3.5 text-sm font-bold"
               >
-                <ShoppingBag size={17} strokeWidth={1.8} /> {soldOut ? "Out of stock" : "Add to Bag"}
+                <ShoppingBag size={17} strokeWidth={2} /> {soldOut ? "Out of stock" : "Add to Bag"}
               </button>
               <button
                 onClick={doBuy}
                 disabled={soldOut}
-                className="flex-1 celora-btn-primary py-3.5 text-sm font-semibold"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-surface-plum px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-600 disabled:opacity-50"
               >
-                <Zap size={16} strokeWidth={1.9} /> Buy Now
+                <Zap size={16} strokeWidth={2} /> Buy Now
               </button>
             </div>
             <GrowthSlot name="productPage.afterActions" product={product} variant={variant} soldOut={soldOut} />

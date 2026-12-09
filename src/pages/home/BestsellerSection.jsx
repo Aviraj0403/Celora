@@ -47,23 +47,23 @@ export default function BestsellerSection({ categorySlug }) {
       className="scroll-mt-24 overflow-x-hidden bg-brand-bg"
     >
       <div className="relative mx-auto min-w-0 max-w-full">
-        <div className="mb-4 flex items-end justify-between gap-3">
+        <div className="mb-5 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="celora-eyebrow mb-1">Most Loved</p>
-            <h2 className="font-serif text-[24px] font-medium leading-tight text-brand-text sm:text-[32px]">
-              Popular <em className="font-normal text-primary-600">Products</em>
+            <p className="celora-eyebrow mb-1">Top Rated Picks</p>
+            <h2 className="font-sans text-xl font-bold leading-tight text-brand-text sm:text-2xl">
+              Bestsellers at <span className="text-primary-600">Celora</span>
             </h2>
             <p className="mt-1 text-xs text-text-secondary sm:text-sm">
-              Picks from our best sellers
+              Customer-loved beauty staples on repeat
             </p>
           </div>
 
           <Link
             to="/new-products"
-            className="celora-btn-secondary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-medium sm:!px-4"
+            className="celora-btn-secondary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-semibold sm:!px-4"
           >
             <span className="sm:hidden">View All</span>
-            <span className="hidden sm:inline">View All Best Sellers</span>
+            <span className="hidden sm:inline">Shop All Bestsellers</span>
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>

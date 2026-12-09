@@ -129,7 +129,7 @@ export default function WalletPage() {
           email: user?.email || '',
           contact: user?.phoneNumber || '',
         },
-        theme: { color: '#A63557' },
+        theme: { color: '#E80071' },
       });
       rzp.on?.('payment.failed', (resp) => {
         setTopUpLoading(false);

@@ -116,7 +116,7 @@ const StoreBotWidget = () => {
 
   if (!cfg) return null;
 
-  const color = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(cfg.brandColor || "") ? cfg.brandColor : "#A63557";
+  const color = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(cfg.brandColor || "") ? cfg.brandColor : "#E80071";
   const side = cfg.position === "left" ? "left" : "right";
   const name = cfg.name || "Assistant";
   const avatar = typeof cfg.avatarUrl === "string" && cfg.avatarUrl.startsWith("https://") ? cfg.avatarUrl : "";

@@ -37,12 +37,12 @@ createRoot(document.getElementById('root')).render(
                 toastOptions={{
                   duration: 3000,
                   style: {
-                    background: '#2B1C26',
-                    color: '#FFFDFC',
-                    border: '1px solid rgba(196, 155, 94, 0.35)',
+                    background: '#1D0F18',
+                    color: '#FFFFFF',
+                    border: '1px solid rgba(232, 0, 113, 0.35)',
                     borderRadius: '14px',
                     fontSize: '13px',
-                    fontFamily: 'Outfit, sans-serif',
+                    fontFamily: 'Plus Jakarta Sans, Outfit, sans-serif',
                     padding: '10px 16px',
                   },
                 }}

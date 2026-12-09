@@ -49,23 +49,23 @@ export default function HomeNewArrivals() {
       className="scroll-mt-24 overflow-x-hidden bg-brand-bg"
     >
       <div className="relative mx-auto min-w-0 max-w-full">
-        <div className="mb-4 flex items-end justify-between gap-3">
+        <div className="mb-5 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="celora-eyebrow mb-1">Fresh On The Shelf</p>
-            <h2 className="font-serif text-[24px] font-medium leading-tight text-brand-text sm:text-[32px]">
-              New <em className="font-normal text-primary-600">Arrivals</em>
+            <h2 className="font-sans text-xl font-bold leading-tight text-brand-text sm:text-2xl">
+              Just In: <span className="text-primary-600">New Arrivals</span>
             </h2>
             <p className="mt-1 text-xs text-text-secondary sm:text-sm">
-              Just in on the Celora shelf
+              Latest launches for your everyday vanity
             </p>
           </div>
 
           <Link
             to="/new-products"
-            className="celora-btn-primary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-medium sm:!px-4"
+            className="celora-btn-primary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-semibold sm:!px-4"
           >
             <span className="sm:hidden">View All</span>
-            <span className="hidden sm:inline">View All New Arrivals</span>
+            <span className="hidden sm:inline">Explore All New</span>
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>

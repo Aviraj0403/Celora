@@ -7,9 +7,9 @@ import { Link } from "react-router-dom";
  */
 export default function BrandMark({ variant = "dark", size = "md", to = "/", className = "" }) {
   const sizes = {
-    sm: { mark: "h-9 w-9", title: "text-xl", cap: "text-[11px]" },
-    md: { mark: "h-11 w-11", title: "text-2xl", cap: "text-[11px]" },
-    lg: { mark: "h-14 w-14", title: "text-3xl", cap: "text-[11px]" },
+    sm: { mark: "h-8 w-8 sm:h-9 sm:w-9", title: "text-lg sm:text-xl", cap: "text-[9.5px] sm:text-[10px]" },
+    md: { mark: "h-10 w-10 sm:h-11 sm:w-11", title: "text-xl sm:text-2xl", cap: "text-[10px]" },
+    lg: { mark: "h-12 w-12 sm:h-14 sm:w-14", title: "text-2xl sm:text-3xl", cap: "text-[11px]" },
   }[size];
   const light = variant === "light";
 
@@ -18,26 +18,26 @@ export default function BrandMark({ variant = "dark", size = "md", to = "/", cla
       <img src="/favicon.svg" alt="" aria-hidden="true" className={`shrink-0 ${sizes.mark}`} />
       <span className="leading-none">
         <strong
-          className={`block font-serif font-semibold uppercase tracking-[0.18em] ${sizes.title} ${
+          className={`block font-serif font-semibold uppercase tracking-[0.16em] ${sizes.title} ${
             light ? "text-white" : "text-brand-text"
           }`}
         >
           Celora
         </strong>
         <small
-          className={`mt-1 block whitespace-nowrap uppercase tracking-[0.2em] ${sizes.cap} ${
+          className={`mt-0.5 block whitespace-nowrap font-sans font-semibold uppercase tracking-[0.18em] ${sizes.cap} ${
             light ? "text-secondary-200" : "text-primary-600"
           }`}
         >
-          Your own shade
+          Beauty Store
         </small>
       </span>
     </>
   );
 
-  if (!to) return <span className={`flex items-center gap-3 ${className}`}>{content}</span>;
+  if (!to) return <span className={`flex items-center gap-2.5 ${className}`}>{content}</span>;
   return (
-    <Link to={to} aria-label="Celora home" className={`flex items-center gap-3 ${className}`}>
+    <Link to={to} aria-label="Celora home" className={`flex items-center gap-2.5 ${className}`}>
       {content}
     </Link>
   );

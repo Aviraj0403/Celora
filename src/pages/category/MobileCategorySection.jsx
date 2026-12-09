@@ -44,7 +44,7 @@ export default function MobileCategorySection() {
               onClick={() => handleCategoryClick(cat.slug)}
               className="group flex min-w-[68px] flex-col items-center justify-center text-center transition active:scale-95"
             >
-              <div className="mb-1.5 h-16 w-16 overflow-hidden rounded-full border border-border bg-surface-muted p-1 transition-colors group-hover:border-primary-500">
+              <div className="mb-1.5 h-16 w-16 overflow-hidden rounded-full border-2 border-primary-200 bg-primary-50/40 p-0.5 transition-all group-hover:border-primary-600">
                 <img
                   src={cat.image?.[1] || cat.image?.[0]}
                   alt={cat.name}
@@ -53,7 +53,7 @@ export default function MobileCategorySection() {
                   decoding="async"
                 />
               </div>
-              <span className="max-w-[74px] truncate text-[11px] font-medium text-brand-text group-hover:text-primary-600">
+              <span className="max-w-[74px] truncate text-[11px] font-semibold text-brand-text group-hover:text-primary-600">
                 {cat.name}
               </span>
             </button>

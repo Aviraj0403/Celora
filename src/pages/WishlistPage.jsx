@@ -158,7 +158,7 @@ export default function WishlistPage() {
               return (
                 <div key={item._id} className="celora-card celora-card-interactive overflow-hidden flex flex-col justify-between group">
                   <div>
-                    <div className="relative aspect-square bg-surface-muted/45 p-3 sm:p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
+                    <div className="relative aspect-[4/4.2] bg-[#FAF7F9] p-3 sm:p-4 flex items-center justify-center cursor-pointer" onClick={() => navigate(productPath(item))}>
                       <img
                         src={imageUrl}
                         alt={item.name}
@@ -169,18 +169,23 @@ export default function WishlistPage() {
                       <button
                         onClick={(e) => { e.stopPropagation(); handleRemove(item); }}
                         aria-label="Remove from wishlist"
-                        className="absolute top-3 right-3 p-2 bg-surface/90 text-text-muted hover:text-danger-text rounded-full border border-border transition-colors"
+                        className="absolute top-2.5 right-2.5 p-2 bg-surface/95 text-text-muted hover:text-danger-text rounded-full border border-border transition-colors shadow-xs"
                         title="Remove from wishlist"
                       >
-                        <Trash2 size={15} />
+                        <Trash2 size={14} />
                       </button>
                     </div>
 
                     <div className="p-3.5 sm:p-4">
-                      <h3 className="font-sans font-medium text-brand-text text-sm line-clamp-2 mb-2 cursor-pointer hover:text-primary-600 transition-colors" onClick={() => navigate(productPath(item))}>{item.name || item.title}</h3>
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-base sm:text-lg font-semibold text-brand-text tabular-nums">₹{price}</span>
-                        {realPrice > price && <span className="text-xs text-text-muted line-through tabular-nums">₹{realPrice}</span>}
+                      <h3 className="font-sans font-semibold text-brand-text text-sm line-clamp-2 mb-2 cursor-pointer hover:text-primary-600 transition-colors" onClick={() => navigate(productPath(item))}>{item.name || item.title}</h3>
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="text-base sm:text-lg font-bold text-brand-text tabular-nums">₹{Number(price).toLocaleString("en-IN")}</span>
+                        {realPrice > price && (
+                          <>
+                            <span className="text-xs text-text-muted line-through tabular-nums">₹{Number(realPrice).toLocaleString("en-IN")}</span>
+                            <span className="text-[11px] font-bold text-success-text">{Math.round(((realPrice - price) / realPrice) * 100)}% Off</span>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>

@@ -52,20 +52,20 @@ export default function ComboSection({ categorySlug }) {
       className="scroll-mt-24 overflow-x-hidden bg-brand-bg"
     >
       <div className="relative mx-auto min-w-0 max-w-full">
-        <div className="mb-4 flex items-end justify-between gap-3">
+        <div className="mb-5 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="celora-eyebrow mb-1">Curated Sets</p>
-            <h2 className="font-serif text-[24px] font-medium leading-tight text-brand-text sm:text-[32px]">
-              Combo <em className="font-normal text-primary-600">Products</em>
+            <p className="celora-eyebrow mb-1">Value Beauty Sets</p>
+            <h2 className="font-sans text-xl font-bold leading-tight text-brand-text sm:text-2xl">
+              Curated <span className="text-primary-600">Combos &amp; Kits</span>
             </h2>
             <p className="mt-1 text-xs text-text-secondary sm:text-sm">
-              Your favourites, bundled together
+              Complete routines bundled together for extra savings
             </p>
           </div>
 
           <Link
             to="/combos"
-            className="celora-btn-secondary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-medium sm:!px-4"
+            className="celora-btn-secondary shrink-0 rounded-full !px-3.5 !py-2 text-xs font-semibold sm:!px-4"
           >
             <span className="sm:hidden">View All</span>
             <span className="hidden sm:inline">View All Combos</span>
