@@ -58,6 +58,7 @@ export default function ProductCardShell({
         className="relative aspect-[4/4.2] cursor-pointer overflow-hidden bg-[#FAF7F9]"
         onClick={handleProductClick}
       >
+        <img src={productImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-2xl" loading="lazy" decoding="async" />
         <img
           src={productImage}
           alt={product.name}
@@ -65,7 +66,7 @@ export default function ProductCardShell({
           decoding="async"
           width="400"
           height="420"
-          className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.04]"
+          className="relative h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.04]"
         />
 
         {/* Top-Left Editorial Badges */}

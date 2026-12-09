@@ -62,7 +62,7 @@ export default function ApplyCouponPanel({ isOpen, onClose, onApply, appliedCoup
   const minOk = (o) => !(Number(o.minOrderAmount) > 0) || Number(totalAmount) >= Number(o.minOrderAmount);
 
   return createPortal(
-    <div className="fixed inset-0 z-[400]" role="dialog" aria-modal="true" aria-label="Coupons and offers">
+    <div className="fixed inset-0 z-[10050]" role="dialog" aria-modal="true" aria-label="Coupons and offers">
       <button
         type="button"
         aria-label="Close coupons"

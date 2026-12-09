@@ -345,7 +345,7 @@ export default function ProductDetails() {
               </div>
 
               {/* Main image */}
-              <div className="relative flex-1 aspect-square sm:aspect-auto sm:min-h-[440px] celora-card overflow-hidden flex items-center justify-center group order-1 sm:order-2 bg-surface">
+              <div className="relative flex-1 aspect-square w-full sm:max-h-[520px] celora-card overflow-hidden group order-1 sm:order-2 bg-surface">
                 {disc > 0 && (
                   <div className="absolute top-4 left-4 bg-primary-600 text-white text-[11px] font-semibold px-3 py-1 rounded-md z-10 uppercase tracking-wider shadow-xs">
                     {disc}% Off
@@ -363,12 +363,14 @@ export default function ProductDetails() {
                 >
                   <Heart size={18} className={wished ? "fill-primary-600 text-primary-600" : ""} strokeWidth={1.8} />
                 </button>
+                {/* Soft blurred copy of the photo fills the frame, so any image shape (wide, tall, screenshot) sits neatly inside the card */}
+                <img src={mainImg} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-40 blur-2xl" loading="lazy" decoding="async" />
                 <img
                   src={mainImg}
                   alt={name}
-                  width="420"
-                  height="420"
-                  className="h-full w-full sm:h-auto sm:w-auto sm:max-h-[420px] max-w-full object-contain p-5 sm:p-8 transition-transform duration-500 group-hover:scale-[1.03]"
+                  width="520"
+                  height="520"
+                  className="relative h-full w-full object-contain p-4 sm:p-6 transition-transform duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
                   decoding="async"
                 />

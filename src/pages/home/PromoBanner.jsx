@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import useStoreModule from "../../hooks/useStoreModule";
@@ -16,6 +16,7 @@ function PromoBannerInner() {
   const [promoBanners, setPromoBanners] = useState([featuredBanner]);
   const [current, setCurrent] = useState(0);
   const [interacting, setInteracting] = useState(false);
+  const touchX = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -66,6 +67,13 @@ function PromoBannerInner() {
         aria-label="Featured promotions"
         onMouseEnter={() => setInteracting(true)}
         onMouseLeave={() => setInteracting(false)}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchX.current == null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 45 && promoBanners.length > 1) moveSlide(dx < 0 ? 1 : -1);
+        }}
         onFocusCapture={() => setInteracting(true)}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
@@ -85,6 +93,10 @@ function PromoBannerInner() {
               aria-hidden={index !== current}
               inert={index !== current ? true : undefined}
             >
+              {!banner.featured && (
+                // Blurred copy fills the frame so banners of any shape show in full, with no crop and no empty bars.
+                <img src={banner.bannerImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" loading="lazy" />
+              )}
               <img
                 src={banner.bannerImage}
                 alt={
@@ -95,9 +107,10 @@ function PromoBannerInner() {
                 className={
                   banner.featured
                     ? "absolute inset-y-0 right-0 h-full w-[48%] object-cover object-[50%_48%]"
-                    : "h-full w-full object-cover object-[65%_center] sm:object-center"
+                    : "relative h-full w-full object-contain"
                 }
-                loading="lazy"
+                loading={index === 0 ? "eager" : "lazy"}
+                draggable={false}
               />
               {banner.featured && (
                 <>
