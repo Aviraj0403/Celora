@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getPublicSettings } from "../../services/settingsApi";
 
 import BrandMark from "../../components/BrandMark";
-import loginBg from "../../image/celora/hero-2.jpg";
+import GenZBackdrop from "../../components/GenZBackdrop";
 
 const OTP_LENGTH = 6;
 
@@ -141,11 +141,9 @@ const SignInPage = () => {
   const primaryBtn = "w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white py-3.5 rounded-xl transition-all active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 font-semibold text-sm shadow-lg";
 
   return (
-    <div
-      className="flex items-center justify-center md:justify-end min-h-screen bg-cover bg-center px-4 py-8 pb-24 md:pb-8 md:pr-16 lg:pr-24 relative overflow-hidden font-sans bg-surface-plum"
-      style={{ backgroundImage: `linear-gradient(rgba(43,28,38,0.52), rgba(43,28,38,0.78)), url(${loginBg})` }}
-    >
-      <div className="w-full max-w-md bg-surface-plum/85 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15 relative z-10">
+    <div className="flex items-center justify-center md:justify-end min-h-screen px-4 py-8 pb-24 md:pb-8 md:pr-16 lg:pr-24 relative overflow-hidden font-sans bg-surface-plum">
+      <GenZBackdrop />
+      <div className="w-full max-w-md bg-[#1a0a17]/80 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 relative z-10">
         {/* Header */}
         <div className="text-center mb-7">
           <BrandMark variant="light" size="lg" className="inline-flex" />

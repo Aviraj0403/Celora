@@ -40,6 +40,8 @@ function Home() {
     } catch {
       return;
     }
+    // On phones the desktop category block is hidden: point the link at the round category row instead.
+    if (target && target.offsetParent === null && location.hash === "#categories") target = document.querySelector("#mobile-categories");
     if (!target) return;
     window.requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -49,14 +51,15 @@ function Home() {
   return (
     <div className="min-h-screen bg-brand-bg">
       <FloatingNewArrival />
-      <MobileCategorySection />
+      <div id="mobile-categories" className="md:hidden scroll-mt-16"><MobileCategorySection /></div>
       <div className="mx-auto max-w-[1920px]">
         <BannerSlider />
       </div>
 
       {/* Category & Merchandising Rails */}
       <div className="celora-container space-y-8 pb-10 pt-6 sm:space-y-10 sm:pb-12 sm:pt-8 lg:space-y-12">
-        <CategorySlider />
+        {/* Phones already have the round category row at the top, so this block is for larger screens only */}
+        <div className="hidden md:block"><CategorySlider /></div>
         <Reveal><OffersStrip /></Reveal>
         <Reveal><BestsellerSection /></Reveal>
         <Reveal><PromoBanner /></Reveal>

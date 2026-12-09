@@ -277,3 +277,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gen Z sign-in moodboard: photo columns drift in opposite directions; stickers bob. */
+@keyframes genz-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes genz-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes genz-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.genz-up { animation: genz-up var(--genz-speed, 50s) linear infinite; }
+.genz-down { animation: genz-down var(--genz-speed, 50s) linear infinite; }
+.genz-float { animation: genz-bob 5s ease-in-out infinite; }
