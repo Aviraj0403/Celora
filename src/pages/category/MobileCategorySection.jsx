@@ -19,12 +19,12 @@ export default function MobileCategorySection() {
   };
 
   return (
-    <div className="block border-b border-border bg-surface py-3.5 md:hidden">
-      <div className="scrollbar-hide flex items-start justify-start gap-3.5 overflow-x-auto px-4">
+    <div className="block bg-gradient-to-b from-primary-100/50 via-brand-bg to-brand-bg pb-3 pt-4 md:hidden">
+      <div className="scrollbar-hide flex items-start justify-start gap-4 overflow-x-auto px-4 pb-1">
         {isLoading &&
           Array.from({ length: 5 }).map((_, index) => (
-            <div key={index} className="flex min-w-[68px] flex-col items-center gap-1.5">
-              <div className="h-16 w-16 animate-pulse rounded-full bg-surface-muted" />
+            <div key={index} className="flex min-w-[72px] flex-col items-center gap-1.5">
+              <div className="h-[68px] w-[68px] animate-pulse rounded-full bg-surface-muted" />
               <div className="h-2.5 w-12 animate-pulse rounded bg-surface-muted" />
             </div>
           ))}
@@ -42,18 +42,20 @@ export default function MobileCategorySection() {
               type="button"
               key={cat._id}
               onClick={() => handleCategoryClick(cat.slug)}
-              className="group flex min-w-[68px] flex-col items-center justify-center text-center transition active:scale-95"
+              className="group flex min-w-[72px] flex-col items-center justify-center text-center transition active:scale-95"
             >
-              <div className="mb-1.5 h-16 w-16 overflow-hidden rounded-full border-2 border-primary-200 bg-primary-50/40 p-0.5 transition-all group-hover:border-primary-600">
-                <img
-                  src={cat.image?.[1] || cat.image?.[0]}
-                  alt={cat.name}
-                  className="h-full w-full rounded-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <div className="mb-2 rounded-full bg-gradient-to-br from-primary-300 via-primary-500 to-accent-400 p-[2px] shadow-[0_6px_14px_-6px_rgba(232,0,113,0.55)] transition-shadow group-active:shadow-none">
+                <div className="h-[64px] w-[64px] overflow-hidden rounded-full border-2 border-brand-bg bg-surface-muted">
+                  <img
+                    src={cat.image?.[1] || cat.image?.[0]}
+                    alt={cat.name}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
-              <span className="max-w-[74px] truncate text-[11px] font-semibold text-brand-text group-hover:text-primary-600">
+              <span className="max-w-[74px] truncate text-[11px] font-medium tracking-wide text-surface-plum group-hover:text-primary-600">
                 {cat.name}
               </span>
             </button>
