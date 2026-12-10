@@ -10,7 +10,6 @@ import ComboSection from "./ComboSection";
 import BeautyHighlightSection from "./BeautyHighlightSection";
 import WhyChooseUs from "./WhyChooseUs";
 import Reveal from "../../components/Reveal";
-import OffersStrip from "./OffersStrip";
 import RecentlyViewed from "./RecentlyViewed";
 import usePageMeta from "../../hooks/usePageMeta";
 
@@ -56,7 +55,7 @@ function Home() {
         <MobileCategorySection />
       </div>
 
-      {/* Hero Showcase + Service Promise Strip */}
+      {/* Luxury Hero Showcase + Service Promise Strip */}
       <div className="mx-auto max-w-[1920px]">
         <BannerSlider />
       </div>
@@ -66,8 +65,8 @@ function Home() {
         <CategorySlider />
       </div>
 
-      {/* Product Discovery First — Shoppers immediately see curated beauty products */}
-      <section className="mt-4 bg-surface border-y border-border/70 py-7 sm:py-9">
+      {/* Product Discovery First */}
+      <section className="mt-3 bg-surface border-y border-border/70 py-7 sm:py-9">
         <div className="celora-container">
           <BestsellerSection />
         </div>
@@ -90,9 +89,8 @@ function Home() {
         <RecentlyViewed />
       </div>
 
-      {/* Coupons, Promotional Spotlight & Brand Story — placed below product rails so they support rather than block discovery */}
+      {/* Editorial Brand Showcase (no coupon clutter on Home) */}
       <div className="celora-container space-y-8 pb-12 pt-7 sm:space-y-10 sm:pb-14 sm:pt-9">
-        <Reveal><OffersStrip /></Reveal>
         <Reveal><PromoBanner /></Reveal>
         <Reveal><BeautyHighlightSection /></Reveal>
         <Reveal><WhyChooseUs /></Reveal>

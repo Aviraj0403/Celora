@@ -23,12 +23,12 @@ const banners = [
     highlight: "in your own shade.",
     description:
       "Velvet lip colours, skin tints and everyday makeup made for every Indian undertone.",
-    action: "Explore Makeup",
-    to: "/#categories",
+    action: "Shop Bestsellers",
+    to: "/#best-sellers",
     note: "Makeup · Lips · Skincare · Haircare · Fragrance",
     image: heroMakeup,
     alt: "Makeup brushes, a red lipstick, mascara and face powder laid out on a beige background",
-    position: "object-[60%_50%]",
+    position: "object-[65%_45%]",
   },
   {
     eyebrow: "FRESH ON THE SHELF",
@@ -41,7 +41,7 @@ const banners = [
     note: "Curated beauty picks · Updated weekly",
     image: heroSkincare,
     alt: "Amber bottles, white tubes and pump dispensers arranged on a terracotta background",
-    position: "object-[50%_35%]",
+    position: "object-[55%_40%]",
   },
   {
     eyebrow: "VALUE COMBOS & GIFT SETS",
@@ -49,12 +49,12 @@ const banners = [
     highlight: "together.",
     description:
       "Save more on curated beauty routines, festive gift sets and daily duo essentials.",
-    action: "Shop Combos",
+    action: "Explore Combos",
     to: "/combos",
     note: "Curated combos with extra savings",
     image: heroEssentials,
     alt: "Bottles, tubes and a compact arranged on a soft pink background",
-    position: "object-[30%_75%]",
+    position: "object-[50%_55%]",
   },
 ];
 
@@ -84,9 +84,9 @@ export default function BannerSlider() {
 
   return (
     <section className="w-full overflow-hidden bg-surface text-brand-text border-b border-border" aria-label="Celora collections">
-      {/* Mobile Hero Banner */}
-      <div className="md:hidden" role="region" aria-roledescription="carousel" aria-label="Beauty collections">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary-50">
+      {/* Mobile Full-Bleed Luxury Editorial Card */}
+      <div className="md:hidden px-3 pt-3 pb-1" role="region" aria-roledescription="carousel" aria-label="Beauty collections">
+        <div className="relative aspect-[4/4.1] max-h-[370px] w-full overflow-hidden rounded-2xl bg-surface-plum shadow-[0_12px_28px_-10px_rgba(29,15,24,0.32)]">
           {banners.map((banner, index) => (
             <img
               key={banner.eyebrow}
@@ -98,200 +98,214 @@ export default function BannerSlider() {
               aria-hidden={index !== current}
             />
           ))}
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-600 shadow-xs">
-            <Sparkles size={11} aria-hidden="true" />
+          <div
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(29,15,24,0.18)_0%,rgba(29,15,24,0.38)_48%,rgba(29,15,24,0.92)_100%)]"
+            aria-hidden="true"
+          />
+
+          <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+            <Sparkles size={11} className="text-primary-300" aria-hidden="true" />
             {banners[current].eyebrow}
           </span>
-        </div>
 
-        <div className="bg-gradient-to-b from-primary-50/50 to-surface px-4 pb-3 pt-4">
-          <h1 className="font-serif text-[30px] font-semibold leading-[1.08] text-brand-text">
-            {banners[current].title}{" "}
-            <em className="font-medium text-primary-600">{banners[current].highlight}</em>
-          </h1>
-          <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-            {banners[current].description}
-          </p>
-          <div className="mt-3.5 flex items-center justify-between gap-3">
-            <Link
-              to={banners[current].to}
-              className="celora-btn-primary rounded-full !px-5 !py-2.5 text-xs uppercase tracking-wider"
-            >
-              {banners[current].action}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-
-            <div className="flex items-center">
-              {banners.map((banner, index) => (
-                <button
-                  key={banner.eyebrow}
-                  type="button"
-                  onClick={() => {
-                    setCurrent(index);
-                    setPaused(true);
-                  }}
-                  aria-label={`Show banner ${index + 1}`}
-                  aria-current={current === index ? "true" : undefined}
-                  className="grid h-8 w-6 place-items-center"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all ${
-                      current === index ? "w-5 bg-primary-600" : "w-1.5 bg-border-strong"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop / Tablet Editorial Hero */}
-      <div
-        className="relative hidden md:block w-full h-[360px] lg:h-[410px] xl:h-[430px] overflow-hidden bg-gradient-to-r from-[#FFF5F9] via-[#FFF9FB] to-[#FCEEF4]"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Beauty collections"
-        onMouseEnter={() => setInteracting(true)}
-        onMouseLeave={() => setInteracting(false)}
-        onFocusCapture={() => setInteracting(true)}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
-        }}
-      >
-        {banners.map((banner, index) => (
-          <img
-            key={banner.eyebrow}
-            className={`absolute inset-y-0 right-0 h-full w-[56%] object-cover transition-opacity duration-700 ${banner.position} ${
-              index === current ? "opacity-100" : "opacity-0"
-            }`}
-            src={banner.image}
-            alt={index === current ? banner.alt : ""}
-            aria-hidden={index !== current}
-            fetchPriority={index === 0 ? "high" : "low"}
-          />
-        ))}
-
-        {/* Soft Studio Blend */}
-        <div
-          className="absolute inset-y-0 left-[42%] w-[20%] bg-[linear-gradient(90deg,#FFF8FB_0%,rgba(255,248,251,0)_100%)]"
-          aria-hidden="true"
-        />
-
-        <div className="celora-container relative z-10 flex h-full items-center">
-          <div className="relative h-full w-full max-w-[520px] lg:max-w-[580px]">
-            {banners.map((banner, index) => (
-              <div
-                key={banner.eyebrow}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} of ${banners.length}`}
-                aria-hidden={index !== current}
-                inert={index !== current ? true : undefined}
-                className={`absolute inset-y-0 left-0 flex flex-col justify-center pr-6 transition-all duration-500 ${
-                  index === current
-                    ? "visible translate-y-0 opacity-100"
-                    : "invisible translate-y-3 opacity-0"
-                }`}
+          <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+            <h1 className="font-serif text-[28px] font-semibold leading-[1.06] text-white">
+              {banners[current].title}{" "}
+              <em className="font-normal text-primary-300">{banners[current].highlight}</em>
+            </h1>
+            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
+              {banners[current].description}
+            </p>
+            <div className="mt-3.5 flex items-center justify-between gap-3">
+              <Link
+                to={banners[current].to}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-primary-500 active:scale-95"
               >
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary-200 bg-surface/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary-600 shadow-xs">
-                  <Sparkles size={12} aria-hidden="true" />
-                  {banner.eyebrow}
-                </span>
+                {banners[current].action}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
 
-                <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.06] text-brand-text lg:text-[46px] xl:text-[52px]">
-                  {banner.title}
-                  <br />
-                  <em className="font-medium text-primary-600">{banner.highlight}</em>
-                </h1>
-
-                <p className="mt-2.5 max-w-[420px] text-sm leading-relaxed text-text-secondary">
-                  {banner.description}
-                </p>
-
-                <div className="mt-5 flex items-center gap-4">
-                  <Link
-                    to={banner.to}
-                    className="celora-btn-primary rounded-full !px-6 !py-3 text-xs font-bold uppercase tracking-wider"
+              <div className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-1 backdrop-blur-sm">
+                {banners.map((banner, index) => (
+                  <button
+                    key={banner.eyebrow}
+                    type="button"
+                    onClick={() => {
+                      setCurrent(index);
+                      setPaused(true);
+                    }}
+                    aria-label={`Show banner ${index + 1}`}
+                    aria-current={current === index ? "true" : undefined}
+                    className="grid h-5 place-items-center px-0.5"
                   >
-                    {banner.action}
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                  <span className="hidden text-xs font-medium text-text-muted xl:inline">
-                    {banner.note}
-                  </span>
-                </div>
+                    <span
+                      className={`block h-1.5 rounded-full transition-all ${
+                        current === index ? "w-5 bg-primary-400" : "w-1.5 bg-white/45"
+                      }`}
+                    />
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Controls */}
-        <div className="celora-container pointer-events-none absolute inset-x-0 bottom-5 z-20 flex items-center justify-between">
-          <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-border bg-surface/90 px-2.5 py-1.5 shadow-sm backdrop-blur-md">
-            <button
-              type="button"
-              onClick={() => moveSlide(-1)}
-              aria-label="Previous banner"
-              className="grid h-7 w-7 place-items-center rounded-full text-brand-text transition-colors hover:bg-primary-50 hover:text-primary-600"
-            >
-              <ChevronLeft size={15} />
-            </button>
-
-            <div className="flex items-center gap-1.5 px-1">
-              {banners.map((banner, index) => (
-                <button
-                  key={banner.eyebrow}
-                  type="button"
-                  onClick={() => setCurrent(index)}
-                  aria-label={`Show banner ${index + 1}`}
-                  aria-current={current === index ? "true" : undefined}
-                  className="grid h-5 place-items-center px-0.5"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      current === index ? "w-6 bg-primary-600" : "w-1.5 bg-border-strong"
-                    }`}
-                  />
-                </button>
-              ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => moveSlide(1)}
-              aria-label="Next banner"
-              className="grid h-7 w-7 place-items-center rounded-full text-brand-text transition-colors hover:bg-primary-50 hover:text-primary-600"
-            >
-              <ChevronRight size={15} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-              className="ml-0.5 grid h-7 w-7 place-items-center rounded-full border-l border-border pl-1 text-text-secondary transition-colors hover:text-primary-600"
-            >
-              {paused ? <Play size={12} /> : <Pause size={12} />}
-            </button>
           </div>
-
-          <span className="rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-brand-text shadow-xs backdrop-blur-sm tabular-nums">
-            0{current + 1} <span className="text-text-muted font-normal">/ 0{banners.length}</span>
-          </span>
         </div>
       </div>
 
-      {/* Nykaa-Style Service Assurance Strip */}
-      <div className="border-t border-border bg-surface">
-        <div className="celora-container grid grid-cols-2 gap-3 py-3.5 sm:py-4 lg:grid-cols-4">
+      {/* Desktop / Tablet Framed Full-Bleed Editorial Hero */}
+      <div className="hidden md:block celora-container pt-4 pb-2">
+        <div
+          className="relative w-full h-[360px] lg:h-[420px] xl:h-[450px] overflow-hidden rounded-3xl border border-border bg-surface-plum shadow-[0_18px_42px_-16px_rgba(29,15,24,0.28)]"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Beauty collections"
+          onMouseEnter={() => setInteracting(true)}
+          onMouseLeave={() => setInteracting(false)}
+          onFocusCapture={() => setInteracting(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
+          }}
+        >
+          {banners.map((banner, index) => (
+            <img
+              key={banner.eyebrow}
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${banner.position} ${
+                index === current ? "scale-100 opacity-100" : "scale-[1.02] opacity-0"
+              }`}
+              src={banner.image}
+              alt={index === current ? banner.alt : ""}
+              aria-hidden={index !== current}
+              fetchPriority={index === 0 ? "high" : "low"}
+            />
+          ))}
+
+          {/* Rich Editorial Scrim for Crisp Text Contrast */}
+          <div
+            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,11,19,0.88)_0%,rgba(24,11,19,0.68)_38%,rgba(24,11,19,0.22)_72%,rgba(24,11,19,0.06)_100%)]"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 flex h-full items-center px-8 lg:px-12 xl:px-16">
+            <div className="relative h-full w-full max-w-[520px]">
+              {banners.map((banner, index) => (
+                <div
+                  key={banner.eyebrow}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${banners.length}`}
+                  aria-hidden={index !== current}
+                  inert={index !== current ? true : undefined}
+                  className={`absolute inset-y-0 left-0 flex flex-col justify-center transition-all duration-500 ${
+                    index === current
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible translate-y-3 opacity-0"
+                  }`}
+                >
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-200 backdrop-blur-md">
+                    <Sparkles size={12} aria-hidden="true" />
+                    {banner.eyebrow}
+                  </span>
+
+                  <h1 className="mt-3.5 font-serif text-4xl font-semibold leading-[1.04] text-white lg:text-[48px] xl:text-[54px]">
+                    {banner.title}
+                    <br />
+                    <em className="font-normal text-primary-300">{banner.highlight}</em>
+                  </h1>
+
+                  <p className="mt-3 max-w-[400px] text-sm leading-relaxed text-white/80">
+                    {banner.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-4">
+                    <Link
+                      to={banner.to}
+                      className="celora-btn-primary rounded-full !px-6 !py-3 text-xs font-bold uppercase tracking-wider"
+                    >
+                      {banner.action}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to="/new-products"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                    >
+                      Browse Catalog
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Controls */}
+          <div className="pointer-events-none absolute inset-x-6 bottom-5 z-20 flex items-center justify-between lg:inset-x-10">
+            <span className="hidden text-xs font-medium tracking-wide text-white/75 lg:inline">
+              {banners[current].note}
+            </span>
+
+            <div className="pointer-events-auto ml-auto flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-2.5 py-1.5 text-white shadow-sm backdrop-blur-md">
+              <button
+                type="button"
+                onClick={() => moveSlide(-1)}
+                aria-label="Previous banner"
+                className="grid h-7 w-7 place-items-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
+              >
+                <ChevronLeft size={15} />
+              </button>
+
+              <div className="flex items-center gap-1.5 px-1">
+                {banners.map((banner, index) => (
+                  <button
+                    key={banner.eyebrow}
+                    type="button"
+                    onClick={() => setCurrent(index)}
+                    aria-label={`Show banner ${index + 1}`}
+                    aria-current={current === index ? "true" : undefined}
+                    className="grid h-5 place-items-center px-0.5"
+                  >
+                    <span
+                      className={`block h-1.5 rounded-full transition-all duration-300 ${
+                        current === index ? "w-6 bg-primary-400" : "w-1.5 bg-white/45"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => moveSlide(1)}
+                aria-label="Next banner"
+                className="grid h-7 w-7 place-items-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
+              >
+                <ChevronRight size={15} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                className="ml-0.5 grid h-7 w-7 place-items-center rounded-full border-l border-white/20 pl-1 text-white/80 transition-colors hover:text-white"
+              >
+                {paused ? <Play size={12} /> : <Pause size={12} />}
+              </button>
+
+              <span className="border-l border-white/20 pl-2 pr-1 text-[11px] font-semibold text-white/90 tabular-nums">
+                0{current + 1}<span className="text-white/50 font-normal">/0{banners.length}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Service Assurance Strip */}
+      <div className="bg-surface">
+        <div className="celora-container grid grid-cols-2 gap-3 py-3 sm:py-3.5 lg:grid-cols-4">
           {serviceBenefits.map(({ icon, title, subtitle }) => (
             <div
               key={title}
               className="flex items-center gap-3 rounded-xl px-2 py-1 lg:justify-center lg:border-r lg:border-border lg:last:border-r-0"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-600">
-                {createElement(icon, { size: 17, strokeWidth: 1.9 })}
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-600">
+                {createElement(icon, { size: 16, strokeWidth: 1.9 })}
               </span>
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-brand-text">{title}</p>
