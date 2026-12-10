@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Check, Lock, Pencil } from "lucide-react";
 import Axios from "../utils/Axios";
 import { useAuth } from "../context/AuthContext";
+import NotificationSetting from "../growth/push/NotificationSetting";
 
 const prettyPhone = (p) => {
   const d = String(p || "").replace(/\D/g, "");
@@ -124,6 +125,7 @@ export default function Details() {
           </div>
         )}
       </form>
+      <NotificationSetting />
     </section>
   );
 }
