@@ -86,7 +86,7 @@ export default function BannerSlider() {
     <section className="w-full overflow-hidden bg-surface text-brand-text border-b border-border" aria-label="Celora collections">
       {/* Mobile Hero Banner */}
       <div className="md:hidden" role="region" aria-roledescription="carousel" aria-label="Beauty collections">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-50">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary-50">
           {banners.map((banner, index) => (
             <img
               key={banner.eyebrow}
@@ -148,7 +148,7 @@ export default function BannerSlider() {
 
       {/* Desktop / Tablet Editorial Hero */}
       <div
-        className="relative hidden md:block w-full aspect-[1600/560] max-h-[540px] overflow-hidden bg-gradient-to-r from-[#FFF5F9] via-[#FFF9FB] to-[#FCEEF4]"
+        className="relative hidden md:block w-full h-[360px] lg:h-[410px] xl:h-[430px] overflow-hidden bg-gradient-to-r from-[#FFF5F9] via-[#FFF9FB] to-[#FCEEF4]"
         role="region"
         aria-roledescription="carousel"
         aria-label="Beauty collections"
@@ -199,23 +199,23 @@ export default function BannerSlider() {
                   {banner.eyebrow}
                 </span>
 
-                <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.05] text-brand-text lg:text-[54px] xl:text-[60px]">
+                <h1 className="mt-3 font-serif text-3xl font-semibold leading-[1.06] text-brand-text lg:text-[46px] xl:text-[52px]">
                   {banner.title}
                   <br />
                   <em className="font-medium text-primary-600">{banner.highlight}</em>
                 </h1>
 
-                <p className="mt-3.5 max-w-[420px] text-sm leading-relaxed text-text-secondary lg:text-[15px]">
+                <p className="mt-2.5 max-w-[420px] text-sm leading-relaxed text-text-secondary">
                   {banner.description}
                 </p>
 
-                <div className="mt-6 flex items-center gap-4">
+                <div className="mt-5 flex items-center gap-4">
                   <Link
                     to={banner.to}
-                    className="celora-btn-primary rounded-full !px-7 !py-3.5 text-xs font-bold uppercase tracking-wider"
+                    className="celora-btn-primary rounded-full !px-6 !py-3 text-xs font-bold uppercase tracking-wider"
                   >
                     {banner.action}
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
                   <span className="hidden text-xs font-medium text-text-muted xl:inline">
                     {banner.note}

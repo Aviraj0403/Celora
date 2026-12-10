@@ -44,7 +44,7 @@ export default function BestsellerSection({ categorySlug }) {
   return (
     <section
       id="best-sellers"
-      className="scroll-mt-24 overflow-x-hidden bg-brand-bg"
+      className="scroll-mt-24 overflow-x-hidden bg-transparent"
     >
       <div className="relative mx-auto min-w-0 max-w-full">
         <div className="mb-5 flex items-end justify-between gap-3">

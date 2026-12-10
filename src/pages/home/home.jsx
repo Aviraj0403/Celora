@@ -8,7 +8,6 @@ import HomeNewArrivals from "../HomeNewArrivals";
 import MobileCategorySection from "../category/MobileCategorySection";
 import ComboSection from "./ComboSection";
 import BeautyHighlightSection from "./BeautyHighlightSection";
-import FloatingNewArrival from "./FloatingNewArrival";
 import WhyChooseUs from "./WhyChooseUs";
 import Reveal from "../../components/Reveal";
 import OffersStrip from "./OffersStrip";
@@ -41,7 +40,9 @@ function Home() {
       return;
     }
     // On phones the desktop category block is hidden: point the link at the round category row instead.
-    if (target && target.offsetParent === null && location.hash === "#categories") target = document.querySelector("#mobile-categories");
+    if (target && target.offsetParent === null && location.hash === "#categories") {
+      target = document.querySelector("#mobile-categories");
+    }
     if (!target) return;
     window.requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -50,24 +51,51 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-brand-bg">
-      <FloatingNewArrival />
-      <div id="mobile-categories" className="md:hidden scroll-mt-16"><MobileCategorySection /></div>
+      {/* Mobile story-style beauty categories right at top */}
+      <div id="mobile-categories" className="md:hidden scroll-mt-16">
+        <MobileCategorySection />
+      </div>
+
+      {/* Hero Showcase + Service Promise Strip */}
       <div className="mx-auto max-w-[1920px]">
         <BannerSlider />
       </div>
 
-      {/* Category & Merchandising Rails */}
-      <div className="celora-container space-y-8 pb-10 pt-6 sm:space-y-10 sm:pb-12 sm:pt-8 lg:space-y-12">
-        {/* Phones already have the round category row at the top, so this block is for larger screens only */}
-        <div className="hidden md:block"><CategorySlider /></div>
+      {/* Desktop Category Rail */}
+      <div className="hidden md:block celora-container pt-6 pb-2">
+        <CategorySlider />
+      </div>
+
+      {/* Product Discovery First — Shoppers immediately see curated beauty products */}
+      <section className="mt-4 bg-surface border-y border-border/70 py-7 sm:py-9">
+        <div className="celora-container">
+          <BestsellerSection />
+        </div>
+      </section>
+
+      <section className="py-7 sm:py-9">
+        <div className="celora-container">
+          <HomeNewArrivals />
+        </div>
+      </section>
+
+      <section className="bg-surface border-y border-border/70 py-7 sm:py-9">
+        <div className="celora-container">
+          <ComboSection />
+        </div>
+      </section>
+
+      {/* Personalized Recently Viewed */}
+      <div className="celora-container pt-7 sm:pt-9">
+        <RecentlyViewed />
+      </div>
+
+      {/* Coupons, Promotional Spotlight & Brand Story — placed below product rails so they support rather than block discovery */}
+      <div className="celora-container space-y-8 pb-12 pt-7 sm:space-y-10 sm:pb-14 sm:pt-9">
         <Reveal><OffersStrip /></Reveal>
-        <Reveal><BestsellerSection /></Reveal>
         <Reveal><PromoBanner /></Reveal>
-        <Reveal><HomeNewArrivals /></Reveal>
-        <Reveal><RecentlyViewed /></Reveal>
-        <Reveal><ComboSection /></Reveal>
-        <Reveal><WhyChooseUs /></Reveal>
         <Reveal><BeautyHighlightSection /></Reveal>
+        <Reveal><WhyChooseUs /></Reveal>
       </div>
     </div>
   );

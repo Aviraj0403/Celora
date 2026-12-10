@@ -52,42 +52,54 @@ function OffersInner() {
   };
 
   return (
-    <section aria-label="Offers for you">
-      <div className="mb-4 flex items-end justify-between gap-3">
+    <section aria-label="Offers for you" className="rounded-2xl border border-border bg-surface p-4 shadow-xs sm:p-6">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-border/70 pb-3.5">
         <div>
-          <p className="celora-eyebrow mb-1">Save on your order</p>
-          <h2 className="font-sans text-xl font-bold leading-tight text-brand-text sm:text-2xl">Offers for you</h2>
+          <p className="celora-eyebrow mb-0.5">Beauty Bank &amp; Promo Codes</p>
+          <h2 className="font-sans text-lg font-bold leading-tight text-brand-text sm:text-xl">
+            Exclusive Coupons for You
+          </h2>
         </div>
+        <span className="rounded-full bg-primary-50 px-3 py-1 text-[11px] font-semibold text-primary-700">
+          Apply at Cart / Checkout
+        </span>
       </div>
-      <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:px-0">
+      <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1 scrollbar-hide">
         {offers.map((o) => {
           const left = timeLeft(o.endDate, now);
           const done = copied === o.code;
           return (
-            <div key={o._id} className="relative w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-dashed border-primary-300 bg-primary-50/60 p-4 sm:w-80">
+            <div
+              key={o._id}
+              className="relative w-68 shrink-0 snap-start overflow-hidden rounded-xl border border-primary-200 bg-gradient-to-br from-primary-50/75 to-surface p-3.5 sm:w-76"
+            >
               <div className="flex items-start gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface-plum text-secondary-300" aria-hidden="true">
-                  <Tag size={17} />
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-surface-plum text-primary-300" aria-hidden="true">
+                  <Tag size={15} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-serif text-xl font-medium leading-tight text-brand-text">{o.discountPercentage}% off</p>
-                  <p className="mt-0.5 text-xs text-text-secondary">
-                    {o.minOrderAmount > 0 ? `On orders above ₹${o.minOrderAmount}` : "On your whole order"}
-                    {o.maxDiscountAmount ? `, up to ₹${o.maxDiscountAmount}` : ""}
+                  <p className="font-sans text-base font-bold leading-tight text-brand-text">
+                    {o.discountPercentage}% Off
+                  </p>
+                  <p className="mt-0.5 text-xs text-text-secondary line-clamp-2">
+                    {o.minOrderAmount > 0 ? `Min order ₹${o.minOrderAmount}` : "No minimum spend"}
+                    {o.maxDiscountAmount ? ` · Up to ₹${o.maxDiscountAmount}` : ""}
                   </p>
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-primary-100 pt-2.5">
                 <button
                   type="button"
                   onClick={() => copy(o.code)}
                   aria-label={done ? `${o.code} copied` : `Copy code ${o.code}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-primary-300 bg-surface px-3 font-mono text-sm font-semibold tracking-wider text-primary-700 transition-colors hover:bg-primary-50 active:scale-95"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-dashed border-primary-400 bg-surface px-2.5 font-mono text-xs font-bold tracking-wider text-primary-700 transition-colors hover:bg-primary-50 active:scale-95"
                 >
                   {o.code}
-                  {done ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                  {done ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
                 </button>
-                <span className="text-xs font-medium text-text-muted" aria-live="polite">{done ? "Copied" : left}</span>
+                <span className="text-[11px] font-medium text-text-muted" aria-live="polite">
+                  {done ? "Copied!" : left || "Tap to copy"}
+                </span>
               </div>
             </div>
           );
