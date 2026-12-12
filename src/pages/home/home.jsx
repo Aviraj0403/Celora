@@ -16,7 +16,7 @@ import usePageMeta from "../../hooks/usePageMeta";
 function Home() {
   const location = useLocation();
   usePageMeta({
-    title: "Celora - Glow, in your own shade.",
+    title: "Celora Cosmetics — Everyday Care. Elevated.",
     description:
       "Shop makeup, lips, skincare, haircare and fragrance online at Celora Cosmetics, a luxury cosmetics store for every skin tone, delivering in India.",
     canonical: "/",

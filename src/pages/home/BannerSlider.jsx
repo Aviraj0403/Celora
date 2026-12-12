@@ -18,16 +18,18 @@ import heroEssentials from "../../image/celora/hero-3.jpg";
 
 const banners = [
   {
-    eyebrow: "MAKEUP & LIPS",
-    title: "Glow,",
-    highlight: "in your own shade.",
+    eyebrow: "EVERYDAY CARE. ELEVATED.",
+    title: "Discover Your",
+    highlight: "Beauty Essentials.",
     description:
-      "Velvet lip colours, skin tints and everyday makeup made for every Indian undertone.",
-    action: "Shop Bestsellers",
-    to: "/#best-sellers",
-    note: "Makeup · Lips · Skincare · Haircare · Fragrance",
+      "Explore thoughtfully selected skincare, haircare, makeup and everyday care essentials.",
+    action: "SHOP NOW",
+    to: "/new-products",
+    secondaryAction: "EXPLORE COLLECTIONS",
+    secondaryTo: "/#categories",
+    note: "Skincare · Haircare · Makeup · Bodycare · Essentials",
     image: heroMakeup,
-    alt: "Makeup brushes, a red lipstick, mascara and face powder laid out on a beige background",
+    alt: "Curated beauty and cosmetic essentials arranged on a warm ivory and beige backdrop",
     position: "object-[65%_45%]",
   },
   {
@@ -215,7 +217,7 @@ export default function BannerSlider() {
                     {banner.description}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
                     <Link
                       to={banner.to}
                       className="celora-btn-primary rounded-full !px-6 !py-3 text-xs font-bold uppercase tracking-wider"
@@ -224,10 +226,10 @@ export default function BannerSlider() {
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </Link>
                     <Link
-                      to="/new-products"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                      to={banner.secondaryTo || "/#categories"}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition hover:bg-white/20"
                     >
-                      Browse Catalog
+                      {banner.secondaryAction || "EXPLORE COLLECTIONS"}
                     </Link>
                   </div>
                 </div>

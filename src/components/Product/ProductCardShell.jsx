@@ -53,9 +53,9 @@ export default function ProductCardShell({
 
   return (
     <article className="group relative celora-card celora-card-interactive flex h-full flex-col overflow-hidden hover:-translate-y-0.5">
-      {/* Studio Image Stage */}
+      {/* Studio Image Stage (3:4 ratio) */}
       <div
-        className="relative aspect-[4/4.2] cursor-pointer overflow-hidden bg-brand-bg"
+        className="relative aspect-[3/4] cursor-pointer overflow-hidden bg-brand-bg"
         onClick={handleProductClick}
       >
         <img src={productImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-2xl" loading="lazy" decoding="async" />
@@ -135,9 +135,9 @@ export default function ProductCardShell({
         className="flex flex-1 cursor-pointer flex-col p-3 sm:p-3.5"
         onClick={handleProductClick}
       >
-        {sizeLabel && (
+        {(product?.brand || sizeLabel) && (
           <p className="mb-1 truncate text-[10.5px] font-semibold uppercase tracking-wider text-text-muted">
-            {sizeLabel}
+            {[product?.brand, sizeLabel].filter(Boolean).join(" · ")}
           </p>
         )}
 
