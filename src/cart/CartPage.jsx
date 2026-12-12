@@ -169,7 +169,7 @@ export default function CartPage() {
               >
                 <button
                   aria-label={`Remove ${item.name} from cart`}
-                  className="absolute right-2.5 top-2.5 z-10 grid h-8 w-8 place-items-center rounded-full bg-surface-muted text-text-muted transition hover:bg-danger-bg hover:text-danger-text md:hidden"
+                  className="absolute right-2 top-2 z-10 grid h-10 w-10 place-items-center rounded-full bg-surface-muted text-text-muted transition hover:bg-danger-bg hover:text-danger-text md:hidden"
                   onClick={() => handleRemoveItem(item.id, item.size, item.color)}
                 >
                   <X size={15} />
@@ -183,7 +183,7 @@ export default function CartPage() {
                     height="104"
                     loading="lazy"
                     decoding="async"
-                    className="h-22 w-22 cursor-pointer rounded-xl border border-border bg-[#FAF7F9] object-contain p-1.5 transition group-hover:scale-[1.02] sm:h-26 sm:w-26 shrink-0"
+                    className="h-22 w-22 cursor-pointer rounded-xl border border-border bg-brand-bg object-contain p-1.5 transition group-hover:scale-[1.02] sm:h-26 sm:w-26 shrink-0"
                     onClick={() => navigate(productPath(item))}
                   />
                   <div className="min-w-0">
@@ -204,7 +204,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-3 sm:justify-end sm:border-0 sm:pt-0">
-                  <div className="flex h-9 items-center overflow-hidden rounded-lg border border-border-strong bg-surface">
+                  <div className="flex h-11 items-center overflow-hidden rounded-xl border border-border-strong bg-surface">
                     <button
                       aria-label={`Decrease quantity of ${item.name}`}
                       className="grid h-full w-8 place-items-center text-text-secondary transition hover:bg-surface-muted hover:text-primary-600 disabled:opacity-40"

@@ -218,7 +218,7 @@ export default function ProductDetails() {
   /* ── loading / error ── */
   if (isLoading) return (
     <div className="min-h-screen bg-brand-bg py-8">
-      <div className="celora-container grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <div className="celora-container grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
         <div className="aspect-square rounded-2xl bg-surface-muted/70 animate-pulse" />
         <div className="space-y-4 pt-2">
           <div className="h-4 w-28 rounded bg-surface-muted animate-pulse" />
@@ -321,7 +321,7 @@ export default function ProductDetails() {
 
       {/* ═══ Main Grid ═══ */}
       <div className="celora-container py-6 sm:py-8 lg:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12 xl:gap-16">
 
           {/* ══ LEFT — image panel & Trust Info ══ */}
           <div className="flex flex-col gap-6 lg:sticky lg:top-32 h-max">

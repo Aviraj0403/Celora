@@ -55,7 +55,7 @@ export default function ProductCardShell({
     <article className="group relative celora-card celora-card-interactive flex h-full flex-col overflow-hidden hover:-translate-y-0.5">
       {/* Studio Image Stage */}
       <div
-        className="relative aspect-[4/4.2] cursor-pointer overflow-hidden bg-[#FAF7F9]"
+        className="relative aspect-[4/4.2] cursor-pointer overflow-hidden bg-brand-bg"
         onClick={handleProductClick}
       >
         <img src={productImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-2xl" loading="lazy" decoding="async" />
@@ -113,7 +113,7 @@ export default function ProductCardShell({
         <button
           type="button"
           onClick={handleToggleWishlist}
-          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${
+          className={`absolute right-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${
             wished
               ? "border-primary-200 bg-primary-50 text-primary-600"
               : "border-border bg-surface/90 text-text-muted hover:border-primary-200 hover:text-primary-600"
@@ -167,15 +167,15 @@ export default function ProductCardShell({
           {quantity > 0 ? (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex h-9 w-full items-center justify-between rounded-xl border border-primary-300 bg-primary-50 px-1.5"
+              className="flex h-11 w-full items-center justify-between rounded-xl border border-primary-300 bg-primary-50 px-1.5"
             >
               <button
                 type="button"
                 aria-label="Decrease quantity"
                 onClick={handleDecrement}
-                className="flex h-full w-8 items-center justify-center rounded-lg text-primary-700 transition-colors hover:bg-primary-100"
+                className="flex h-full w-9 items-center justify-center rounded-lg text-primary-700 transition-colors hover:bg-primary-100"
               >
-                <Minus size={13} strokeWidth={2.4} />
+                <Minus size={14} strokeWidth={2.4} />
               </button>
               <span className="text-xs font-bold tabular-nums text-primary-800">
                 {quantity} in Bag
@@ -184,13 +184,13 @@ export default function ProductCardShell({
                 type="button"
                 aria-label="Increase quantity"
                 onClick={handleIncrement}
-                className="flex h-full w-8 items-center justify-center rounded-lg text-primary-700 transition-colors hover:bg-primary-100"
+                className="flex h-full w-9 items-center justify-center rounded-lg text-primary-700 transition-colors hover:bg-primary-100"
               >
-                <Plus size={13} strokeWidth={2.4} />
+                <Plus size={14} strokeWidth={2.4} />
               </button>
             </div>
           ) : soldOut ? (
-            <div className="flex h-9 w-full items-center justify-center rounded-xl bg-surface-muted text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+            <div className="flex h-11 w-full items-center justify-center rounded-xl bg-surface-muted text-[11px] font-semibold uppercase tracking-wider text-text-muted">
               Out of Stock
             </div>
           ) : (
@@ -199,9 +199,9 @@ export default function ProductCardShell({
               onClick={handleAddToCart}
               title="Add to Bag"
               aria-label="Add to Bag"
-              className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-primary-200 bg-primary-50/70 text-xs font-bold text-primary-700 transition-all hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-[0.98]"
+              className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-primary-200 bg-primary-50/75 text-xs font-bold text-primary-700 transition-all hover:border-primary-600 hover:bg-primary-600 hover:text-white active:scale-[0.98]"
             >
-              <ShoppingBag size={13} strokeWidth={2.1} />
+              <ShoppingBag size={14} strokeWidth={2.1} />
               <span>Add to Bag</span>
             </button>
           )}

@@ -79,32 +79,32 @@ export default function MobileHeader() {
 
   return (
     <div className="w-full bg-surface md:hidden">
-      <header className="border-b border-border bg-surface/95 shadow-[0_4px_16px_rgba(25,17,24,0.05)] backdrop-blur-md">
-        <div className="flex h-14 items-center justify-between gap-2 px-3">
+      <header className="border-b border-border bg-surface/95 shadow-[0_4px_16px_rgba(41,37,38,0.05)] backdrop-blur-md">
+        <div className="flex h-16 items-center justify-between gap-1.5 px-2.5 sm:px-4">
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-haspopup="dialog"
-            className="grid h-9 w-9 place-items-center rounded-full border border-border bg-brand-bg text-brand-text transition hover:bg-primary-50 hover:text-primary-600 active:scale-95"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-brand-bg text-brand-text transition hover:bg-primary-50 hover:text-primary-600 active:scale-95"
             aria-label="Open menu"
           >
-            <Menu size={19} strokeWidth={1.85} />
+            <Menu size={20} strokeWidth={1.85} />
           </button>
 
           <BrandMark size="sm" className="min-w-0 justify-center" />
 
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
             {isWishlistEnabled && (
               <Link
                 to="/wishlist"
-                className="relative grid h-9 w-9 place-items-center rounded-full text-brand-text transition hover:bg-primary-50 hover:text-primary-600 active:scale-95"
+                className="relative grid h-11 w-11 place-items-center rounded-full text-brand-text transition hover:bg-primary-50 hover:text-primary-600 active:scale-95"
                 aria-label="Wishlist"
               >
-                <Heart size={19} strokeWidth={1.85} />
+                <Heart size={20} strokeWidth={1.85} />
                 {wishlistCount > 0 && (
-                  <span className="absolute right-0.5 top-0.5 grid h-4 min-w-[16px] place-items-center rounded-full bg-surface-plum px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-surface">
+                  <span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-surface-plum px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-surface">
                     {wishlistCount}
                   </span>
                 )}
@@ -113,12 +113,12 @@ export default function MobileHeader() {
 
             <Link
               to="/cart"
-              className="relative grid h-9 w-9 place-items-center rounded-full text-brand-text transition hover:bg-primary-50 hover:text-primary-600 active:scale-95"
+              className="relative grid h-11 w-11 place-items-center rounded-full text-brand-text transition hover:bg-primary-50 hover:text-primary-600 active:scale-95"
               aria-label="Open bag"
             >
               <ShoppingBag size={20} strokeWidth={1.85} />
               {totalQuantity > 0 && (
-                <span className="absolute right-0.5 top-0.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-primary-600 px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-surface">
+                <span className="absolute right-1 top-1 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-primary-600 px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-surface">
                   {totalQuantity > 99 ? "99+" : totalQuantity}
                 </span>
               )}
@@ -156,7 +156,7 @@ export default function MobileHeader() {
             aria-label="Search products"
           >
             <span
-              className={`grid h-12 w-12 place-items-center rounded-full border-[3px] border-surface shadow-[0_6px_16px_rgba(232,0,113,0.3)] transition active:scale-95 ${
+              className={`grid h-12 w-12 place-items-center rounded-full border-[3px] border-surface shadow-[0_6px_16px_rgba(66,43,56,0.28)] transition active:scale-95 ${
                 isActive("search") ? "bg-surface-plum text-white" : "bg-primary-600 text-white"
               }`}
             >

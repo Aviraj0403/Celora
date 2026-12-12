@@ -83,10 +83,10 @@ export default function BannerSlider() {
     setCurrent((previous) => (previous + direction + banners.length) % banners.length);
 
   return (
-    <section className="w-full overflow-hidden bg-surface text-brand-text border-b border-border" aria-label="Celora collections">
+    <section className="w-full overflow-hidden bg-transparent text-brand-text border-b border-border/70" aria-label="Celora collections">
       {/* Mobile Full-Bleed Luxury Editorial Card */}
-      <div className="md:hidden px-3 pt-3 pb-1" role="region" aria-roledescription="carousel" aria-label="Beauty collections">
-        <div className="relative aspect-[4/4.1] max-h-[370px] w-full overflow-hidden rounded-2xl bg-surface-plum shadow-[0_12px_28px_-10px_rgba(29,15,24,0.32)]">
+      <div className="md:hidden px-3 pt-3 pb-2" role="region" aria-roledescription="carousel" aria-label="Beauty collections">
+        <div className="relative aspect-[4/4.35] max-h-[410px] w-full overflow-hidden rounded-2xl bg-surface-plum shadow-[0_14px_32px_-12px_rgba(66,43,56,0.34)]">
           {banners.map((banner, index) => (
             <img
               key={banner.eyebrow}
@@ -108,18 +108,18 @@ export default function BannerSlider() {
             {banners[current].eyebrow}
           </span>
 
-          <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-            <h1 className="font-serif text-[28px] font-semibold leading-[1.06] text-white">
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+            <h1 className="font-serif text-[clamp(1.625rem,6vw,2.125rem)] font-semibold leading-[1.06] text-white">
               {banners[current].title}{" "}
               <em className="font-normal text-primary-300">{banners[current].highlight}</em>
             </h1>
-            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/80">
+            <p className="mt-1.5 line-clamp-2 text-xs sm:text-sm leading-relaxed text-white/85">
               {banners[current].description}
             </p>
             <div className="mt-3.5 flex items-center justify-between gap-3">
               <Link
                 to={banners[current].to}
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-primary-500 active:scale-95"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-primary-600 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-primary-700 active:scale-95"
               >
                 {banners[current].action}
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -154,7 +154,7 @@ export default function BannerSlider() {
       {/* Desktop / Tablet Framed Full-Bleed Editorial Hero */}
       <div className="hidden md:block celora-container pt-4 pb-2">
         <div
-          className="relative w-full h-[360px] lg:h-[420px] xl:h-[450px] overflow-hidden rounded-3xl border border-border bg-surface-plum shadow-[0_18px_42px_-16px_rgba(29,15,24,0.28)]"
+          className="relative w-full h-[360px] lg:h-[430px] xl:h-[480px] overflow-hidden rounded-3xl border border-border bg-surface-plum shadow-[0_18px_42px_-16px_rgba(66,43,56,0.28)]"
           role="region"
           aria-roledescription="carousel"
           aria-label="Beauty collections"
@@ -205,7 +205,7 @@ export default function BannerSlider() {
                     {banner.eyebrow}
                   </span>
 
-                  <h1 className="mt-3.5 font-serif text-4xl font-semibold leading-[1.04] text-white lg:text-[48px] xl:text-[54px]">
+                  <h1 className="mt-3.5 font-serif text-[clamp(2.25rem,3.6vw,3.5rem)] font-semibold leading-[1.04] text-white">
                     {banner.title}
                     <br />
                     <em className="font-normal text-primary-300">{banner.highlight}</em>

@@ -25,7 +25,7 @@ export default function RelatedProduct({ categorySlug }) {
     return (
       <section className="py-4 w-full">
         <div className="h-7 w-48 rounded bg-surface-muted animate-pulse mb-6" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="aspect-[4/5] rounded-2xl bg-surface-muted/70 animate-pulse" />
           ))}

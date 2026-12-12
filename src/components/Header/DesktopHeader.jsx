@@ -216,7 +216,7 @@ export default function DesktopHeader() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search for lipsticks, serums, scents..."
-                className="h-10 w-full rounded-xl border border-border bg-surface-muted/75 pl-10 pr-4 text-[13px] font-medium text-brand-text placeholder:text-text-muted transition-all focus:border-primary-500 focus:bg-surface focus:shadow-[0_0_0_3px_rgba(232,0,113,0.1)] focus:outline-none"
+                className="h-11 w-full rounded-xl border border-border bg-surface-muted/65 pl-10 pr-4 text-[13px] font-medium text-brand-text placeholder:text-text-muted transition-all focus:border-primary-500 focus:bg-surface focus:shadow-[0_0_0_3px_rgba(185,133,120,0.2)] focus:outline-none"
               />
             </label>
           </form>
@@ -226,7 +226,7 @@ export default function DesktopHeader() {
             <button
               type="button"
               onClick={() => navigate("/search")}
-              className="grid h-10 w-10 place-items-center rounded-full text-brand-text transition-colors hover:bg-primary-50 hover:text-primary-600 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full text-brand-text transition-colors hover:bg-primary-50 hover:text-primary-600 lg:hidden"
               aria-label="Search products"
             >
               <Search size={19} strokeWidth={1.85} />
@@ -235,7 +235,7 @@ export default function DesktopHeader() {
             <button
               type="button"
               onClick={handleProfileClick}
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-xs font-semibold text-brand-text transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-600"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-xs font-semibold text-brand-text transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-600"
               aria-label={user ? "Open profile" : "Sign in"}
             >
               <UserRound size={15} strokeWidth={1.9} />
@@ -245,12 +245,12 @@ export default function DesktopHeader() {
             {isWishlistEnabled && (
               <Link
                 to="/wishlist"
-                className="relative grid h-10 w-10 place-items-center rounded-full text-brand-text transition-colors hover:bg-primary-50 hover:text-primary-600"
+                className="relative grid h-11 w-11 place-items-center rounded-full text-brand-text transition-colors hover:bg-primary-50 hover:text-primary-600"
                 aria-label="Wishlist"
               >
                 <Heart size={19} strokeWidth={1.85} />
                 {wishlistCount > 0 && (
-                  <span className="absolute right-0.5 top-0.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-surface-plum px-1 text-[10px] font-bold leading-none text-white ring-2 ring-surface">
+                  <span className="absolute right-1 top-1 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-surface-plum px-1 text-[10px] font-bold leading-none text-white ring-2 ring-surface">
                     {wishlistCount}
                   </span>
                 )}
@@ -259,9 +259,9 @@ export default function DesktopHeader() {
 
             <Link
               to="/cart"
-              className={`relative inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-xs font-semibold transition-all ${
+              className={`relative inline-flex h-11 items-center gap-2 rounded-full px-3.5 text-xs font-semibold transition-all ${
                 totalQuantity > 0
-                  ? "bg-primary-600 text-white shadow-[0_4px_12px_rgba(232,0,113,0.24)] hover:bg-primary-700"
+                  ? "bg-primary-600 text-white shadow-[0_4px_12px_rgba(66,43,56,0.2)] hover:bg-primary-700"
                   : "border border-border bg-surface text-brand-text hover:border-primary-300 hover:bg-primary-50 hover:text-primary-600"
               }`}
               aria-label="Shopping bag"

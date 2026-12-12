@@ -64,7 +64,7 @@ export default function CategoryDetails() {
             <div className="h-3 w-24 rounded bg-surface-muted animate-pulse mb-2" />
             <div className="h-9 w-56 rounded bg-surface-muted animate-pulse" />
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {Array.from({ length: 10 }).map((_, i) => (
               <div key={i} className="celora-card overflow-hidden">
                 <div className="aspect-square bg-surface-muted/70 animate-pulse" />
@@ -115,7 +115,7 @@ export default function CategoryDetails() {
             <Link to="/" className="celora-btn-primary text-xs uppercase tracking-wider">Explore Home</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {products.map((product) => (
               <ProductCard
                 key={product._id}

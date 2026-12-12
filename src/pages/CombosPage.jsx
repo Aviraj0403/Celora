@@ -40,7 +40,7 @@ export default function CombosPage() {
         </div>
 
         {isLoading && (
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="celora-card overflow-hidden">
                 <div className="aspect-square bg-surface-muted/70 animate-pulse" />
@@ -64,7 +64,7 @@ export default function CombosPage() {
         )}
 
         {!isLoading && !isError && products.length > 0 && (
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {products.map((product) => (
               <ProductCard
                 key={product._id}
