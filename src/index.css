@@ -40,7 +40,7 @@
   --color-accent-900: #140810;
 
   /* Semantic Surface, Text & Border Tokens */
-  --color-brand-bg: #FAF8FA;
+  --color-brand-bg: #FDF9FB;
   --color-surface: #FFFFFF;
   --color-surface-muted: #F4EFF2;
   --color-surface-plum: #1D0F18;
@@ -80,6 +80,12 @@
 
   body {
     background-color: var(--color-brand-bg);
+    background-image:
+      radial-gradient(900px 420px at 8% -4%, rgba(232, 0, 113, 0.055), transparent 60%),
+      radial-gradient(820px 380px at 92% 6%, rgba(197, 155, 94, 0.085), transparent 62%),
+      radial-gradient(760px 460px at 50% 55%, rgba(255, 217, 234, 0.22), transparent 68%),
+      linear-gradient(180deg, #FDF9FB 0%, #FFF7FA 48%, #FCF7F2 100%);
+    background-attachment: scroll;
     color: var(--color-brand-text);
     font-family: var(--font-sans);
     line-height: 1.5;

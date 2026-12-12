@@ -15,13 +15,13 @@ const Layout = () => {
   const { divRef, progressWidth } = useWindowContext();
 
   return (
-    <div className="flex flex-col min-h-screen bg-brand-bg">
+    <div className="flex flex-col min-h-screen">
       <GrowthSlot name="layout.top" />
       {/* Header Component */}
       <Header />
 
       {/* Main content area */}
-      <div ref={divRef} className="flex-1 overflow-x-clip bg-brand-bg">
+      <div ref={divRef} className="flex-1 overflow-x-clip">
         {/* Progress Bar (conditionally displayed based on the loading state or some condition) */}
         <ProgressBar progressWidth={progressWidth} />
 

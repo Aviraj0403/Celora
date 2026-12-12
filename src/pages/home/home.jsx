@@ -18,7 +18,7 @@ function Home() {
   usePageMeta({
     title: "Celora - Glow, in your own shade.",
     description:
-      "Shop makeup, lips, skincare, haircare and fragrance online at Celora, a beauty store for every skin tone, delivering in India.",
+      "Shop makeup, lips, skincare, haircare and fragrance online at Celora Cosmetics, a luxury cosmetics store for every skin tone, delivering in India.",
     canonical: "/",
     image: "/og-image.jpg",
     jsonLd: {
@@ -49,9 +49,9 @@ function Home() {
   }, [location.hash]);
 
   return (
-    <div className="min-h-screen bg-brand-bg">
+    <div className="min-h-screen">
       {/* Mobile story-style beauty categories right at top */}
-      <div id="mobile-categories" className="md:hidden scroll-mt-16">
+      <div id="mobile-categories" className="md:hidden scroll-mt-16 bg-white/80 backdrop-blur-sm border-b border-primary-100/60">
         <MobileCategorySection />
       </div>
 
@@ -61,36 +61,36 @@ function Home() {
       </div>
 
       {/* Desktop Category Rail */}
-      <div className="hidden md:block celora-container pt-6 pb-2">
+      <div className="hidden md:block celora-container pt-6 pb-3">
         <CategorySlider />
       </div>
 
       {/* Product Discovery First */}
-      <section className="mt-3 bg-surface border-y border-border/70 py-7 sm:py-9">
+      <section className="mt-3 bg-white/85 backdrop-blur-sm border-y border-primary-100/70 py-6 sm:py-10 shadow-[0_1px_24px_-12px_rgba(232,0,113,0.08)]">
         <div className="celora-container">
           <BestsellerSection />
         </div>
       </section>
 
-      <section className="py-7 sm:py-9">
+      <section className="py-6 sm:py-10 bg-gradient-to-b from-primary-50/35 via-transparent to-secondary-50/35">
         <div className="celora-container">
           <HomeNewArrivals />
         </div>
       </section>
 
-      <section className="bg-surface border-y border-border/70 py-7 sm:py-9">
+      <section className="bg-white/85 backdrop-blur-sm border-y border-secondary-200/60 py-6 sm:py-10 shadow-[0_1px_24px_-12px_rgba(197,155,94,0.12)]">
         <div className="celora-container">
           <ComboSection />
         </div>
       </section>
 
       {/* Personalized Recently Viewed */}
-      <div className="celora-container pt-7 sm:pt-9">
+      <div className="celora-container pt-6 sm:pt-10">
         <RecentlyViewed />
       </div>
 
       {/* Editorial Brand Showcase (no coupon clutter on Home) */}
-      <div className="celora-container space-y-8 pb-12 pt-7 sm:space-y-10 sm:pb-14 sm:pt-9">
+      <div className="celora-container space-y-7 pb-10 pt-6 sm:space-y-10 sm:pb-14 sm:pt-10">
         <Reveal><PromoBanner /></Reveal>
         <Reveal><BeautyHighlightSection /></Reveal>
         <Reveal><WhyChooseUs /></Reveal>

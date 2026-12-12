@@ -33,7 +33,7 @@ export default function AboutUs() {
             <h2 id="our-story-heading" className="max-w-[520px] font-serif text-[34px] font-normal leading-[1.15] tracking-[-.035em] text-[#4d2a40] sm:text-[43px] lg:text-[48px]">Beauty that<br /><em className="font-normal text-[#a63557]">starts with you.</em></h2>
             <div className="mt-6 max-w-[490px] space-y-4 text-[13px] leading-7 text-[#8b6079] sm:text-sm">
               <p>Some days call for a bold lip. Others need nothing more than moisturiser and a favourite scent. Both count.</p>
-              <p>Celora is an Indian beauty store bringing makeup, lip colour, skincare, haircare and fragrance together in one place.</p>
+              <p>Celora is an Indian cosmetics store bringing makeup, lip colour, skincare, haircare and fragrance together in one place.</p>
               <p>Our aim is simple: to help you find what feels like you, whatever your skin tone, gender or routine.</p>
             </div>
             <div className="mt-7 border-l-2 border-[#d2708d] py-1 pl-5"><p className="font-serif text-lg italic leading-relaxed text-[#8f607b] sm:text-xl">No rules to follow.<br />Just what feels like you.</p></div>

@@ -29,7 +29,7 @@ export default function BrandMark({ variant = "dark", size = "md", to = "/", cla
             light ? "text-secondary-200" : "text-primary-600"
           }`}
         >
-          Beauty Store
+          Cosmetics
         </small>
       </span>
     </>
